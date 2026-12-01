@@ -29,7 +29,7 @@ window.NEO_CONFIG = {
 
   // Si el prospecto queda como COLD no ve el calendario: le mostramos este contenido gratuito.
   contenidoGratuito: {
-    url: "",                     // por ejemplo tu canal de YouTube o tu Instagram
+    url: "https://www.youtube.com/watch?v=hmJNCjsNmIU",   // video para los COLD
     boton: "Ver contenido gratuito"
   },
 
