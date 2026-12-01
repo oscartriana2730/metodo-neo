@@ -135,7 +135,7 @@ function desdeLanding(b) {
     Object.keys(b.respuestas || {}).forEach(k => {
       if (cols[k] && !PROTEGIDAS[k]) v[k] = limpiar(b.respuestas[k]);   // solo columnas de preguntas
     });
-    if (b.resumen) v['Resumen para el closer'] = limpiar(b.resumen).slice(0, 2000);
+    if (b.accion !== undefined) v['Qué debe hacer el closer'] = limpiar(b.accion).slice(0, 500);
   }
 
   if (b.evento === 'respuesta' && leer(fila, 'Formulario completo') !== 'Sí') {
@@ -173,6 +173,39 @@ function desdeLanding(b) {
 
   v['Última actividad'] = ahora;
   escribir(fila, v);
+  if (b.evento === 'respuesta' || b.evento === 'completo') escribirResumen(fila, b);
+}
+
+/* Resumen para el closer: una línea por pregunta, la pregunta en rojo y la respuesta en negro. */
+const COLOR_PREGUNTA = '#C81626';
+const COLOR_RESPUESTA = '#000000';
+function escribirResumen(fila, b) {
+  const c = columnas()['Resumen para el closer'];
+  if (!c) return;
+  const celda = hoja().getRange(fila, c);
+  const items = Array.isArray(b.resumenItems) ? b.resumenItems.slice(0, 25) : null;
+  if (!items) {                                    // versión anterior de la página: texto plano
+    if (b.resumen) celda.setValue(limpiar(b.resumen).slice(0, 2000));
+    return;
+  }
+  let texto = '';
+  const rangos = [];
+  items.forEach((it, i) => {
+    const p = limpiar(it && it.p).slice(0, 80);
+    const r = limpiar(it && it.r).slice(0, 400);
+    if (!p && !r) return;
+    if (texto) texto += '\n';
+    const ini = texto.length;
+    texto += p + ': ';
+    rangos.push([ini, texto.length]);
+    texto += r;
+  });
+  if (!texto) return;
+  const base = SpreadsheetApp.newTextStyle().setForegroundColor(COLOR_RESPUESTA).setBold(false).build();
+  const pregunta = SpreadsheetApp.newTextStyle().setForegroundColor(COLOR_PREGUNTA).setBold(true).build();
+  const rich = SpreadsheetApp.newRichTextValue().setText(texto).setTextStyle(0, texto.length, base);
+  rangos.forEach(([a, z]) => rich.setTextStyle(a, z, pregunta));
+  celda.setRichTextValue(rich.build());
 }
 
 // la calificación la calcula la página con las reglas de vsl/config.js; aquí solo se valida.
@@ -195,7 +228,7 @@ const PROTEGIDAS = {
   'Agendó llamada': 1, 'Fecha en que agendó': 1, 'Fecha de la llamada': 1, 'Última actividad': 1,
   'Fuente': 1, 'Campaña': 1, 'Anuncio': 1, 'Dispositivo': 1, 'ID de la cita': 1,
   'Lead Status': 1, 'Lead Score': 1, '% de calificación': 1, 'Urgency Score': 1, 'Investment Score': 1,
-  'Qualified for Call': 1, 'Disqualification Reason': 1, 'Resumen para el closer': 1
+  'Qualified for Call': 1, 'Disqualification Reason': 1, 'Resumen para el closer': 1, 'Qué debe hacer el closer': 1
 };
 
 /* ================================================================
@@ -297,7 +330,7 @@ function marcarAgendado(fila, inicio, uid, ahora, v) {
   if (AVISAR_POR_CORREO && esNueva) {
     const nombre = leer(fila, 'Nombre') || 'Un prospecto';
     const estado = leer(fila, 'Lead Status');
-    const resumenCloser = leer(fila, 'Resumen para el closer');
+    const resumenCloser = [leer(fila, 'Resumen para el closer'), leer(fila, 'Qué debe hacer el closer')].filter(String).join('\n\n');
     const cuando = fecha && !isNaN(fecha)
       ? Utilities.formatDate(fecha, SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone(), "dd/MM/yyyy 'a las' HH:mm")
       : '';

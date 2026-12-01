@@ -165,23 +165,26 @@
     };
   }
 
-  // párrafo para el closer con lo que ha respondido hasta ahora
+  // resumen para el closer: una línea por pregunta (la hoja pone la pregunta en rojo y la respuesta en negro)
+  // y aparte, qué debe hacer el closer según el perfil
   function resumen(cal){
     const c = lead.contacto || {};
     const pais = (PAISES.find(x => x.iso === c.pais) || {}).nombre;
-    const partes = [`${c.nombre || "Prospecto"}${pais ? ` (${pais})` : ""}.`];
+    const items = [{ p: "Prospecto", r: `${c.nombre || "Sin nombre"}${pais ? ` (${pais})` : ""}` }];
     PREGUNTAS.forEach(q => {
       const r = lead.respuestas[q.columna];
-      if (r) partes.push(`${q.resumen || q.columna}: ${r.replace(/\.$/, "")}.`);
+      if (r) items.push({ p: q.resumen || q.columna, r: r.replace(/\.$/, "") });
     });
+    let accion;
     if (cal){
-      partes.push(`Calificación: ${cal.estado} LEAD con ${cal.score}/100 (urgencia ${cal.urgencia}/30, inversión ${cal.inversion}/70).`);
-      if (cal.motivo) partes.push(`Motivo: ${cal.motivo}.`);
-      if (cal.accion) partes.push(cal.accion);
+      items.push({ p: "Calificación", r: `${cal.estado} con ${cal.score}/100 (urgencia ${cal.urgencia}/30, inversión ${cal.inversion}/70)` });
+      if (cal.motivo) items.push({ p: "Motivo", r: cal.motivo });
+      accion = cal.accion || "";
     } else {
-      partes.push("Todavía no termina el formulario.");
+      items.push({ p: "Estado", r: "Todavía no termina el formulario" });
+      accion = C.accionSinTerminar || "Aún no termina el formulario: escribirle por WhatsApp para ayudarle a completarlo.";
     }
-    return partes.join(" ");
+    return { resumen: items.map(x => `${x.p}: ${x.r}`).join("\n"), resumenItems: items, accion };
   }
 
   /* ---------- preguntas ---------- */
@@ -221,10 +224,10 @@
       const ultimo = i === PREGUNTAS.length - 1;
       if (ultimo){
         lead.cal = calificar();
-        enviar("completo", { respuestas: { [q.columna]: valor }, paso: etiquetaPaso(i + 1), resumen: resumen(lead.cal), calificacion: lead.cal });
+        enviar("completo", { respuestas: { [q.columna]: valor }, paso: etiquetaPaso(i + 1), ...resumen(lead.cal), calificacion: lead.cal });
         terminar();
       } else {
-        enviar("respuesta", { respuestas: { [q.columna]: valor }, paso: etiquetaPaso(i + 1), resumen: resumen() });
+        enviar("respuesta", { respuestas: { [q.columna]: valor }, paso: etiquetaPaso(i + 1), ...resumen() });
         ir(i + 2);
       }
     };
