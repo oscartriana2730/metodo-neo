@@ -153,6 +153,12 @@ summary::marker{color:var(--red)}
   </form>
 </main>
 
+<!-- abriendo: se muestra mientras se confirma la clave guardada; no revela nada del panel -->
+<main class="login" id="abriendo" hidden>
+  <h1>Panel de <span style="color:var(--red)">prospectos</span></h1>
+  <p id="abriendo-txt" role="status">Abriendo el panel…</p>
+</main>
+
 <!-- panel -->
 <main class="wrap" id="panel" hidden>
   <header class="top">
@@ -277,30 +283,38 @@ const leerLS = k => { try { return localStorage.getItem(k) || ''; } catch(e){ re
 const guardarLS = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch(e){} };
 
 /* ---------- datos ---------- */
-async function cargar(){
-  const clave = leerLS('neo_panel_clave');
-  if (!clave){ mostrarLogin(); return false; }
-  $('live').classList.add('is-off'); $('live-txt').textContent = 'Actualizando…';
+// Pide los datos al script. El panel solo se muestra cuando la respuesta confirma la clave.
+async function pedir(clave){
   try{
     const r = await fetch(API + '?accion=panel&clave=' + encodeURIComponent(clave), {cache: 'no-store'});
     const j = await r.json();
-    if (!j.ok){
-      if (j.error === 'clave'){ guardarLS('neo_panel_clave', ''); mostrarLogin('Clave incorrecta. Revisa mayúsculas y minúsculas.'); return false; }
-      if (j.error === 'bloqueado'){ guardarLS('neo_panel_clave', ''); mostrarLogin('Demasiados intentos fallidos. Espera 15 minutos y vuelve a intentar.'); return false; }
-      throw new Error(j.error || 'respuesta inválida');
-    }
-    const col = j.columnas || [];
-    filas = (j.filas || []).map(r => Object.fromEntries(col.map((c, i) => [String(c).trim(), r[i] === '' ? null : r[i]])));
-    generado = new Date(j.generado || Date.now());
-    $('live').classList.remove('is-off'); $('live-txt').textContent = 'En vivo';
-    $('generado').textContent = 'Datos de la hoja a las ' + generado.toLocaleTimeString('es-CO', {hour: '2-digit', minute: '2-digit'}) + '. Se actualiza cada minuto mientras el panel está abierto.';
-    pintar();
-    return true;
-  } catch(e){
-    $('live-txt').textContent = 'Sin conexión, reintentando';
-    if (!filas.length) $('frase').textContent = 'No se pudo leer la hoja. Revisa tu conexión; el panel vuelve a intentar en un minuto.';
-    return false;
-  }
+    if (j.ok) return {estado: 'ok', j};
+    if (j.error === 'clave' || j.error === 'bloqueado') return {estado: j.error};
+    return {estado: 'red'};
+  } catch(e){ return {estado: 'red'}; }
+}
+const MSG = {
+  clave: 'Clave incorrecta. Revisa mayúsculas y minúsculas.',
+  bloqueado: 'Demasiados intentos fallidos. Espera 15 minutos y vuelve a intentar.'
+};
+function aplicar(j){
+  const col = j.columnas || [];
+  filas = (j.filas || []).map(r => Object.fromEntries(col.map((c, i) => [String(c).trim(), r[i] === '' ? null : r[i]])));
+  generado = new Date(j.generado || Date.now());
+  $('live').classList.remove('is-off'); $('live-txt').textContent = 'En vivo';
+  $('generado').textContent = 'Datos de la hoja a las ' + generado.toLocaleTimeString('es-CO', {hour: '2-digit', minute: '2-digit'}) + '. Se actualiza cada minuto mientras el panel está abierto.';
+  pintar();
+}
+// Actualización mientras el panel está abierto
+async function cargar(){
+  const clave = leerLS('neo_panel_clave');
+  if (!clave){ salir(); return false; }
+  $('live').classList.add('is-off'); $('live-txt').textContent = 'Actualizando…';
+  const r = await pedir(clave);
+  if (r.estado === 'ok'){ aplicar(r.j); return true; }
+  if (r.estado === 'clave' || r.estado === 'bloqueado'){ salir(MSG[r.estado]); return false; }
+  $('live-txt').textContent = 'Sin conexión, reintentando';
+  return false;
 }
 
 /* ---------- cálculos del periodo ---------- */
@@ -443,25 +457,41 @@ function pintar(){
 }
 
 /* ---------- controles ---------- */
-function mostrarLogin(msg){
-  $('panel').hidden = true; $('login').hidden = false;
-  $('login-err').textContent = msg || '';
+function pantalla(cual){
+  ['login', 'abriendo', 'panel'].forEach(id => { $(id).hidden = id !== cual; });
   clearInterval(timer);
+  if (cual === 'panel') timer = setInterval(() => { if (!document.hidden) cargar(); }, CADA * 1000);
 }
-function mostrarPanel(){
-  $('login').hidden = true; $('panel').hidden = false;
-  clearInterval(timer);
-  timer = setInterval(() => { if (!document.hidden) cargar(); }, CADA * 1000);
+function mostrarLogin(msg){
+  pantalla('login');
+  $('login-err').textContent = msg || '';
+}
+// Cierra sesión y borra de la página todo lo que se había mostrado
+function salir(msg){
+  guardarLS('neo_panel_clave', '');
+  filas = [];
+  ['lista', 'embudo', 'leyenda', 'tbar', 'chart'].forEach(id => $(id).replaceChildren());
+  mostrarLogin(msg);
 }
 
 $('f-login').addEventListener('submit', async e => {
   e.preventDefault();
   const v = $('clave').value.trim();
+  const btn = e.target.querySelector('button[type=submit]');
   if (v.length < 6){ $('login-err').textContent = 'Escribe la clave completa del panel.'; return; }
-  guardarLS('neo_panel_clave', v);
-  $('login-err').textContent = 'Comprobando…';
-  mostrarPanel();
-  await cargar();
+  btn.disabled = true; btn.textContent = 'Comprobando…'; $('login-err').textContent = '';
+  const r = await pedir(v);
+  btn.disabled = false; btn.textContent = 'Entrar';
+  if (r.estado === 'ok'){
+    guardarLS('neo_panel_clave', v);
+    $('clave').value = '';
+    aplicar(r.j);
+    pantalla('panel');
+    return;
+  }
+  $('clave').value = '';
+  $('login-err').textContent = MSG[r.estado] || 'No se pudo conectar. Revisa tu internet e inténtalo de nuevo.';
+  $('clave').focus();
 });
 $('periodo').addEventListener('change', () => {
   const per = $('periodo').value;
@@ -474,17 +504,25 @@ $('periodo').addEventListener('change', () => {
 ['desde', 'hasta'].forEach(id => $(id).addEventListener('change', () => { if ($(id).value && $(id).validity.valid) pintar(); }));
 $('b-actualizar').addEventListener('click', cargar);
 $('b-mas').addEventListener('click', () => { mostrar += 20; pintar(); });
-$('b-salir').addEventListener('click', () => { guardarLS('neo_panel_clave', ''); filas = []; mostrarLogin(); });
+$('b-salir').addEventListener('click', () => salir());
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('panel').hidden) cargar(); });
 window.addEventListener('resize', () => { if (filas.length) pintar(); });
 
-// arranque: la clave también se puede pasar una vez como #clave=... (se borra de la barra al instante)
-(function(){
-  const m = location.hash.match(/^#clave=([\w-]{6,})$/);
-  if (m){ guardarLS('neo_panel_clave', m[1]); history.replaceState(null, '', location.pathname + location.search); }
+// arranque: con una clave guardada se confirma primero; sin ella, se pide
+(async function(){
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   const per = leerLS('neo_panel_periodo');
   if (per && [...$('periodo').options].some(o => o.value === per && o.value !== 'personalizado')) $('periodo').value = per;
-  if (leerLS('neo_panel_clave')){ mostrarPanel(); cargar(); } else mostrarLogin();
+  const clave = leerLS('neo_panel_clave');
+  if (!clave){ mostrarLogin(); return; }
+  pantalla('abriendo');
+  for (;;){
+    const r = await pedir(clave);
+    if (r.estado === 'ok'){ aplicar(r.j); pantalla('panel'); return; }
+    if (r.estado === 'clave' || r.estado === 'bloqueado'){ salir(MSG[r.estado]); return; }
+    $('abriendo-txt').textContent = 'Sin conexión. Reintentando en unos segundos…';
+    await new Promise(ok => setTimeout(ok, 10000));
+  }
 })();
 </script>
 </body>
