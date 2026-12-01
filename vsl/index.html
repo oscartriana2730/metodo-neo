@@ -98,10 +98,10 @@ a{color:inherit}
 .pre .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:var(--red-glow);flex:none}
 
 .hook{margin:0 auto;display:grid;justify-items:center;gap:clamp(4px,.8vw,10px);font-weight:400}
-.hook-a{font-family:var(--f-body);font-weight:600;font-size:clamp(18px,2vw,26px);line-height:1.15;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
-.hook-b{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-style:italic;font-weight:600;font-size:clamp(34px,4.4vw,60px);line-height:1.05;letter-spacing:-.01em;
-  background:var(--lux);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 1px 0 rgba(0,0,0,.4));text-wrap:balance}
+.hook-a{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(19px,2.1vw,28px);line-height:1.2;color:var(--ink);text-wrap:balance}
+.hook-b{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(34px,4.4vw,60px);line-height:1;letter-spacing:-.005em;
+  background:linear-gradient(180deg,#FF7480 0%,#FF2E3E 55%,#C81626 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px rgba(255,46,62,.35));text-wrap:balance}
 .hook-c{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-style:normal;font-weight:500;font-size:clamp(19px,2.1vw,28px);line-height:1.2;color:var(--ink);max-width:28ch;text-wrap:balance}
 .hook-d{margin:clamp(12px,1.6vw,18px) auto 0;font-size:clamp(14px,1.15vw,16px);line-height:1.5;color:var(--ash)}
 .hook-d b{color:var(--ink-2);font-weight:600}
@@ -109,7 +109,7 @@ a{color:inherit}
 .sub{margin:clamp(16px,2vw,22px) auto 0;max-width:52ch;font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--ink-2);text-wrap:pretty}
 .sub strong{color:var(--ink);font-weight:600}
 
-.vsl{margin:clamp(18px,2.4vw,28px) auto 0;max-width:1040px}
+.vsl{margin:clamp(20px,2.6vw,30px) auto 0;max-width:1040px}
 .sound{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;font-weight:600;color:var(--ink-2)}
 .sound svg{width:18px;height:18px;color:var(--red)}
 .player{
@@ -297,13 +297,12 @@ html.apply-open,html.apply-open body{overflow:hidden}
 
       <h1 id="titulo" class="hook">
         <span class="hook-a">Empresas de Estados Unidos que pagan</span>
-        <span class="hook-b">US$2.000 a US$6.000 al mes</span>
+        <span class="hook-b">$2.000 a $6.000 al mes</span>
         <span class="hook-c">están contratando latinos para atender a sus clientes por Zoom</span>
       </h1>
       <p class="hook-d">Desde tu casa, sin horario fijo y 100&nbsp;% en español.<br><b>No necesitas inglés ni experiencia en ventas.</b></p>
 
       <div class="vsl" id="vsl">
-        <p class="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>Sube el volumen y mira el video completo</p>
         <div class="player" id="vsl-player" data-video-slot>
           <div class="placeholder">
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
