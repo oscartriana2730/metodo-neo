@@ -102,7 +102,7 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
 </main>
 
 <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
-<script src="../config.js?v=20261201d"></script>
+<script src="../config.js?v=20261201e"></script>
 <script>
 (function(){
   const C = window.NEO_CONFIG;
@@ -117,15 +117,9 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
   const box = document.getElementById("cal");
   const src = (C.agenda || "").trim();
 
-  // COLD: no ve el calendario, ve el contenido gratuito
+  // COLD: no ve el calendario, va a la página con el video explicativo
   if (lead.llamada === false){
-    const g = C.contenidoGratuito || {};
-    document.getElementById("titulo").textContent = "Gracias por aplicar";
-    document.querySelector(".lead").textContent = "Por tus respuestas, este no es el mejor momento para agendar una llamada. Mientras tanto, te compartimos contenido gratuito para que avances.";
-    document.querySelector(".steps").hidden = true;
-    document.querySelector(".notes").hidden = true;
-    box.classList.add("is-empty");
-    box.innerHTML = g.url ? `<a class="cta-free" href="${g.url}" target="_blank" rel="noopener">${g.boton || "Ver contenido gratuito"}</a>` : "<p>Pronto te escribiremos con contenido gratuito para que avances.</p>";
+    location.replace("../siguiente-paso/" + location.search);
     return;
   }
   if (!src){

@@ -27,9 +27,12 @@ window.NEO_CONFIG = {
   // País que aparece por defecto en el teléfono (código ISO de 2 letras).
   paisPorDefecto: "co",
 
-  // Si el prospecto queda como COLD no ve el calendario: le mostramos este contenido gratuito.
+  // Si el prospecto queda como COLD no ve el calendario: va a la página vsl/siguiente-paso/
+  // con tu video explicando por qué no agendamos, y debajo el botón al contenido gratuito.
   contenidoGratuito: {
-    url: "https://www.youtube.com/watch?v=hmJNCjsNmIU",   // video para los COLD
+    video: "",                   // tu video explicativo (YouTube, Vimeo, Wistia o .mp4)
+    formatoVideo: "16/9",        // "16/9" horizontal o "9/16" vertical (grabado con el celular)
+    url: "https://www.youtube.com/watch?v=hmJNCjsNmIU",   // contenido gratuito de YouTube (botón)
     boton: "Ver contenido gratuito"
   },
 

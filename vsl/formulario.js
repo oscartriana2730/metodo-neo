@@ -274,26 +274,13 @@
     try{
       localStorage.setItem("neo_lead", JSON.stringify({ id: lead.id, nombre: c.nombre, correo: c.correo, telefono: "+" + (PAISES.find(x => x.iso === c.pais) || {}).codigo + c.telefono, estado: cal.estado, llamada: cal.llamada, ts: Date.now() }));
     } catch(e){ /* navegador sin almacenamiento: la agenda pedirá los datos de nuevo */ }
-    const nombre = esc(c.nombre.split(" ")[0]);
-    const g = C.contenidoGratuito || {};
-
-    // Salta directo: agenda si califica, video si es COLD. Sin pantalla intermedia.
-    const destino = cal.llamada ? "agendar/" + location.search : g.url;
-    if (destino){
-      stage.innerHTML = `<div class="apply-step apply-end" role="status">
-          <span class="apply-loader" aria-hidden="true"></span>
-          <p class="apply-help">Un momento…</p>
-        </div>`;
-      location.href = destino;            // el envío a la hoja usa keepalive, no se pierde al cambiar de página
-      return;
-    }
-
-    // COLD sin enlace de contenido gratuito configurado: mensaje de cierre
-    stage.innerHTML = `<div class="apply-step apply-end">
-        <span class="apply-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-        <h2 id="apply-title" class="apply-title">Gracias, ${nombre}</h2>
-        <p class="apply-help">Por tus respuestas, este no es el mejor momento para agendar una llamada. Te escribiremos con contenido gratuito para que avances mientras tanto.</p>
+    // Salta directo: agenda si califica, página con video si es COLD. Sin pantalla intermedia.
+    const destino = (cal.llamada ? "agendar/" : "siguiente-paso/") + location.search;
+    stage.innerHTML = `<div class="apply-step apply-end" role="status">
+        <span class="apply-loader" aria-hidden="true"></span>
+        <p class="apply-help">Un momento…</p>
       </div>`;
+    location.href = destino;              // el envío a la hoja usa keepalive, no se pierde al cambiar de página
   }
 
   /* ---------- navegación ---------- */
