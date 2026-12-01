@@ -147,7 +147,7 @@ summary::marker{color:var(--red)}
   <p>Pega la clave del panel. Solo la pides una vez en este dispositivo.</p>
   <form id="f-login">
     <label for="clave" class="field" style="text-align:left">Clave del panel</label>
-    <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+    <input id="clave" name="clave" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
     <p class="err" id="login-err" role="alert"></p>
     <button class="btn-red btn" type="submit" style="width:100%">Entrar</button>
   </form>
@@ -285,7 +285,8 @@ async function cargar(){
     const r = await fetch(API + '?accion=panel&clave=' + encodeURIComponent(clave), {cache: 'no-store'});
     const j = await r.json();
     if (!j.ok){
-      if (j.error === 'clave'){ guardarLS('neo_panel_clave', ''); mostrarLogin('La clave no es válida. Revísala en Apps Script (función configurar).'); return false; }
+      if (j.error === 'clave'){ guardarLS('neo_panel_clave', ''); mostrarLogin('Clave incorrecta. Revisa mayúsculas y minúsculas.'); return false; }
+      if (j.error === 'bloqueado'){ guardarLS('neo_panel_clave', ''); mostrarLogin('Demasiados intentos fallidos. Espera 15 minutos y vuelve a intentar.'); return false; }
       throw new Error(j.error || 'respuesta inválida');
     }
     const col = j.columnas || [];
@@ -456,7 +457,7 @@ function mostrarPanel(){
 $('f-login').addEventListener('submit', async e => {
   e.preventDefault();
   const v = $('clave').value.trim();
-  if (v.length < 20){ $('login-err').textContent = 'La clave es más larga. Cópiala completa del registro de Apps Script.'; return; }
+  if (v.length < 6){ $('login-err').textContent = 'Escribe la clave completa del panel.'; return; }
   guardarLS('neo_panel_clave', v);
   $('login-err').textContent = 'Comprobando…';
   mostrarPanel();
@@ -479,7 +480,7 @@ window.addEventListener('resize', () => { if (filas.length) pintar(); });
 
 // arranque: la clave también se puede pasar una vez como #clave=... (se borra de la barra al instante)
 (function(){
-  const m = location.hash.match(/^#clave=([\w-]{20,})$/);
+  const m = location.hash.match(/^#clave=([\w-]{6,})$/);
   if (m){ guardarLS('neo_panel_clave', m[1]); history.replaceState(null, '', location.pathname + location.search); }
   const per = leerLS('neo_panel_periodo');
   if (per && [...$('periodo').options].some(o => o.value === per && o.value !== 'personalizado')) $('periodo').value = per;

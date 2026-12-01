@@ -79,10 +79,21 @@ function doGet(e) {
   return ContentService.createTextOutput('ok');
 }
 
-/* Panel de prospectos: entrega las filas solo a quien tenga la clave del panel. */
+/* Panel de prospectos: entrega las filas solo a quien tenga la clave del panel.
+   La clave se guarda en Configuración del proyecto → Propiedades del script → DASH_CLAVE
+   (nunca en este archivo, que está publicado en GitHub).
+   Tras 10 intentos fallidos en 15 minutos el panel se bloquea 15 minutos, para que nadie
+   pueda adivinar la clave probando muchas. */
+const MAX_FALLOS = 10;
 function panel(p) {
+  const cache = CacheService.getScriptCache();
+  const fallos = Number(cache.get('panel_fallos') || 0);
+  if (fallos >= MAX_FALLOS) return json({ ok: false, error: 'bloqueado' });
   const clave = PropertiesService.getScriptProperties().getProperty('DASH_CLAVE');
-  if (!clave || String(p.clave || '') !== clave) return json({ ok: false, error: 'clave' });
+  if (!clave || String(p.clave || '') !== clave) {
+    cache.put('panel_fallos', String(fallos + 1), 900);
+    return json({ ok: false, error: 'clave' });
+  }
   const sh = hoja();
   const filas = sh.getLastRow(), cols = sh.getLastColumn();
   const vals = filas ? sh.getRange(1, 1, filas, cols).getDisplayValues() : [[]];
