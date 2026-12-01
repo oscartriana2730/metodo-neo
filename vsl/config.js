@@ -39,7 +39,7 @@ window.NEO_CONFIG = {
       columna: "Ingreso mensual actual",
       titulo: "¿Cuánto ganas al mes hoy, más o menos?",
       ayuda: "En dólares. Nos ayuda a entender tu punto de partida.",
-      opciones: ["Menos de US$ 500", "Entre US$ 500 y 1.000", "Entre US$ 1.000 y 2.000", "Más de US$ 2.000"]
+      opciones: ["Menos de US$500", "Entre US$500 y 1.000", "Entre US$1.000 y 2.000", "Más de US$2.000"]
     },
     {
       columna: "Experiencia en ventas",
