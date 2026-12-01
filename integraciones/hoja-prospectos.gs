@@ -1,0 +1,381 @@
+/**
+ * Recibe los datos del formulario de la landing VSL y los webhooks de Cal.com,
+ * y los guarda en la pestaña "Prospectos": una fila por persona que se va
+ * actualizando a medida que avanza. Cada evento recibido queda en "Registro".
+ *
+ * INSTALACIÓN / ACTUALIZACIÓN
+ *  1. En la hoja: Extensiones → Apps Script. Reemplaza todo el código por este archivo y guarda.
+ *  2. Arriba, en el selector de funciones, elige "configurar" y pulsa Ejecutar (una sola vez).
+ *     En el registro de ejecución aparece lo que debes agregar al final de tu URL /exec
+ *     para el webhook de Cal.com (?origen=cal&clave=...).
+ *  3. Implementar → Gestionar implementaciones → lápiz (editar) → Versión: "Nueva versión" → Implementar.
+ *     Así la URL /exec sigue siendo la misma pero corre este código nuevo.
+ *
+ * SOBRE EL "302" DE CAL.COM
+ *  Google siempre responde a una aplicación web /exec con una redirección 302 hacia
+ *  script.googleusercontent.com, donde entrega la respuesta. El código de este archivo
+ *  YA SE EJECUTÓ cuando llega esa redirección, así que el aviso se guarda igual.
+ *  La prueba "Ping" de Cal.com muestra 302 porque no sigue la redirección, pero las
+ *  reservas sí quedan registradas (míralo en la pestaña "Registro").
+ *  Si quieres que Cal.com vea un 200 limpio y verificar su firma, usa el relevo
+ *  gratuito de integraciones/cal-relevo-cloudflare.js.
+ *
+ * SEGURIDAD
+ *  - Apps Script no deja leer los encabezados HTTP, así que no puede comprobar la firma
+ *    X-Cal-Signature-256. En su lugar, el webhook lleva una clave secreta en la URL
+ *    (?origen=cal&clave=...) guardada en las propiedades del script, no en este código.
+ *  - Los avisos repetidos (reintentos, doble clic, la página y Cal.com avisando la misma
+ *    cita) se reconocen por su clave y no se aplican dos veces.
+ */
+
+const HOJA = 'Prospectos';
+const REGISTRO = 'Registro';
+const TOKEN = 'neo-vsl-2026';          // igual que hoja.token en vsl/config.js (filtro antispam de la landing)
+const AVISAR_POR_CORREO = true;        // te llega un correo cuando alguien agenda
+
+/* ================================================================
+   CONFIGURACIÓN (ejecutar una vez desde el editor)
+   ================================================================ */
+function configurar() {
+  const props = PropertiesService.getScriptProperties();
+  let clave = props.getProperty('CAL_CLAVE');
+  if (!clave) {
+    clave = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '').slice(0, 8);
+    props.setProperty('CAL_CLAVE', clave);
+  }
+  hojaRegistro();                      // crea la pestaña Registro si no existe
+  // Desde el editor, Google no siempre devuelve la URL de la implementación publicada,
+  // así que solo mostramos lo que hay que agregar al final de tu URL /exec.
+  Logger.log('Agrega esto al final de tu URL /exec (Implementar → Gestionar implementaciones → URL de la aplicación web):\n\n' +
+             '?origen=cal&clave=' + clave + '\n\n' +
+             'Ejemplo: https://script.google.com/macros/s/TU_ID/exec?origen=cal&clave=' + clave);
+}
+
+/** Cambia la clave si alguna vez se filtra. Luego actualiza la URL en Cal.com. */
+function cambiarClave() {
+  PropertiesService.getScriptProperties().deleteProperty('CAL_CLAVE');
+  configurar();
+}
+
+/* ================================================================
+   ENTRADA
+   ================================================================ */
+function doGet() {
+  return ContentService.createTextOutput('ok');
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(25000)) return json({ ok: false, error: 'ocupado' });
+  try {
+    const prm = (e && e.parameter) || {};
+    let body;
+    try {
+      body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    } catch (err) {
+      registrar('Desconocido', '', '', 'Rechazado: el cuerpo no es JSON');
+      return json({ ok: false, error: 'json' });
+    }
+
+    // ---- Cal.com ----
+    if (prm.origen === 'cal' || body.triggerEvent) {
+      const clave = PropertiesService.getScriptProperties().getProperty('CAL_CLAVE');
+      if (!clave || prm.clave !== clave) {
+        registrar('Cal.com', body.triggerEvent || '', '', 'Rechazado: clave ausente o incorrecta');
+        return json({ ok: false, error: 'no autorizado' });
+      }
+      return json(desdeCal(body));
+    }
+
+    // ---- Landing ----
+    if (body.token !== TOKEN || !body.id || !/^[\w-]{6,40}$/.test(String(body.id))) {
+      return json({ ok: false, error: 'no autorizado' });
+    }
+    desdeLanding(body);
+    return json({ ok: true });
+
+  } catch (err) {
+    registrar('Error', '', '', 'Error: ' + err.message);
+    return json({ ok: false, error: 'interno' });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/* ================================================================
+   EVENTOS DE LA LANDING
+   ================================================================ */
+function desdeLanding(b) {
+  const ahora = new Date();
+  const fila = buscarOCrear(b.id, ahora);
+  const v = {};
+
+  if (b.evento === 'datos') {
+    Object.assign(v, {
+      'Nombre': limpiar(b.nombre),
+      'Correo': limpiar(b.correo).toLowerCase(),
+      'País': limpiar(b.pais),
+      'Indicativo': Number(String(b.indicativo || '').replace(/\D/g, '')) || '',
+      'Teléfono': String(b.telefono || '').replace(/\D/g, '').slice(0, 15),
+      'Fuente': limpiar(b.utm && b.utm.utm_source),
+      'Campaña': limpiar(b.utm && b.utm.utm_campaign),
+      'Anuncio': limpiar(b.utm && b.utm.utm_content),
+      'Dispositivo': limpiar(b.dispositivo)
+    });
+    if (!leer(fila, 'Estado')) {
+      v['Estado'] = 'Dejó sus datos';
+      v['Formulario completo'] = 'No';
+      v['Agendó llamada'] = 'No';
+    }
+    if (leer(fila, 'Formulario completo') !== 'Sí') v['Se quedó en'] = limpiar(b.paso);
+  }
+
+  if (b.evento === 'respuesta' || b.evento === 'completo') {
+    const cols = columnas();
+    Object.keys(b.respuestas || {}).forEach(k => {
+      if (cols[k] && !PROTEGIDAS[k]) v[k] = limpiar(b.respuestas[k]);   // solo columnas de preguntas
+    });
+  }
+
+  if (b.evento === 'respuesta' && leer(fila, 'Formulario completo') !== 'Sí') {
+    v['Estado'] = 'Respondiendo formulario';
+    v['Se quedó en'] = limpiar(b.paso);
+  }
+
+  if (b.evento === 'completo') {
+    v['Formulario completo'] = 'Sí';
+    if (!leer(fila, 'Fecha formulario completo')) v['Fecha formulario completo'] = ahora;
+    if (leer(fila, 'Agendó llamada') !== 'Sí') {
+      v['Estado'] = 'Completó formulario';
+      v['Se quedó en'] = 'Falta agendar la llamada';
+    }
+  }
+
+  if (b.evento === 'agendado') marcarAgendado(fila, b.inicio, b.cita, ahora, v);
+
+  v['Última actividad'] = ahora;
+  escribir(fila, v);
+}
+
+// columnas que solo escribe este script, nunca una "respuesta" que llegue de la página
+const PROTEGIDAS = {
+  'ID': 1, 'Fecha de registro': 1, 'Nombre': 1, 'Correo': 1, 'País': 1, 'Indicativo': 1, 'Teléfono': 1,
+  'WhatsApp': 1, 'Estado': 1, 'Se quedó en': 1, 'Formulario completo': 1, 'Fecha formulario completo': 1,
+  'Agendó llamada': 1, 'Fecha en que agendó': 1, 'Fecha de la llamada': 1, 'Última actividad': 1,
+  'Fuente': 1, 'Campaña': 1, 'Anuncio': 1, 'Dispositivo': 1, 'ID de la cita': 1
+};
+
+/* ================================================================
+   WEBHOOK DE CAL.COM
+   ================================================================ */
+function desdeCal(body) {
+  const ev = String(body.triggerEvent || '');
+  const p = body.payload || {};
+
+  if (ev === 'PING') {
+    registrar('Cal.com', 'PING', '', 'Prueba recibida correctamente');
+    return { ok: true, ping: true };
+  }
+  if (['BOOKING_CREATED', 'BOOKING_RESCHEDULED', 'BOOKING_CANCELLED'].indexOf(ev) < 0) {
+    registrar('Cal.com', ev, '', 'Ignorado: evento no usado');
+    return { ok: true, ignorado: true };
+  }
+
+  const uid = String(p.uid || '');
+  if (!uid) {
+    registrar('Cal.com', ev, '', 'Rechazado: el aviso no trae ID de cita');
+    return { ok: false, error: 'sin uid' };
+  }
+
+  // misma cita + mismo evento + misma hora = mismo aviso repetido
+  const claveEvento = [ev, uid, p.startTime || ''].join('|');
+  if (yaProcesado(claveEvento)) {
+    registrar('Cal.com', ev, claveEvento, 'Duplicado ignorado');
+    return { ok: true, duplicado: true };
+  }
+
+  const ahora = new Date();
+  const asistente = (p.attendees && p.attendees[0]) || {};
+  const resp = p.responses || {};
+  const correo = String(asistente.email || valorResp(resp.email)).trim().toLowerCase();
+  const leadId = p.metadata && p.metadata.leadId;
+  const uidAnterior = p.rescheduleUid || p.fromReschedule || (p.rescheduledFrom && p.rescheduledFrom.uid) || '';
+
+  let fila = 0;
+  if (leadId) fila = buscarEn('ID', leadId);
+  if (!fila) fila = buscarEn('ID de la cita', uid);
+  if (!fila && uidAnterior) fila = buscarEn('ID de la cita', uidAnterior);
+  if (!fila && correo) fila = buscarPorCorreo(correo);
+
+  if (ev === 'BOOKING_CANCELLED') {
+    if (!fila) {
+      registrar('Cal.com', ev, claveEvento, 'Sin fila para esta cita, no se cambió nada');
+      return { ok: true };
+    }
+    const citaActual = String(leer(fila, 'ID de la cita') || '');
+    if (citaActual && citaActual !== uid) {        // cancelaron una cita vieja; la vigente es otra
+      registrar('Cal.com', ev, claveEvento, 'Ignorado: la fila ' + fila + ' ya tiene otra cita vigente');
+      return { ok: true };
+    }
+    escribir(fila, {
+      'Estado': 'Canceló la llamada',
+      'Agendó llamada': 'No',
+      'Se quedó en': 'Canceló, hay que volver a contactarlo',
+      'Última actividad': ahora
+    });
+    registrar('Cal.com', ev, claveEvento, 'Fila ' + fila + ': cancelada');
+    return { ok: true };
+  }
+
+  // BOOKING_CREATED o BOOKING_RESCHEDULED
+  if (!fila) {                                      // agendó sin pasar por el formulario
+    fila = buscarOCrear('cal-' + uid.slice(0, 30), ahora);
+    escribir(fila, {
+      'Nombre': limpiar(asistente.name || valorResp(resp.name)),
+      'Correo': correo,
+      'Teléfono': String(valorResp(resp.attendeePhoneNumber) || asistente.phoneNumber || '').replace(/\D/g, ''),
+      'Formulario completo': 'No',
+      'Fuente': 'Cal.com directo'
+    });
+  }
+  const v = { 'Última actividad': ahora };
+  marcarAgendado(fila, p.startTime, uid, ahora, v);
+  if (ev === 'BOOKING_RESCHEDULED') v['Se quedó en'] = 'Llamada reagendada';
+  escribir(fila, v);
+  registrar('Cal.com', ev, claveEvento, 'Fila ' + fila + (ev === 'BOOKING_RESCHEDULED' ? ': reagendada' : ': agendada'));
+  return { ok: true };
+}
+
+/* ================================================================
+   AGENDADO (lo usan la página y Cal.com; aplicarlo dos veces no cambia nada)
+   ================================================================ */
+function marcarAgendado(fila, inicio, uid, ahora, v) {
+  const yaEstaba = leer(fila, 'Agendó llamada') === 'Sí';
+  const citaAntes = String(leer(fila, 'ID de la cita') || '');
+  v['Agendó llamada'] = 'Sí';
+  v['Estado'] = 'Agendó llamada';
+  v['Se quedó en'] = 'Llamada agendada';
+  if (!leer(fila, 'Fecha en que agendó')) v['Fecha en que agendó'] = ahora;
+  const fecha = inicio ? new Date(inicio) : null;
+  if (fecha && !isNaN(fecha)) v['Fecha de la llamada'] = fecha;
+  if (uid) v['ID de la cita'] = String(uid);
+
+  const esNueva = !yaEstaba || (uid && citaAntes && citaAntes !== String(uid));
+  if (AVISAR_POR_CORREO && esNueva) {
+    const nombre = leer(fila, 'Nombre') || 'Un prospecto';
+    const cuando = fecha && !isNaN(fecha)
+      ? Utilities.formatDate(fecha, SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone(), "dd/MM/yyyy 'a las' HH:mm")
+      : '';
+    try {
+      MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
+        (yaEstaba ? 'Llamada reagendada: ' : 'Nueva llamada agendada: ') + nombre,
+        nombre + (yaEstaba ? ' cambió su llamada' : ' agendó su llamada') + (cuando ? ' para el ' + cuando : '') + '.\n\n' +
+        'Correo: ' + (leer(fila, 'Correo') || '') + '\n' +
+        'WhatsApp: +' + (leer(fila, 'Indicativo') || '') + ' ' + (leer(fila, 'Teléfono') || '') + '\n\n' +
+        SpreadsheetApp.getActiveSpreadsheet().getUrl());
+    } catch (err) {
+      registrar('Correo', '', '', 'No se pudo enviar el aviso: ' + err.message);
+    }
+  }
+}
+
+/* ================================================================
+   REGISTRO DE EVENTOS Y DUPLICADOS
+   ================================================================ */
+function hojaRegistro() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(REGISTRO);
+  if (!sh) {
+    sh = ss.insertSheet(REGISTRO);
+    sh.getRange(1, 1, 1, 5).setValues([['Fecha', 'Origen', 'Evento', 'Clave del evento', 'Resultado']]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function registrar(origen, evento, clave, resultado) {
+  hojaRegistro().appendRow([new Date(), origen, evento, clave, resultado]);
+}
+
+function yaProcesado(clave) {
+  const sh = hojaRegistro();
+  if (sh.getLastRow() < 2) return false;
+  const encontrados = sh.getRange(2, 4, sh.getLastRow() - 1, 1)
+    .createTextFinder(clave).matchEntireCell(true).findAll();
+  return encontrados.some(r => {
+    const res = String(sh.getRange(r.getRow(), 5).getValue());
+    return !/^(Rechazado|Error)/.test(res) && res !== 'Duplicado ignorado';
+  });
+}
+
+/* ================================================================
+   UTILIDADES DE LA HOJA
+   ================================================================ */
+function hoja() { return SpreadsheetApp.getActiveSpreadsheet().getSheetByName(HOJA); }
+
+let cacheColumnas = null;
+function columnas() {
+  if (cacheColumnas) return cacheColumnas;
+  const sh = hoja();
+  const enc = sh.getRange(1, 1, 1, sh.getLastColumn()).getDisplayValues()[0];
+  const m = {};
+  enc.forEach((h, i) => { if (h) m[String(h).trim()] = i + 1; });
+  return (cacheColumnas = m);
+}
+
+function buscarEn(col, valor) {
+  const sh = hoja(), c = columnas()[col];
+  if (!c || !valor || sh.getLastRow() < 2) return 0;
+  const r = sh.getRange(2, c, sh.getLastRow() - 1, 1)
+    .createTextFinder(String(valor)).matchEntireCell(true).findNext();
+  return r ? r.getRow() : 0;
+}
+
+function buscarPorCorreo(correo) {
+  const sh = hoja(), c = columnas()['Correo'];
+  if (!c || sh.getLastRow() < 2) return 0;
+  const vals = sh.getRange(2, c, sh.getLastRow() - 1, 1).getValues();
+  for (let i = vals.length - 1; i >= 0; i--) {     // la más reciente primero
+    if (String(vals[i][0]).trim().toLowerCase() === correo) return i + 2;
+  }
+  return 0;
+}
+
+function buscarOCrear(id, ahora) {
+  const f = buscarEn('ID', id);
+  if (f) return f;
+  const sh = hoja(), c = columnas();
+  const nueva = sh.getLastRow() + 1;
+  sh.getRange(nueva, c['ID']).setNumberFormat('@').setValue(String(id));
+  sh.getRange(nueva, c['Fecha de registro']).setValue(ahora);
+  return nueva;
+}
+
+function leer(fila, col) {
+  const c = columnas()[col];
+  return c ? hoja().getRange(fila, c).getValue() : '';
+}
+
+function escribir(fila, valores) {
+  const sh = hoja(), c = columnas();
+  Object.keys(valores).forEach(k => {
+    if (!c[k] || k === 'WhatsApp' || valores[k] === undefined) return;
+    const celda = sh.getRange(fila, c[k]);
+    if (k === 'Teléfono' || k === 'ID de la cita') celda.setNumberFormat('@');
+    celda.setValue(valores[k]);
+  });
+}
+
+function valorResp(r) {
+  if (r == null) return '';
+  return typeof r === 'object' ? (r.value == null ? '' : r.value) : r;
+}
+
+// quita caracteres que harían que la hoja lo interprete como fórmula
+function limpiar(t) {
+  return String(t == null ? '' : t).replace(/^[=+\-@\s]+/, '').slice(0, 1000).trim();
+}
+
+function json(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}

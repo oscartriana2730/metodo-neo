@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda tu llamada | Oscar Triana</title>
+<meta name="description" content="Elige el día y la hora de tu llamada por Zoom.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0A08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://app.cal.com">
+<style>
+:root{
+  --night:#0B0A08; --coal:#141210; --coal-2:#1C1916;
+  --line:#2A2622; --line-strong:#3B3631;
+  --ink:#F5F1E8; --ink-2:#CFC9BD; --ash:#A39E94;
+  --red:#FF2E3E; --red-fill:#E01E2E;
+  --red-glow:0 0 22px rgba(255,46,62,.3);
+  --f-display:"Anton","Impact","Arial Narrow",sans-serif;
+  --f-body:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --gutter:clamp(18px,5vw,64px);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--night)}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--f-body);font-size:clamp(17px,1.2vw,19px);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+
+.page{position:relative;overflow:hidden;min-height:100dvh;padding:28px var(--gutter) 56px;text-align:center}
+.page::before{content:"";position:absolute;width:90vmax;height:90vmax;left:50%;top:-30vmax;transform:translateX(-50%);background:radial-gradient(closest-side, rgba(255,46,62,.12), rgba(255,46,62,0));pointer-events:none}
+.wrap{position:relative;max-width:1000px;margin:0 auto}
+.brand{display:flex;width:fit-content;align-items:center;gap:10px;margin:0 auto clamp(28px,4vw,44px);text-decoration:none}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--red-fill);display:grid;place-items:center;box-shadow:var(--red-glow)}
+.brand-mark span{font-family:var(--f-display);font-size:17px;line-height:1;color:#fff;transform:translateY(1px)}
+.brand-text{font-family:var(--f-display);font-size:19px;text-transform:uppercase;letter-spacing:.02em}
+
+/* progreso del embudo: paso 1 formulario (hecho), paso 2 agenda */
+.steps{display:flex;justify-content:center;align-items:center;gap:12px;list-style:none;margin:0 0 26px;padding:0;font-size:15px;font-weight:600;color:var(--ash)}
+.steps li{display:flex;align-items:center;gap:8px}
+.steps i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line-strong);font-style:normal;font-size:13px}
+.steps .done i{background:var(--coal-2);color:var(--ink-2)}
+.steps .done i svg{width:14px;height:14px}
+.steps .now{color:var(--ink)}
+.steps .now i{background:var(--red-fill);border-color:var(--red-fill);color:#fff;box-shadow:var(--red-glow)}
+.steps .bar{width:40px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--line-strong),var(--red))}
+
+h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:-.005em;font-size:clamp(34px,4.6vw,60px);margin:0 auto;max-width:18ch;text-wrap:balance}
+.lead{margin:18px auto 0;max-width:52ch;color:var(--ink-2);font-size:clamp(17px,1.4vw,20px);text-wrap:pretty}
+.lead strong{color:var(--ink);font-weight:600}
+
+.cal{position:relative;margin:clamp(28px,4vw,40px) auto 0;max-width:1000px;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line-strong);box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
+.cal::before{content:"";position:absolute;z-index:2;left:24px;right:24px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);box-shadow:var(--red-glow);pointer-events:none}
+.cal.is-cal{background:#141210;min-height:640px}
+.cal iframe{width:100%;height:min(760px, 92dvh);min-height:640px;border:0;display:block}
+.cal.is-empty{background:var(--coal);display:grid;place-items:center;min-height:420px;padding:28px;color:var(--ink-2)}
+.cal.is-empty code{color:var(--ink);background:var(--coal-2);padding:2px 6px;border-radius:6px}
+
+.done-msg{margin:28px auto 0;max-width:52ch;padding:20px 24px;border:1px solid var(--red-fill);border-radius:14px;background:linear-gradient(180deg, rgba(224,30,46,.14), rgba(224,30,46,.04));text-align:left}
+.done-msg strong{display:block;font-size:20px;margin-bottom:4px}
+.done-msg p{margin:0;color:var(--ink-2)}
+.done-msg.is-in{animation:rise .5s var(--ease-out) both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.notes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;list-style:none;margin:26px 0 0;padding:0;font-size:15px;color:var(--ash)}
+.notes li{display:flex;align-items:center;gap:8px}
+.notes svg{width:18px;height:18px;color:var(--red);flex:none}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Oscar Triana, volver a la página principal">
+      <span class="brand-mark" aria-hidden="true"><span>N</span></span>
+      <span class="brand-text">Oscar Triana</span>
+    </a>
+
+    <ol class="steps" aria-label="Progreso">
+      <li class="done"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Tus datos<span class="sr-only"> (completado)</span></li>
+      <li class="bar" aria-hidden="true"></li>
+      <li class="now" aria-current="step"><i aria-hidden="true">2</i>Tu llamada</li>
+    </ol>
+
+    <h1 id="titulo">Último paso: elige el día y la hora de tu llamada</h1>
+    <p class="lead"><span data-saludo></span>La llamada es por <strong>Zoom</strong>, dura unos 30 minutos y es <strong>100 % en español</strong>. Ahí resolvemos tus dudas y vemos juntos si este camino es para ti.</p>
+
+    <div class="cal" id="cal" aria-label="Calendario para agendar"></div>
+
+    <div class="done-msg" id="done" role="status" hidden>
+      <strong>¡Listo, tu llamada quedó agendada!</strong>
+      <p>Te llegó un correo con el día, la hora y el enlace de Zoom. Entra 2 minutos antes y ten audífonos a la mano.</p>
+    </div>
+
+    <ul class="notes">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Los horarios se muestran en tu zona horaria</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg>Recibes la confirmación por correo</li>
+    </ul>
+  </div>
+</main>
+
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+<script src="../config.js"></script>
+<script>
+(function(){
+  const C = window.NEO_CONFIG;
+  const q = new URLSearchParams(location.search);
+
+  // datos que dejó en el formulario (válidos por 7 días)
+  let lead = {};
+  try{ lead = JSON.parse(localStorage.getItem("neo_lead") || "{}"); }catch(e){}
+  if (!lead.ts || Date.now() - lead.ts > 7 * 864e5) lead = {};
+  if (lead.nombre) document.querySelector("[data-saludo]").textContent = `${lead.nombre.split(" ")[0]}, ya casi terminamos. `;
+
+  const box = document.getElementById("cal");
+  const src = (C.agenda || "").trim();
+  if (!src){
+    box.classList.add("is-empty");
+    box.innerHTML = "<p>Aquí aparece tu calendario. Pega el enlace de Cal.com en <code>vsl/config.js</code> (agenda).</p>";
+    return;
+  }
+
+  const avisarHoja = (inicio, cita) => {
+    if (!C.hoja.url || !lead.id) return;
+    fetch(C.hoja.url, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ token: C.hoja.token, id: lead.id, evento: "agendado", inicio, cita }) });
+  };
+  let listo = false;
+  const agendado = (inicio, cita) => {
+    if (listo) return; listo = true;
+    avisarHoja(inicio, cita);
+    const done = document.getElementById("done");
+    done.hidden = false; done.classList.add("is-in");
+    done.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (window.fbq) window.fbq("track", "Schedule");
+  };
+
+  const url = new URL(src);
+  if (/cal\.com$/.test(url.hostname) || /^cal\./.test(url.hostname)){
+    // ----- Cal.com en la página, con nombre, correo y teléfono ya escritos -----
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, url.origin.replace("://cal.com", "://app.cal.com") + "/embed/embed.js", "init");
+
+    const origin = url.origin;
+    Cal("init", "llamada", { origin });
+    const config = { layout: "month_view", theme: "dark" };
+    if (lead.nombre) config.name = lead.nombre;
+    if (lead.correo) config.email = lead.correo;
+    if (lead.telefono) config.attendeePhoneNumber = lead.telefono;
+    if (lead.id) config["metadata[leadId]"] = lead.id;          // así el aviso de Cal.com encuentra su fila
+    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(k => { const v = q.get(k); if (v) config[k] = v; });
+
+    box.classList.add("is-cal");
+    Cal.ns.llamada("inline", { elementOrSelector: "#cal", calLink: url.pathname.replace(/^\//, ""), config });
+    Cal.ns.llamada("ui", { theme: "dark", hideEventTypeDetails: false, layout: "month_view",
+      cssVarsPerTheme: { dark: { "cal-brand": "#E01E2E" }, light: { "cal-brand": "#E01E2E" } } });
+    Cal.ns.llamada("on", { action: "bookingSuccessfulV2", callback: e => { const d = (e.detail && e.detail.data) || {}; agendado(d.startTime, d.uid); } });
+    Cal.ns.llamada("on", { action: "bookingSuccessful", callback: e => { const d = e.detail && e.detail.data; agendado(d && (d.date || (d.booking && d.booking.startTime)), d && ((d.booking && d.booking.uid) || d.uid)); } });
+  } else {
+    // otro agendador que se pueda insertar
+    const f = document.createElement("iframe");
+    f.src = src; f.title = "Calendario para agendar tu llamada";
+    box.appendChild(f);
+  }
+})();
+</script>
+</body>
+</html>

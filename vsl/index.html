@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trabaja desde casa con empresas de Estados Unidos | Oscar Triana</title>
+<meta name="description" content="Empresas de Estados Unidos buscan latinos para atender citas con sus clientes por Zoom. Desde tu casa, con tu horario y 100 % en español.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0A08">
+<meta property="og:title" content="Empresas de Estados Unidos están buscando latinos">
+<meta property="og:description" content="Para atender citas con sus clientes por Zoom. Desde tu casa y 100 % en español.">
+<meta property="og:image" content="../img/oscar-triana.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS · marca Oscar Triana / Método NEO
+   ============================================================ */
+:root{
+  --night:#0B0A08; --coal:#141210; --coal-2:#1C1916;
+  --line:#2A2622; --line-strong:#3B3631;
+  --ink:#F5F1E8; --ink-2:#CFC9BD; --ash:#A39E94;
+  --red:#FF2E3E; --red-fill:#E01E2E; --red-hover:#C81626;
+  --red-glow:0 0 22px rgba(255,46,62,.3);
+  --shadow-c:rgba(0,0,0,.9);
+
+  --f-display:"Anton","Impact","Arial Narrow",sans-serif;
+  --f-body:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-figure:"Rajdhani","Instrument Sans",ui-sans-serif,sans-serif;
+
+  --r-panel:16px; --r-btn:12px;
+  --gutter:clamp(18px,5vw,64px);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
+[data-theme="light"]{
+  --night:#F7F4EE; --coal:#FFFFFF; --coal-2:#EFEAE1;
+  --line:#E2DCD1; --line-strong:#CBC3B5;
+  --ink:#0B0A08; --ink-2:#3A352F; --ash:#6B655C;
+  --red:#D9192A;
+  --red-glow:0 0 20px rgba(224,30,46,.22);
+  --shadow-c:rgba(70,50,30,.28);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#0B0A08;scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--f-body);font-size:clamp(17px,1.2vw,19px);line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg,video,iframe{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+a{color:inherit}
+::selection{background:var(--red-fill);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--ink);color:var(--night);padding:10px 14px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+
+.section{position:relative;background:var(--night);color:var(--ink);padding:clamp(72px,10vw,128px) var(--gutter)}
+.wrap{width:100%;max-width:1120px;margin:0 auto}
+.display{font-family:var(--f-display);font-weight:400;text-transform:uppercase;letter-spacing:-.005em;line-height:.95;margin:0;text-wrap:balance}
+.h2{font-size:clamp(38px,5.4vw,76px)}
+.lead{font-size:clamp(18px,1.45vw,22px);line-height:1.5;color:var(--ink-2);margin:0;max-width:58ch;text-wrap:pretty}
+.fig{font-family:var(--f-figure);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+/* ============================================================
+   BOTÓN PRINCIPAL
+   ============================================================ */
+.cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  min-height:60px;padding:16px 34px;border-radius:var(--r-btn);
+  background:var(--red-fill);color:#fff;text-decoration:none;
+  font-family:var(--f-display);font-size:clamp(21px,2vw,26px);text-transform:uppercase;letter-spacing:.01em;line-height:1;
+  box-shadow:0 0 0 1px rgba(255,255,255,.06) inset, 0 18px 40px -16px rgba(255,46,62,.7);
+  transition:background .2s, transform .15s var(--ease-out);
+  touch-action:manipulation;
+}
+.cta:hover{background:var(--red-hover)}
+.cta:active{transform:scale(.98)}
+.cta svg{width:22px;height:22px;flex:none}
+.cta-note{margin:14px 0 0;font-size:15px;color:var(--ash)}
+.cta-block[hidden]{display:none}
+.cta-block.is-revealed{animation:rise .6s var(--ease-out) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ============================================================
+   HERO + VSL
+   ============================================================ */
+.hero{overflow:hidden;padding-top:28px;text-align:center}
+.hero::before{
+  content:"";position:absolute;width:90vmax;height:90vmax;left:50%;top:38%;transform:translateX(-50%);
+  background:radial-gradient(closest-side, rgba(255,46,62,.13), rgba(255,46,62,0));pointer-events:none;
+}
+.hero .wrap{position:relative;max-width:1000px}
+.brand{display:flex;width:fit-content;align-items:center;gap:10px;text-decoration:none;margin:0 auto clamp(24px,3vw,36px)}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--red-fill);display:grid;place-items:center;box-shadow:var(--red-glow)}
+.brand-mark span{font-family:var(--f-display);font-size:17px;line-height:1;color:#fff;transform:translateY(1px)}
+.brand-text{font-family:var(--f-display);font-size:19px;text-transform:uppercase;letter-spacing:.02em}
+
+.pre{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;padding:8px 16px;border:1px solid var(--line-strong);border-radius:999px;font-size:15px;font-weight:500;color:var(--ink-2);background:color-mix(in srgb, var(--coal) 70%, transparent)}
+.pre .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:var(--red-glow);flex:none}
+
+.headline{font-size:clamp(32px,3.9vw,54px);margin:0 auto;max-width:24ch}
+.pay{display:block;margin:clamp(14px,2vw,22px) auto 0}
+.boxed{position:relative;display:inline-block;padding:.14em .3em .08em;font-family:var(--f-display);font-size:clamp(24px,3vw,40px);line-height:1;text-transform:uppercase;color:var(--ink)}
+.boxed .fig{font-family:inherit;letter-spacing:0}
+.boxed svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.boxed rect{fill:rgba(255,46,62,.07);stroke:var(--red);stroke-width:3;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 10px rgba(255,46,62,.45))}
+.boxed.is-drawn rect{animation:draw 1.1s var(--ease-out) .35s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sub{margin:clamp(18px,2.4vw,26px) auto 0;max-width:52ch;font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+.sub strong{color:var(--ink);font-weight:600}
+
+.vsl{margin:clamp(28px,4vw,44px) auto 0;max-width:920px}
+.sound{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;font-size:15px;font-weight:600;color:var(--ink-2)}
+.sound svg{width:18px;height:18px;color:var(--red)}
+.player{
+  position:relative;aspect-ratio:16/9;border-radius:var(--r-panel);overflow:hidden;
+  background:var(--coal);border:1px solid var(--line-strong);
+  box-shadow:0 40px 90px -40px var(--shadow-c), 0 0 0 6px rgba(255,255,255,.02);
+}
+.player::before{content:"";position:absolute;z-index:2;left:24px;right:24px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);box-shadow:var(--red-glow);pointer-events:none}
+.player > iframe,.player > video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain}
+.placeholder{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 50%, rgba(224,30,46,.16), transparent 70%),
+    repeating-linear-gradient(135deg, transparent 0 22px, rgba(255,255,255,.018) 22px 23px),
+    var(--coal);
+  color:var(--ink-2);font-size:15px;padding:20px;
+}
+.play{display:grid;place-items:center;width:clamp(64px,9vw,92px);height:clamp(64px,9vw,92px);border-radius:50%;background:var(--red-fill);color:#fff;box-shadow:0 0 0 10px rgba(224,30,46,.18), var(--red-glow)}
+.play svg{width:38%;height:38%;margin-left:6%}
+.placeholder small{font-size:13px;color:var(--ash)}
+.hero .cta-block{margin-top:clamp(28px,4vw,40px)}
+
+/* ============================================================
+   TESTIMONIOS
+   ============================================================ */
+.proof{background:radial-gradient(ellipse 70% 40% at 50% 0%, rgba(224,30,46,.07), transparent 70%), var(--night)}
+.proof-head{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,5vw,72px);align-items:end}
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,32px);margin:clamp(40px,5vw,64px) 0 0;padding:0;list-style:none}
+.story{display:flex;flex-direction:column}
+.clip{position:relative;aspect-ratio:9/16;border-radius:var(--r-panel);overflow:hidden;background:#111;box-shadow:0 30px 60px -32px var(--shadow-c)}
+.clip video{width:100%;height:100%;object-fit:cover;background:#000}
+.clip-btn{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:16px;border:0;background:linear-gradient(transparent 55%, rgba(0,0,0,.65));cursor:pointer;color:#fff}
+.clip-btn .play{width:56px;height:56px;box-shadow:0 0 0 7px rgba(224,30,46,.25)}
+.clip-btn span.len{margin-left:auto;align-self:flex-end;font-size:14px;font-weight:600;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:999px}
+.clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story-body{padding:20px 4px 0}
+.story-name{margin:0;font-size:20px;font-weight:700;color:var(--ink)}
+.story-income{margin:6px 0 0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.story-income b{font-family:var(--f-figure);font-weight:700;font-size:clamp(26px,2.4vw,32px);line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
+.story-income span{font-size:15px;color:var(--ash)}
+.story-text{margin:12px 0 0;font-size:16px;line-height:1.5;color:var(--ink-2)}
+.story-text strong{color:var(--ink);font-weight:600}
+
+.chats-head{margin:clamp(64px,8vw,104px) 0 0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.chats-head h3{margin:0;font-size:clamp(22px,2vw,28px);font-weight:700;letter-spacing:-.01em}
+.chats-head p{margin:0;color:var(--ash);font-size:16px}
+.chats{columns:3 260px;column-gap:clamp(14px,2vw,24px);margin-top:clamp(24px,3vw,36px)}
+.chats figure{break-inside:avoid;margin:0 0 clamp(14px,2vw,24px)}
+.chats img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line-strong);box-shadow:0 24px 50px -30px var(--shadow-c)}
+.chats figcaption{margin:8px 2px 0;font-size:14px;color:var(--ash)}
+
+/* ============================================================
+   PREGUNTAS FRECUENTES
+   ============================================================ */
+.faq-head{max-width:720px}
+.faq-head .lead{margin-top:20px}
+.faqs{margin:clamp(36px,5vw,56px) 0 0;border-top:1px solid var(--line-strong)}
+.faq{border-bottom:1px solid var(--line-strong)}
+.faq summary{
+  list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;
+  padding:clamp(20px,2.4vw,28px) 0;font-size:clamp(19px,1.7vw,24px);font-weight:600;line-height:1.3;color:var(--ink);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover .toggle{border-color:var(--red);color:var(--ink)}
+.toggle{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);color:var(--ink-2);transition:border-color .2s, background .2s, color .2s}
+.toggle::before,.toggle::after{content:"";position:absolute;width:14px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s var(--ease-out)}
+.toggle::after{transform:rotate(90deg)}
+.faq[open] .toggle{background:var(--red-fill);border-color:var(--red-fill);color:#fff}
+.faq[open] .toggle::after{transform:rotate(0)}
+.faq-body{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;padding:0 0 clamp(28px,3vw,40px)}
+.faq-body.no-video{grid-template-columns:1fr}
+.faq[open] .faq-body{animation:rise .4s var(--ease-out)}
+.faq-video{position:relative;aspect-ratio:var(--ratio,9/16);border-radius:14px;overflow:hidden;background:var(--coal);border:1px solid var(--line-strong)}
+.faq-video > iframe,.faq-video > video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:cover}
+.faq-video .placeholder{gap:12px;text-align:center}
+.faq-video .play{width:56px;height:56px;box-shadow:0 0 0 7px rgba(224,30,46,.18)}
+.faq-text{max-width:60ch}
+.faq-text p{margin:0;color:var(--ink-2);font-size:clamp(17px,1.3vw,19px)}
+.faq-text p + p{margin-top:14px}
+.faq-text strong{color:var(--ink);font-weight:600}
+
+/* ============================================================
+   CIERRE + PIE
+   ============================================================ */
+.final{text-align:center;overflow:hidden}
+.final::before{content:"";position:absolute;width:80vmax;height:80vmax;left:50%;bottom:-55vmax;transform:translateX(-50%);background:radial-gradient(closest-side, rgba(255,46,62,.16), rgba(255,46,62,0));pointer-events:none}
+.final .wrap{position:relative;max-width:760px}
+.final .lead{margin:22px auto 0}
+.final .cta-block{margin-top:36px}
+.proof-cta{margin-top:clamp(48px,6vw,72px);text-align:center}
+.cta.is-loading{opacity:.7;pointer-events:none}
+.foot{padding:36px var(--gutter) 48px;border-top:1px solid var(--line);background:var(--night)}
+.foot .wrap{display:grid;gap:14px;font-size:13px;line-height:1.55;color:var(--ash)}
+.foot p{margin:0;max-width:110ch}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:900px){
+  .proof-head{grid-template-columns:1fr}
+  .stories{grid-template-columns:1fr;max-width:360px;margin-left:auto;margin-right:auto}
+  .faq-body{grid-template-columns:1fr}
+  .faq-video{max-width:300px}
+}
+@media (max-width:560px){
+  .hero{padding-top:20px}
+  .brand{margin-bottom:28px}
+  .pre{font-size:14px;padding:7px 14px}
+  .cta{width:100%}
+  .player{border-radius:12px;margin:0 calc(var(--gutter) * -0.5)}
+}
+
+/* ============================================================
+   FORMULARIO DE APLICACIÓN (pantalla completa)
+   ============================================================ */
+html.apply-open,html.apply-open body{overflow:hidden}
+.apply{position:fixed;inset:0;z-index:200;background:rgba(5,4,3,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;padding:clamp(0px,3vw,32px)}
+.apply[hidden]{display:none}
+.apply-panel{
+  position:relative;width:100%;max-width:680px;height:100%;max-height:820px;display:flex;flex-direction:column;
+  background:radial-gradient(ellipse 80% 50% at 50% 0%, rgba(224,30,46,.10), transparent 70%), #0B0A08;color:#F5F1E8;
+  border:1px solid #3B3631;border-radius:20px;overflow:hidden;box-shadow:0 50px 120px -40px #000;
+  animation:rise .35s var(--ease-out);
+}
+.apply-progress{height:4px;background:#2A2622;flex:none}
+.apply-progress span{display:block;height:100%;background:#FF2E3E;box-shadow:0 0 14px rgba(255,46,62,.6);transform-origin:left;transform:scaleX(0);transition:transform .45s var(--ease-out)}
+.apply-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;flex:none}
+.apply-count{margin:0;font-size:14px;font-weight:600;color:#A39E94;font-variant-numeric:tabular-nums}
+.apply-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid #3B3631;background:#141210;color:#CFC9BD;cursor:pointer;transition:border-color .2s,color .2s}
+.apply-icon:hover{border-color:#A39E94;color:#F5F1E8}
+.apply-icon[hidden]{visibility:hidden;display:grid}
+.apply-icon svg{width:20px;height:20px}
+.apply-stage{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:clamp(12px,3vw,28px) clamp(20px,6vw,56px) 40px;display:flex}
+.apply-step{margin:auto 0;width:100%}
+.apply-step.is-in{animation:rise .4s var(--ease-out)}
+.apply-title{margin:0;font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:clamp(28px,4.2vw,42px);line-height:1;letter-spacing:-.005em;text-wrap:balance}
+.apply-help{margin:12px 0 0;color:#CFC9BD;font-size:17px;max-width:52ch}
+.apply-step .field{margin-top:22px}
+.apply-step form > .field:first-of-type{margin-top:28px}
+.field label{display:block;font-size:15px;font-weight:600;color:#F5F1E8;margin-bottom:8px}
+.field input,.apply-text textarea{
+  width:100%;min-height:56px;padding:14px 16px;border-radius:12px;border:1px solid #3B3631;background:#141210;color:#F5F1E8;
+  font:inherit;font-size:18px;transition:border-color .2s, box-shadow .2s;
+}
+.apply-text textarea{min-height:140px;resize:vertical;line-height:1.5;margin-top:24px}
+.field input::placeholder,.apply-text textarea::placeholder{color:#6F6A62}
+.field input:focus,.apply-text textarea:focus{outline:none;border-color:#FF2E3E;box-shadow:0 0 0 3px rgba(255,46,62,.25)}
+.field input[aria-invalid="true"]{border-color:#FF2E3E}
+.field-error{margin:6px 0 0;min-height:0;font-size:14px;color:#FF6B76}
+.field-error:empty{display:none}
+.phone{display:flex;gap:8px}
+.phone-country{position:relative;flex:none;display:flex;align-items:center;gap:8px;min-height:56px;padding:0 12px;border-radius:12px;border:1px solid #3B3631;background:#141210;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.phone-country img{width:24px;height:18px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.phone-country svg{width:16px;height:16px;color:#A39E94}
+.phone-country select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.phone-country:focus-within{border-color:#FF2E3E;box-shadow:0 0 0 3px rgba(255,46,62,.25)}
+.phone input{flex:1;min-width:0}
+.apply-next{margin-top:28px;width:100%}
+.choices{display:grid;gap:10px;margin-top:26px}
+.choice{
+  display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:12px 16px;text-align:left;
+  border-radius:12px;border:1px solid #3B3631;background:#141210;color:#F5F1E8;font-size:18px;font-weight:500;cursor:pointer;
+  transition:border-color .15s, background .15s, transform .1s;touch-action:manipulation;
+}
+.choice:hover{border-color:#A39E94}
+.choice:active{transform:scale(.99)}
+.choice kbd{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:8px;border:1px solid #3B3631;font:600 13px var(--f-body);color:#A39E94}
+.choice.is-picked{border-color:#E01E2E;background:linear-gradient(180deg, rgba(224,30,46,.2), rgba(224,30,46,.06))}
+.choice.is-picked kbd{background:#E01E2E;border-color:#E01E2E;color:#fff}
+.apply-end{text-align:center}
+.apply-end .apply-help{margin-left:auto;margin-right:auto}
+.apply-check{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 20px;border-radius:50%;background:#E01E2E;color:#fff;box-shadow:0 0 0 10px rgba(224,30,46,.18)}
+.apply-check svg{width:30px;height:30px}
+@media (max-width:560px){
+  .apply{padding:0}
+  .apply-panel{max-height:none;border-radius:0;border:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0s !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#vsl">Ir al video</a>
+
+<main>
+  <!-- ========================= HERO + VSL ========================= -->
+  <section class="section hero" aria-labelledby="titulo">
+    <div class="wrap">
+      <a class="brand" href="#" aria-label="Oscar Triana">
+        <span class="brand-mark" aria-hidden="true"><span>N</span></span>
+        <span class="brand-text">Oscar Triana</span>
+      </a>
+
+      <p class="pre"><span class="dot" aria-hidden="true"></span>Si hablas español, esto es para ti</p>
+
+      <h1 id="titulo" class="display headline">Empresas de Estados Unidos están buscando latinos para atender citas con sus clientes por Zoom</h1>
+      <p class="pay">
+        <span class="boxed" id="boxed">
+          <svg aria-hidden="true" preserveAspectRatio="none"><rect x="0" y="0" width="100%" height="100%" rx="10" pathLength="1"/></svg>
+          Y pagan de <span class="fig">US$ 2.000</span> a <span class="fig">6.000</span> al mes
+        </span>
+      </p>
+
+      <p class="sub">Trabajas desde tu casa, armas tu propio horario y hablas <strong>100&nbsp;% en español</strong>. No necesitas inglés ni haber vendido antes: en este video te muestro cómo funciona y cómo empezar.</p>
+
+      <div class="vsl" id="vsl">
+        <p class="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>Sube el volumen y mira el video completo</p>
+        <div class="player" id="vsl-player" data-video-slot>
+          <div class="placeholder">
+            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            <span>Aquí va tu VSL</span>
+            <small>Pega el enlace en vsl/config.js</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-block" data-cta>
+        <a class="cta" href="#aplicar" data-cta-link>
+          <span data-cta-text>Quiero aplicar</span>
+        </a>
+        <p class="cta-note" data-cta-note>Aplicar toma menos de 2 minutos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= TESTIMONIOS ========================= -->
+  <section class="section proof" data-theme="light" aria-labelledby="t-testimonios">
+    <div class="wrap">
+      <div class="proof-head">
+        <h2 id="t-testimonios" class="display h2">Empezaron sin experiencia. Hoy trabajan desde su casa.</h2>
+        <p class="lead">Ninguno sabía inglés ni había hecho una llamada de ventas por Zoom. Esto es lo que cuentan ellos mismos.</p>
+      </div>
+
+      <ul class="stories">
+        <li class="story">
+          <div class="clip">
+            <video src="../videos/testimonio-duvan.mp4" poster="../videos/testimonio-duvan.jpg" preload="none" playsinline controls aria-label="Testimonio de Duvan Libreros"></video>
+          </div>
+          <div class="story-body">
+            <p class="story-name">Duvan Libreros</p>
+            <p class="story-income"><b>US$ 2.500 – 4.000</b><span>en comisiones al mes</span></p>
+            <p class="story-text">Era operador logístico presencial y ganaba <strong>US$ 600 al mes</strong>. Hoy trabaja desde su casa, se mudó a una casa más grande y viajó en avión por primera vez con su familia.</p>
+          </div>
+        </li>
+        <li class="story">
+          <div class="clip">
+            <video src="../videos/testimonio-yuli.mp4" poster="../videos/testimonio-yuli.jpg" preload="none" playsinline controls aria-label="Testimonio de Yuli Velásquez"></video>
+          </div>
+          <div class="story-body">
+            <p class="story-name">Yuli Velásquez</p>
+            <p class="story-income"><b>US$ 4.000 – 5.000</b><span>en comisiones al mes</span></p>
+            <p class="story-text">Trabajaba de forma presencial. Hoy vende desde su casa, se mudó con sus hijos a una mejor zona y pasó de <strong>top closer a líder de equipo</strong>.</p>
+          </div>
+        </li>
+        <li class="story">
+          <div class="clip">
+            <video src="../videos/testimonio-sergio.mp4" poster="../videos/testimonio-sergio.jpg" preload="none" playsinline controls aria-label="Testimonio de Sergio Salamanca"></video>
+          </div>
+          <div class="story-body">
+            <p class="story-name">Sergio Salamanca</p>
+            <p class="story-income"><b>US$ 2.500 – 3.500</b><span>en comisiones al mes</span></p>
+            <p class="story-text">Ingeniero, tenía un minimarket y <strong>manejaba Uber</strong> para sacar adelante a su familia. Hoy atiende llamadas por Zoom desde su casa.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="chats-head">
+        <h3>Mensajes que nos llegan</h3>
+        <p>Capturas reales de WhatsApp, compartidas con permiso.</p>
+      </div>
+      <div class="chats">
+        <figure><img src="../img/testimonios/camila-patarroyo.jpg" width="1100" height="729" loading="lazy" alt="Mensaje de Camila Patarroyo: cuenta que logró cerrar ventas high ticket y que ya supera los 5.000 dólares mensuales."><figcaption>Camila Patarroyo</figcaption></figure>
+        <figure><img src="../img/testimonios/henry-molina.jpg" width="981" height="1100" loading="lazy" alt="Mensaje de Henry Molina: agradece las técnicas aprendidas y cuenta que va de primero en el grupo de su empresa."><figcaption>Henry Molina</figcaption></figure>
+        <figure><img src="../img/testimonios/laura-salamanca.jpg" width="884" height="1400" loading="lazy" alt="Mensaje de Laura Salamanca sobre cómo aprendió a vender high ticket ayudando a las personas."><figcaption>Laura Salamanca</figcaption></figure>
+        <figure><img src="../img/testimonios/deissy-naranjo.jpg" width="964" height="1100" loading="lazy" alt="Mensaje de Deissy Naranjo: dice que hoy es una mejor closer y se siente preparada para cerrar ventas de alto nivel."><figcaption>Deissy Naranjo</figcaption></figure>
+        <figure><img src="../img/testimonios/sergio-feedback.jpg" width="1100" height="692" loading="lazy" alt="Mensaje de Sergio Salamanca después de una llamada de ventas."><figcaption>Sergio Salamanca</figcaption></figure>
+        <figure><img src="../img/testimonios/luz-ramirez.jpg" width="919" height="1400" loading="lazy" alt="Mensaje de Luz Ramírez sobre una venta de 2.500 dólares cerrada de contado."><figcaption>Luz Ramírez</figcaption></figure>
+        <figure><img src="../img/testimonios/ingrid-arias.jpg" width="1100" height="612" loading="lazy" alt="Mensaje de Ingrid Arias: cuenta que aprendió en meses lo que no había aprendido en años."><figcaption>Ingrid Arias</figcaption></figure>
+      </div>
+
+      <div class="cta-block proof-cta" data-cta>
+        <a class="cta" href="#aplicar" data-cta-link><span data-cta-text>Quiero aplicar</span></a>
+        <p class="cta-note" data-cta-note>Aplicar toma menos de 2 minutos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= PREGUNTAS FRECUENTES ========================= -->
+  <section class="section" aria-labelledby="t-faq">
+    <div class="wrap">
+      <div class="faq-head">
+        <h2 id="t-faq" class="display h2">Preguntas frecuentes</h2>
+        <p class="lead">Grabé un video corto para responder cada una. Toca la pregunta para verlo.</p>
+      </div>
+
+      <!--
+        Cada pregunta tiene su video en data-video. Acepta enlaces de YouTube, Vimeo,
+        Wistia/otro iframe o un archivo .mp4 (por ejemplo "../videos/faq-ingles.mp4").
+        Si lo dejas vacío se muestra el recuadro "Video en camino".
+        data-ratio cambia la forma del video: "9/16" vertical (celular) o "16/9" horizontal.
+      -->
+      <div class="faqs">
+        <details class="faq" data-video="" data-ratio="9/16">
+          <summary>¿Qué hago exactamente en este trabajo?<span class="toggle" aria-hidden="true"></span></summary>
+          <div class="faq-body">
+            <div class="faq-video" data-video-slot></div>
+            <div class="faq-text">
+              <p>Hablas por Zoom con personas que <strong>ya pidieron información</strong> sobre el programa o servicio de una empresa. Las escuchas, entiendes qué necesitan y las ayudas a decidir si es para ellas.</p>
+              <p>No llamas en frío ni persigues a nadie: las citas llegan agendadas a tu calendario.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="faq" data-video="" data-ratio="9/16">
+          <summary>¿Necesito saber inglés?<span class="toggle" aria-hidden="true"></span></summary>
+          <div class="faq-body">
+            <div class="faq-video" data-video-slot></div>
+            <div class="faq-text">
+              <p>No. Las empresas con las que trabajas venden a clientes de habla hispana, así que <strong>todas tus llamadas son en español</strong>.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="faq" data-video="" data-ratio="9/16">
+          <summary>Nunca he vendido nada. ¿Puedo hacerlo?<span class="toggle" aria-hidden="true"></span></summary>
+          <div class="faq-body">
+            <div class="faq-video" data-video-slot></div>
+            <div class="faq-text">
+              <p>Sí. La mayoría de las personas que entrenamos llegó sin experiencia en ventas. Aprendes el <strong>Método NEO</strong> paso a paso y practicas con llamadas simuladas antes de hablar con un cliente real.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="faq" data-video="" data-ratio="9/16">
+          <summary>¿Cuánto tiempo necesito al día?<span class="toggle" aria-hidden="true"></span></summary>
+          <div class="faq-body">
+            <div class="faq-video" data-video-slot></div>
+            <div class="faq-text">
+              <p>Tú decides en qué horarios recibes citas. Durante el entrenamiento son <strong>3 sesiones en vivo de 1 hora por semana</strong>, más la práctica que dejamos entre clases.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="faq" data-video="" data-ratio="9/16">
+          <summary>¿Cómo y cuánto me pagan?<span class="toggle" aria-hidden="true"></span></summary>
+          <div class="faq-body">
+            <div class="faq-video" data-video-slot></div>
+            <div class="faq-text">
+              <p>Ganas una <strong>comisión en dólares</strong> por cada venta que cierras; en ventas de alto valor suele estar entre el 8 y el 15 %. Lo que ganes depende de tu nivel, de tu constancia y de la oferta donde trabajes.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="faq" data-video="" data-ratio="9/16">
+          <summary>¿Ustedes me ayudan a conseguir el trabajo?<span class="toggle" aria-hidden="true"></span></summary>
+          <div class="faq-body">
+            <div class="faq-video" data-video-slot></div>
+            <div class="faq-text">
+              <p>Sí. Armamos contigo tu perfil con tu certificación, te conectamos con negocios que buscan personas entrenadas y, <strong>durante tu primer mes</strong>, revisamos tus llamadas contigo hasta tus primeros cierres.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="faq" data-video="" data-ratio="9/16">
+          <summary>¿Cómo sé que esto es real?<span class="toggle" aria-hidden="true"></span></summary>
+          <div class="faq-body">
+            <div class="faq-video" data-video-slot></div>
+            <div class="faq-text">
+              <p>Mira los testimonios de arriba: son personas reales, con nombre y apellido, contando su historia en video. Y antes de empezar hablas conmigo o con mi equipo para resolver cualquier duda.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="faq" data-video="" data-ratio="9/16">
+          <summary>¿Qué necesito para empezar?<span class="toggle" aria-hidden="true"></span></summary>
+          <div class="faq-body">
+            <div class="faq-video" data-video-slot></div>
+            <div class="faq-text">
+              <p>Un computador, internet estable, audífonos con micrófono y ganas de practicar cada semana. Puedes hacerlo desde cualquier país de Latinoamérica.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="faq" data-video="" data-ratio="9/16">
+          <summary>¿Qué pasa después de aplicar?<span class="toggle" aria-hidden="true"></span></summary>
+          <div class="faq-body">
+            <div class="faq-video" data-video-slot></div>
+            <div class="faq-text">
+              <p>Llenas un formulario corto y agendamos una llamada contigo para conocerte y ver si este camino es para ti. Si no lo es, te lo decimos con honestidad.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= CIERRE ========================= -->
+  <section class="section final" aria-labelledby="t-final">
+    <div class="wrap">
+      <h2 id="t-final" class="display h2">Tu próximo trabajo puede estar a una llamada de distancia</h2>
+      <p class="lead">Aplica hoy y te contamos, sin compromiso, si este camino es para ti.</p>
+      <div class="cta-block" data-cta>
+        <a class="cta" href="#aplicar" data-cta-link>
+          <span data-cta-text>Quiero aplicar</span>
+        </a>
+        <p class="cta-note" data-cta-note>Aplicar toma menos de 2 minutos.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Los resultados que ves en esta página son de personas reales y no son típicos ni una promesa de ingresos. Lo que ganes depende de tu dedicación, de tu nivel comercial y de las ofertas donde trabajes.</p>
+    <p>Este sitio no forma parte de Facebook, Instagram ni Meta Platforms, Inc., y no está respaldado por ellos.</p>
+    <p>© <span id="year">2026</span> Oscar Triana. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="paises.js"></script>
+<script>
+const CONFIG = window.NEO_CONFIG;
+(function(){
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- convierte un enlace en el reproductor correcto ---------- */
+  function embed(slot, src, opts = {}){
+    if (!src) return null;
+    let el;
+    const yt = src.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
+    const vm = src.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if (/\.(mp4|webm|mov)(\?|$)/i.test(src)){
+      el = document.createElement("video");
+      el.src = src; el.controls = true; el.playsInline = true; el.preload = "metadata";
+      if (opts.poster) el.poster = opts.poster;
+    } else {
+      el = document.createElement("iframe");
+      el.src = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}?rel=0&modestbranding=1&playsinline=1`
+             : vm ? `https://player.vimeo.com/video/${vm[1]}?title=0&byline=0&portrait=0`
+             : src;
+      el.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+      el.allowFullscreen = true;
+      el.loading = opts.lazy ? "lazy" : "eager";
+    }
+    el.title = opts.title || "Video";
+    slot.replaceChildren(el);
+    return el;
+  }
+
+  const placeholderHTML = label =>
+    `<div class="placeholder"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span>${label}</span></div>`;
+
+  /* ---------- VSL ---------- */
+  const vslEl = embed(document.getElementById("vsl-player"), CONFIG.vsl, { poster: CONFIG.vslPoster, title: "Video principal" });
+
+  /* ---------- botones ---------- */
+  document.querySelectorAll("[data-cta-text]").forEach(s => s.textContent = CONFIG.cta.texto);
+  document.querySelectorAll("[data-cta-note]").forEach(p => { p.textContent = CONFIG.cta.nota; p.hidden = !CONFIG.cta.nota; });
+
+  const delay = Number(CONFIG.cta.mostrarDespuesDe) || 0;
+  const heroCta = document.querySelector(".hero [data-cta]");
+  if (delay > 0 && CONFIG.vsl){
+    heroCta.hidden = true;
+    const reveal = () => { if (!heroCta.hidden) return; heroCta.hidden = false; heroCta.classList.add("is-revealed"); };
+    if (vslEl && vslEl.tagName === "VIDEO"){
+      vslEl.addEventListener("timeupdate", () => { if (vslEl.currentTime >= delay) reveal(); });
+    } else {
+      setTimeout(reveal, delay * 1000);
+    }
+  }
+
+  /* ---------- preguntas frecuentes: el video carga al abrir ---------- */
+  document.querySelectorAll(".faq").forEach(faq => {
+    const slot = faq.querySelector("[data-video-slot]");
+    const src = faq.dataset.video.trim();
+    slot.style.setProperty("--ratio", faq.dataset.ratio || "9/16");
+    if (!src){ slot.innerHTML = placeholderHTML("Video en camino"); return; }
+    let loaded = false;
+    faq.addEventListener("toggle", () => {
+      if (faq.open && !loaded){ embed(slot, src, { title: faq.querySelector("summary").textContent }); loaded = true; }
+      if (!faq.open){ const v = slot.querySelector("video"); if (v) v.pause(); }
+    });
+  });
+
+  /* ---------- un solo video de testimonio sonando a la vez ---------- */
+  const clips = document.querySelectorAll(".clip video");
+  clips.forEach(v => v.addEventListener("play", () => clips.forEach(o => { if (o !== v) o.pause(); })));
+
+  /* ---------- recuadro rojo del titular ---------- */
+  const boxed = document.getElementById("boxed");
+  if (reduceMotion) boxed.querySelector("rect").style.strokeDashoffset = 0;
+  else requestAnimationFrame(() => boxed.classList.add("is-drawn"));
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+<script src="formulario.js"></script>
+</body>
+</html>
