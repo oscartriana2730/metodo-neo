@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel de prospectos | Oscar Triana</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0A08">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prospectos">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Panel móvil primero: periodo, cifras, embudo, temperatura, días y lista de prospectos. */
+:root{
+  --night:#0B0A08; --coal:#141210; --coal-2:#1C1916; --line:#2A2622; --line-strong:#3B3631;
+  --ink:#F5F1E8; --ink-2:#CFC9BD; --ash:#A39E94;
+  --red:#FF2E3E; --red-fill:#E01E2E;
+  --ok:#3FBF72; --bad:#FF6B76;
+  --hot:#D93025; --warm:#E8710A; --nurture:#FBCA0F; --cool:#99C6F8; --cold:#2F6FE0;
+  --f-display:"Anton","Impact","Arial Narrow",sans-serif;
+  --f-body:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-fig:"Rajdhani","Instrument Sans",ui-sans-serif,sans-serif;
+  --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;display:grid;gap:18px}
+
+/* encabezado */
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.top h1{margin:0;font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:clamp(28px,5vw,40px);line-height:1;letter-spacing:.005em;margin-right:auto}
+.top h1 span{color:var(--red)}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ash)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.live.is-off i{background:var(--ash);box-shadow:none}
+.btn{appearance:none;border:1px solid var(--line-strong);background:var(--coal);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:38px;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--ash)}
+.btn-red{background:var(--red-fill);border-color:var(--red-fill);color:#fff;font-family:var(--f-display);text-transform:uppercase;font-size:18px;letter-spacing:.01em;border-radius:12px;min-height:52px;padding:12px 22px}
+
+/* periodo */
+.period{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px}
+.field{display:grid;gap:4px;font-size:13px;color:var(--ash)}
+.select{appearance:none;-webkit-appearance:none;background:var(--coal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23FF2E3E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
+  border:1px solid var(--line-strong);border-radius:12px;padding:10px 42px 10px 14px;min-height:48px;min-width:220px;font-size:17px;font-weight:600;color:var(--ink);cursor:pointer}
+.select:hover{border-color:var(--ash)}
+.date{background:var(--coal);border:1px solid var(--line-strong);border-radius:12px;padding:10px 12px;min-height:48px;font-size:16px;color-scheme:dark}
+.range{font-size:14px;color:var(--ash);padding-bottom:12px}
+.range b{color:var(--ink);font-weight:600}
+
+/* resumen */
+.takeaway{margin:0;font-size:clamp(17px,2.2vw,20px);color:var(--ink-2);max-width:60ch}
+.takeaway b{color:var(--ink)}
+
+/* cifras */
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:760px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--coal);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:2px;min-width:0}
+.kpi h3{margin:0;font-size:13px;font-weight:500;color:var(--ash)}
+.kpi .n{font-family:var(--f-fig);font-weight:700;font-size:clamp(34px,6vw,46px);line-height:1;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12.5px;color:var(--ash);min-height:1.3em}
+.up{color:var(--ok)} .down{color:var(--bad)}
+
+/* tarjetas */
+.grid2{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.card{background:var(--coal);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px;align-content:start;min-width:0}
+.card h2{margin:0;font-size:17px;font-weight:600}
+.note{margin:0;font-size:13px;color:var(--ash)}
+
+/* embudo */
+.step{display:grid;gap:5px}
+.step-top{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.step-top b{font-family:var(--f-fig);font-size:18px;font-variant-numeric:tabular-nums}
+.step-top small{color:var(--ash);font-weight:500;font-size:13px;margin-left:6px;font-family:var(--f-body)}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red-fill),var(--red));border-radius:6px;transition:width .5s cubic-bezier(.22,1,.36,1)}
+
+/* temperatura */
+.tbar{display:flex;height:20px;border-radius:6px;overflow:hidden;background:var(--line)}
+.tbar span{display:block;height:100%}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.legend li{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:10px;font-size:13px;color:var(--ash)}
+.legend b{font-family:var(--f-fig);font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums}
+.pill{display:inline-block;justify-self:start;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.05em}
+.st-HOT{background:var(--hot);color:#fff}
+.st-WARM{background:var(--warm);color:#fff}
+.st-NURTURE{background:var(--nurture);color:#3F2E00}
+.st-COOL{background:var(--cool);color:#0A3373}
+.st-COLD{background:var(--cold);color:#fff}
+.st-NONE{background:var(--line-strong);color:var(--ink-2)}
+
+/* gráfico */
+.chart{position:relative;height:190px;display:flex;align-items:flex-end;gap:2px;padding:18px 0 22px;border-bottom:1px solid var(--line-strong)}
+.chart .col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;cursor:default}
+.chart .col i{display:block;width:100%;max-width:34px;background:var(--red-fill);border-radius:3px 3px 0 0;min-height:0}
+.chart .col i.zero{background:var(--line);height:2px!important}
+.chart .col em{position:absolute;bottom:-20px;font-style:normal;font-size:11px;color:var(--ash);white-space:nowrap}
+.chart .col b{font-family:var(--f-fig);font-size:13px;color:var(--ink);margin-bottom:2px}
+.chart .col:hover i:not(.zero){background:var(--red)}
+
+/* prospectos */
+.list{display:grid;gap:10px}
+.p{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:7px;background:var(--night);min-width:0}
+.p-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.p-name{font-weight:600;font-size:16px;margin-right:auto;overflow-wrap:anywhere}
+.p-score{font-family:var(--f-fig);font-size:16px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.p-meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ash)}
+.p-where{font-size:13.5px}
+.p-where em{font-style:normal;color:var(--ash)}
+.p-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.wa{display:inline-flex;align-items:center;gap:6px;background:#1F8F4E;color:#fff;text-decoration:none;border-radius:999px;padding:7px 14px;min-height:36px;font-size:14px;font-weight:600}
+.wa svg{width:16px;height:16px}
+details{font-size:14px;flex-basis:100%}
+summary{cursor:pointer;color:var(--ink-2);padding:4px 0;font-weight:500}
+summary::marker{color:var(--red)}
+.res{display:grid;gap:3px;margin-top:6px;padding:10px 12px;border-radius:10px;background:var(--coal-2)}
+.res div{overflow-wrap:anywhere;color:var(--ink)}
+.res span{color:var(--red);font-weight:700}
+.act{margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(232,113,10,.14);border:1px solid rgba(232,113,10,.35);font-weight:600}
+.empty{margin:0;color:var(--ash)}
+
+/* acceso */
+.login{max-width:460px;margin:12vh auto 0;display:grid;gap:14px;text-align:center}
+.login h1{margin:0;font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:34px;line-height:1}
+.login p{margin:0;color:var(--ink-2)}
+.login input{width:100%;background:var(--coal);border:1px solid var(--line-strong);border-radius:12px;padding:14px;min-height:52px;font-size:16px;text-align:center}
+.login .err{color:var(--bad);font-size:14px;min-height:1.4em}
+.foot{font-size:12.5px;color:var(--ash);display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center}
+.skel{color:transparent!important;background:var(--coal-2);border-radius:6px;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.5}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- acceso -->
+<main class="login" id="login" hidden>
+  <h1>Panel de <span style="color:var(--red)">prospectos</span></h1>
+  <p>Pega la clave del panel. Solo la pides una vez en este dispositivo.</p>
+  <form id="f-login">
+    <label for="clave" class="field" style="text-align:left">Clave del panel</label>
+    <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+    <p class="err" id="login-err" role="alert"></p>
+    <button class="btn-red btn" type="submit" style="width:100%">Entrar</button>
+  </form>
+</main>
+
+<!-- panel -->
+<main class="wrap" id="panel" hidden>
+  <header class="top">
+    <h1>Prospectos <span>NEO</span></h1>
+    <span class="live" id="live"><i></i><span id="live-txt">Conectando…</span></span>
+    <button class="btn" id="b-actualizar" type="button">Actualizar</button>
+  </header>
+
+  <section class="period" aria-label="Periodo">
+    <label class="field" for="periodo">Ver
+      <select class="select" id="periodo">
+        <option value="hoy">Hoy</option>
+        <option value="ayer">Ayer</option>
+        <option value="semana">Esta semana</option>
+        <option value="semana_pasada">Semana pasada</option>
+        <option value="mes" selected>Este mes</option>
+        <option value="mes_pasado">Mes pasado</option>
+        <option value="ult7">Últimos 7 días</option>
+        <option value="ult30">Últimos 30 días</option>
+        <option value="anio">Este año</option>
+        <option value="todo">Todo</option>
+        <option value="personalizado">Personalizado…</option>
+      </select>
+    </label>
+    <label class="field" for="desde" id="w-desde" hidden>Desde<input class="date" type="date" id="desde" min="2025-01-01" max="2035-12-31"></label>
+    <label class="field" for="hasta" id="w-hasta" hidden>Hasta<input class="date" type="date" id="hasta" min="2025-01-01" max="2035-12-31"></label>
+    <div class="range" id="rango"></div>
+  </section>
+
+  <p class="takeaway" id="frase"><span class="skel">Cargando los prospectos de la hoja…</span></p>
+
+  <section class="kpis" aria-label="Cifras del periodo">
+    <div class="kpi"><h3>Dejaron sus datos</h3><div class="n" id="k-registrados">—</div><div class="d" id="d-registrados"></div></div>
+    <div class="kpi"><h3>Completaron el formulario</h3><div class="n" id="k-completaron">—</div><div class="d" id="d-completaron"></div></div>
+    <div class="kpi"><h3>Agendaron llamada</h3><div class="n" id="k-agendaron">—</div><div class="d" id="d-agendaron"></div></div>
+    <div class="kpi"><h3>Calificación promedio</h3><div class="n" id="k-calificacion">—</div><div class="d" id="d-calificacion"></div></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Embudo</h2>
+      <p class="note">Porcentaje que pasa de cada etapa a la siguiente.</p>
+      <div id="embudo" style="display:grid;gap:12px"></div>
+    </section>
+    <section class="card">
+      <h2>Calificación</h2>
+      <p class="note">Solo quienes terminaron el formulario. COLD no ve el calendario.</p>
+      <div class="tbar" id="tbar" role="img" aria-label="Distribución por calificación"></div>
+      <ul class="legend" id="leyenda"></ul>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2 id="t-chart">Registros por día</h2>
+    <div class="chart" id="chart" role="img" aria-label="Registros en el periodo"></div>
+  </section>
+
+  <section class="card">
+    <h2>Prospectos del periodo</h2>
+    <p class="note">Los más recientes primero. Toca "Ver resumen" para leer sus respuestas y qué debe hacer el closer.</p>
+    <div class="list" id="lista"></div>
+    <button class="btn" id="b-mas" type="button" hidden style="justify-self:start">Ver más prospectos</button>
+  </section>
+
+  <footer class="foot">
+    <span id="generado"></span>
+    <button class="btn" id="b-salir" type="button">Cerrar sesión en este dispositivo</button>
+  </footer>
+</main>
+
+<script>
+/* ============================================================
+   CONFIGURACIÓN
+   ============================================================ */
+const API = "https://script.google.com/macros/s/AKfycbylIy3VyWMKmTqyjdkohOuCivo-FCgWUGmWgVl06mPXwQOgqma4xNQ4Xb3hS2Prv02g7A/exec";
+const CADA = 60;   // segundos entre actualizaciones automáticas mientras el panel está abierto
+
+/* ---------- fechas en hora de Colombia ---------- */
+const NEO = (function(){
+  const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const pad = n => String(n).padStart(2,'0');
+  const hoy = () => new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).slice(0,10);
+  const aUTC = s => { const [y,m,d] = s.split('-').map(Number); return Date.UTC(y,m-1,d); };
+  const deUTC = t => { const d = new Date(t); return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate()); };
+  const suma = (s,n) => deUTC(aUTC(s)+n*864e5);
+  const diaSemana = s => { const w = new Date(aUTC(s)).getUTCDay(); return w===0?7:w; };   // lunes=1 … domingo=7
+  const finMes = s => { const [y,m] = s.split('-').map(Number); return deUTC(Date.UTC(y,m,0)); };
+  const mesAntes = s => { const [y,m] = s.split('-').map(Number); return deUTC(Date.UTC(y,m-2,1)); };
+  const dias = (a,b) => Math.round((aUTC(b)-aUTC(a))/864e5);
+  function leerFecha(t){   // "01/12/2026 10:48" → {dia:"2026-12-01", hora:"10:48"}
+    const m = String(t||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
+    return m ? {dia: m[3]+'-'+pad(m[2])+'-'+pad(m[1]), hora: m[4] ? pad(m[4])+':'+m[5] : ''} : null;
+  }
+  const corto = s => { const [y,m,d] = s.split('-').map(Number); return d+' '+MES[m-1]+' '+y; };
+  function rango(p, desde, hasta){
+    const h = hoy(); let a, b, pa = null, pb = null, prev = '';
+    if (p === 'hoy'){ a = b = h; pa = pb = suma(h,-1); prev = 'ayer'; }
+    else if (p === 'ayer'){ a = b = suma(h,-1); pa = pb = suma(h,-2); prev = 'el día anterior'; }
+    else if (p === 'semana'){ a = suma(h,1-diaSemana(h)); b = suma(a,6); pa = suma(a,-7); pb = suma(h,-7); prev = 'los mismos días de la semana pasada'; }
+    else if (p === 'semana_pasada'){ a = suma(h,1-diaSemana(h)-7); b = suma(a,6); pa = suma(a,-7); pb = suma(a,-1); prev = 'la semana anterior'; }
+    else if (p === 'mes'){ a = h.slice(0,8)+'01'; b = finMes(h); pa = mesAntes(h); pb = suma(pa, Math.min(dias(a,h), dias(pa,finMes(pa)))); prev = 'los mismos días del mes pasado'; }
+    else if (p === 'mes_pasado'){ a = mesAntes(h); b = finMes(a); pa = mesAntes(a); pb = finMes(pa); prev = 'el mes anterior'; }
+    else if (p === 'ult7'){ a = suma(h,-6); b = h; pa = suma(h,-13); pb = suma(h,-7); prev = 'los 7 días anteriores'; }
+    else if (p === 'ult30'){ a = suma(h,-29); b = h; pa = suma(h,-59); pb = suma(h,-30); prev = 'los 30 días anteriores'; }
+    else if (p === 'anio'){ a = h.slice(0,4)+'-01-01'; b = h.slice(0,4)+'-12-31'; const y = String(Number(h.slice(0,4))-1); pa = y+'-01-01'; pb = y+h.slice(4); prev = 'el mismo tramo del año pasado'; }
+    else if (p === 'personalizado' && desde && hasta && desde <= hasta){ a = desde; b = hasta; const n = dias(a,b)+1; pa = suma(a,-n); pb = suma(a,-1); prev = 'el periodo anterior del mismo largo'; }
+    else { a = '2000-01-01'; b = '2100-12-31'; }
+    return {a, b, pa, pb, prev, hoy: h, todo: a === '2000-01-01'};
+  }
+  return {hoy, suma, dias, leerFecha, corto, rango};
+})();
+
+/* ---------- estado ---------- */
+const $ = id => document.getElementById(id);
+const nf = new Intl.NumberFormat('es-CO');
+const pct = (a, b) => b ? Math.round(a / b * 100) + ' %' : '—';
+const ESTADOS = ['HOT','WARM','NURTURE','COOL','COLD'];
+const ETQ = {HOT:'Caliente', WARM:'Tibio', NURTURE:'En nutrición', COOL:'Semifrío', COLD:'Frío'};
+let filas = [], generado = null, mostrar = 20, timer = null;
+
+const leerLS = k => { try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } };
+const guardarLS = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch(e){} };
+
+/* ---------- datos ---------- */
+async function cargar(){
+  const clave = leerLS('neo_panel_clave');
+  if (!clave){ mostrarLogin(); return false; }
+  $('live').classList.add('is-off'); $('live-txt').textContent = 'Actualizando…';
+  try{
+    const r = await fetch(API + '?accion=panel&clave=' + encodeURIComponent(clave), {cache: 'no-store'});
+    const j = await r.json();
+    if (!j.ok){
+      if (j.error === 'clave'){ guardarLS('neo_panel_clave', ''); mostrarLogin('La clave no es válida. Revísala en Apps Script (función configurar).'); return false; }
+      throw new Error(j.error || 'respuesta inválida');
+    }
+    const col = j.columnas || [];
+    filas = (j.filas || []).map(r => Object.fromEntries(col.map((c, i) => [String(c).trim(), r[i] === '' ? null : r[i]])));
+    generado = new Date(j.generado || Date.now());
+    $('live').classList.remove('is-off'); $('live-txt').textContent = 'En vivo';
+    $('generado').textContent = 'Datos de la hoja a las ' + generado.toLocaleTimeString('es-CO', {hour: '2-digit', minute: '2-digit'}) + '. Se actualiza cada minuto mientras el panel está abierto.';
+    pintar();
+    return true;
+  } catch(e){
+    $('live-txt').textContent = 'Sin conexión, reintentando';
+    if (!filas.length) $('frase').textContent = 'No se pudo leer la hoja. Revisa tu conexión; el panel vuelve a intentar en un minuto.';
+    return false;
+  }
+}
+
+/* ---------- cálculos del periodo ---------- */
+function periodo(){
+  return {p: $('periodo').value, desde: $('desde').value, hasta: $('hasta').value};
+}
+function enRango(a, b){
+  return filas.map(x => ({x, f: NEO.leerFecha(x['Fecha de registro'])}))
+    .filter(o => o.f && o.f.dia >= a && o.f.dia <= b)
+    .sort((u, v) => (v.f.dia + v.f.hora).localeCompare(u.f.dia + u.f.hora));
+}
+function cifras(lista){
+  const sc = lista.map(o => o.x['Lead Score']).filter(v => v !== null && v !== '' && !isNaN(Number(v))).map(Number);
+  return {
+    registrados: lista.length,
+    completaron: lista.filter(o => o.x['Formulario completo'] === 'Sí').length,
+    agendaron: lista.filter(o => o.x['Agendó llamada'] === 'Sí').length,
+    calificacion: sc.length ? Math.round(sc.reduce((t, n) => t + n, 0) / sc.length) : null
+  };
+}
+
+/* ---------- dibujo ---------- */
+function el(tag, cls, txt){ const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+
+function pintar(){
+  const {p, desde, hasta} = periodo();
+  const r = NEO.rango(p, desde, hasta);
+  const lista = enRango(r.a, r.b);
+  const k = cifras(lista);
+  const ant = r.pa ? cifras(enRango(r.pa, r.pb)) : null;
+
+  $('rango').replaceChildren(document.createTextNode(r.todo ? 'Desde el inicio hasta hoy' : 'Del '), ...(r.todo ? [] : [el('b', '', r.a === r.b ? NEO.corto(r.a) : NEO.corto(r.a) + ' al ' + NEO.corto(r.b))]));
+  if (r.prev) $('rango').append(document.createTextNode(' · comparado con ' + r.prev));
+
+  // frase
+  const f = $('frase');
+  if (!k.registrados) f.textContent = 'Todavía no hay prospectos registrados en este periodo.';
+  else f.replaceChildren(
+    document.createTextNode('En este periodo '), el('b', '', nf.format(k.registrados) + (k.registrados === 1 ? ' persona dejó' : ' personas dejaron')),
+    document.createTextNode(' sus datos, ' + nf.format(k.completaron) + ' completaron el formulario y '),
+    el('b', '', nf.format(k.agendaron) + (k.agendaron === 1 ? ' agendó' : ' agendaron')),
+    document.createTextNode(' llamada (' + pct(k.agendaron, k.registrados) + ' de los registrados).'));
+
+  // cifras
+  [['registrados', n => nf.format(n)], ['completaron', n => nf.format(n)], ['agendaron', n => nf.format(n)], ['calificacion', n => n + '/100']].forEach(([c, fmt]) => {
+    $('k-' + c).textContent = k[c] === null ? '—' : fmt(k[c]);
+    const d = $('d-' + c); d.replaceChildren();
+    if ((c === 'completaron' || c === 'agendaron') && k.registrados) d.append(document.createTextNode(pct(k[c], k.registrados) + ' de los registrados'));
+    if (ant && ant[c] !== null && k[c] !== null){
+      const dif = k[c] - ant[c];
+      if (d.childNodes.length) d.append(document.createTextNode(' · '));
+      d.append(el('span', dif > 0 ? 'up' : dif < 0 ? 'down' : '', (dif > 0 ? '+' : dif < 0 ? '−' : '±') + nf.format(Math.abs(dif)) + (c === 'calificacion' ? ' pts' : '')), document.createTextNode(' vs. antes'));
+    }
+  });
+
+  // embudo
+  $('embudo').replaceChildren(...[
+    ['Dejaron sus datos', k.registrados, null],
+    ['Completaron el formulario', k.completaron, k.registrados],
+    ['Agendaron llamada', k.agendaron, k.completaron]
+  ].map(([n, v, base]) => {
+    const s = el('div', 'step'), t = el('div', 'step-top'), b = el('b', '', nf.format(v));
+    if (base !== null) b.append(el('small', '', pct(v, base)));
+    t.append(el('span', '', n), b);
+    const bar = el('div', 'bar'), i = el('i'); i.style.width = (k.registrados ? Math.max(v ? 2 : 0, v / k.registrados * 100) : 0) + '%';
+    bar.append(i); s.append(t, bar); return s;
+  }));
+
+  // calificación
+  const cnt = ESTADOS.map(e => ({e, n: lista.filter(o => o.x['Lead Status'] === e).length}));
+  const tot = cnt.reduce((s, x) => s + x.n, 0);
+  $('tbar').replaceChildren(...cnt.filter(x => x.n).map(x => { const s = el('span', 'st-' + x.e); s.style.width = (x.n / tot * 100) + '%'; return s; }));
+  $('tbar').setAttribute('aria-label', tot ? cnt.map(x => x.e + ' ' + x.n).join(', ') : 'Sin prospectos calificados');
+  $('leyenda').replaceChildren(...cnt.map(x => { const li = el('li'); li.append(el('span', 'pill st-' + x.e, x.e), el('span', '', ETQ[x.e] + (tot ? ' · ' + pct(x.n, tot) : '')), el('b', '', nf.format(x.n))); return li; }));
+
+  // por día u hora
+  const fechas = lista.map(o => o.f);
+  let datos;
+  if (r.a === r.b){
+    $('t-chart').textContent = 'Registros por hora';
+    datos = Array.from({length: 24}, (_, h) => ({k: String(h).padStart(2, '0') + ':00', e: String(h), n: fechas.filter(f => f.hora && Number(f.hora.slice(0, 2)) === h).length}));
+  } else {
+    $('t-chart').textContent = 'Registros por día';
+    let a = r.a, b = r.b < r.hoy ? r.b : r.hoy;
+    if (r.todo){ const ds = fechas.map(f => f.dia).sort(); a = ds[0] || r.hoy; b = r.hoy; }
+    if (NEO.dias(a, b) > 120) a = NEO.suma(b, -120);
+    datos = [];
+    for (let d = a; d <= b; d = NEO.suma(d, 1)){ const [, m, dd] = d.split('-'); datos.push({k: NEO.corto(d), e: Number(dd) + '/' + Number(m), n: fechas.filter(f => f.dia === d).length}); }
+  }
+  const max = Math.max(1, ...datos.map(d => d.n));
+  const cada = Math.max(1, Math.ceil(datos.length / Math.max(4, Math.floor($('chart').clientWidth / 46))));
+  $('chart').replaceChildren(...datos.map((d, i) => {
+    const c = el('div', 'col'); c.title = d.k + ': ' + d.n + (d.n === 1 ? ' registro' : ' registros');
+    if (d.n && datos.length <= 31) c.append(el('b', '', d.n));
+    const bar = el('i', d.n ? '' : 'zero'); if (d.n) bar.style.height = (d.n / max * 100) + '%';
+    c.append(bar);
+    if (i % cada === 0) c.append(el('em', '', d.e));
+    return c;
+  }));
+  $('chart').setAttribute('aria-label', $('t-chart').textContent + ', máximo ' + max);
+
+  // lista
+  $('b-mas').hidden = lista.length <= mostrar;
+  if (!lista.length){ $('lista').replaceChildren(el('p', 'empty', 'Nadie se ha registrado en este periodo. Los nuevos aparecen aquí apenas dejan sus datos.')); return; }
+  const h = NEO.hoy();
+  const cuando = f => !f ? '' : (f.dia === h ? 'Hoy ' : f.dia === NEO.suma(h, -1) ? 'Ayer ' : NEO.corto(f.dia) + ' ') + f.hora;
+  $('lista').replaceChildren(...lista.slice(0, mostrar).map(({x, f}) => {
+    const card = el('article', 'p');
+    const top = el('div', 'p-top');
+    const st = x['Lead Status'];
+    top.append(el('span', 'p-name', x['Nombre'] || 'Sin nombre'), el('span', 'pill st-' + (ESTADOS.includes(st) ? st : 'NONE'), st || 'SIN TERMINAR'));
+    if (x['Lead Score'] !== null) top.append(el('span', 'p-score', x['Lead Score'] + '/100'));
+    const meta = el('div', 'p-meta');
+    meta.append(el('span', '', cuando(f)));
+    if (x['País']) meta.append(el('span', '', x['País']));
+    if (x['Estado']) meta.append(el('span', '', x['Estado']));
+    if (x['Agendó llamada'] === 'Sí' && x['Fecha de la llamada']) meta.append(el('span', '', 'Llamada: ' + x['Fecha de la llamada']));
+    const wh = el('div', 'p-where'); wh.append(el('em', '', 'Se quedó en: '), document.createTextNode(x['Se quedó en'] || '—'));
+    const act = el('div', 'p-act');
+    const tel = String(x['Indicativo'] || '').replace(/\D/g, '') + String(x['Teléfono'] || '').replace(/\D/g, '');
+    if (tel.length >= 8){
+      const a = el('a', 'wa'); a.href = 'https://wa.me/' + tel; a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 0 1-4.5-4c-.4-.6-1.1-1.6-1.1-3s.7-2.1 1-2.4a1 1 0 0 1 .7-.4h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6a8.7 8.7 0 0 0 4.2 3.7c.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4s0 .8-.3 1.6z"/></svg>';
+      a.append(document.createTextNode('WhatsApp'));
+      act.append(a);
+    }
+    const det = el('details'); det.append(el('summary', '', 'Ver resumen'));
+    const res = el('div', 'res');
+    String(x['Resumen para el closer'] || 'Sin resumen todavía.').split('\n').forEach(l => {
+      const d = el('div'); const i = l.indexOf(': ');
+      if (i > 0) d.append(el('span', '', l.slice(0, i + 1) + ' '), document.createTextNode(l.slice(i + 2))); else d.textContent = l;
+      res.append(d);
+    });
+    det.append(res);
+    if (x['Qué debe hacer el closer']) det.append(el('div', 'act', x['Qué debe hacer el closer']));
+    act.append(det);
+    card.append(top, meta, wh, act);
+    return card;
+  }));
+}
+
+/* ---------- controles ---------- */
+function mostrarLogin(msg){
+  $('panel').hidden = true; $('login').hidden = false;
+  $('login-err').textContent = msg || '';
+  clearInterval(timer);
+}
+function mostrarPanel(){
+  $('login').hidden = true; $('panel').hidden = false;
+  clearInterval(timer);
+  timer = setInterval(() => { if (!document.hidden) cargar(); }, CADA * 1000);
+}
+
+$('f-login').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = $('clave').value.trim();
+  if (v.length < 20){ $('login-err').textContent = 'La clave es más larga. Cópiala completa del registro de Apps Script.'; return; }
+  guardarLS('neo_panel_clave', v);
+  $('login-err').textContent = 'Comprobando…';
+  mostrarPanel();
+  await cargar();
+});
+$('periodo').addEventListener('change', () => {
+  const per = $('periodo').value;
+  guardarLS('neo_panel_periodo', per);
+  const custom = per === 'personalizado';
+  $('w-desde').hidden = $('w-hasta').hidden = !custom;
+  if (custom && !$('desde').value){ $('hasta').value = NEO.hoy(); $('desde').value = NEO.suma(NEO.hoy(), -6); }
+  mostrar = 20; pintar();
+});
+['desde', 'hasta'].forEach(id => $(id).addEventListener('change', () => { if ($(id).value && $(id).validity.valid) pintar(); }));
+$('b-actualizar').addEventListener('click', cargar);
+$('b-mas').addEventListener('click', () => { mostrar += 20; pintar(); });
+$('b-salir').addEventListener('click', () => { guardarLS('neo_panel_clave', ''); filas = []; mostrarLogin(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('panel').hidden) cargar(); });
+window.addEventListener('resize', () => { if (filas.length) pintar(); });
+
+// arranque: la clave también se puede pasar una vez como #clave=... (se borra de la barra al instante)
+(function(){
+  const m = location.hash.match(/^#clave=([\w-]{20,})$/);
+  if (m){ guardarLS('neo_panel_clave', m[1]); history.replaceState(null, '', location.pathname + location.search); }
+  const per = leerLS('neo_panel_periodo');
+  if (per && [...$('periodo').options].some(o => o.value === per && o.value !== 'personalizado')) $('periodo').value = per;
+  if (leerLS('neo_panel_clave')){ mostrarPanel(); cargar(); } else mostrarLogin();
+})();
+</script>
+</body>
+</html>

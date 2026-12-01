@@ -6,6 +6,7 @@
  * INSTALACIÓN / ACTUALIZACIÓN
  *  1. En la hoja: Extensiones → Apps Script. Reemplaza todo el código por este archivo y guarda.
  *  2. Arriba, en el selector de funciones, elige "configurar" y pulsa Ejecutar (una sola vez).
+ *     También muestra la clave del panel de prospectos (panel/ en la landing).
  *     En el registro de ejecución aparece lo que debes agregar al final de tu URL /exec
  *     para el webhook de Cal.com (?origen=cal&clave=...).
  *  3. Implementar → Gestionar implementaciones → lápiz (editar) → Versión: "Nueva versión" → Implementar.
@@ -43,12 +44,24 @@ function configurar() {
     clave = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '').slice(0, 8);
     props.setProperty('CAL_CLAVE', clave);
   }
+  let clavePanel = props.getProperty('DASH_CLAVE');
+  if (!clavePanel) {
+    clavePanel = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '').slice(0, 8);
+    props.setProperty('DASH_CLAVE', clavePanel);
+  }
+  Logger.log('Clave del panel (la pegas una sola vez en el panel de prospectos):\n\n' + clavePanel + '\n');
   hojaRegistro();                      // crea la pestaña Registro si no existe
   // Desde el editor, Google no siempre devuelve la URL de la implementación publicada,
   // así que solo mostramos lo que hay que agregar al final de tu URL /exec.
   Logger.log('Agrega esto al final de tu URL /exec (Implementar → Gestionar implementaciones → URL de la aplicación web):\n\n' +
              '?origen=cal&clave=' + clave + '\n\n' +
              'Ejemplo: https://script.google.com/macros/s/TU_ID/exec?origen=cal&clave=' + clave);
+}
+
+/** Cambia la clave del panel si alguna vez se filtra. Luego pega la nueva en el panel. */
+function cambiarClavePanel() {
+  PropertiesService.getScriptProperties().deleteProperty('DASH_CLAVE');
+  configurar();
 }
 
 /** Cambia la clave si alguna vez se filtra. Luego actualiza la URL en Cal.com. */
@@ -60,8 +73,25 @@ function cambiarClave() {
 /* ================================================================
    ENTRADA
    ================================================================ */
-function doGet() {
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.accion === 'panel') return panel(p);
   return ContentService.createTextOutput('ok');
+}
+
+/* Panel de prospectos: entrega las filas solo a quien tenga la clave del panel. */
+function panel(p) {
+  const clave = PropertiesService.getScriptProperties().getProperty('DASH_CLAVE');
+  if (!clave || String(p.clave || '') !== clave) return json({ ok: false, error: 'clave' });
+  const sh = hoja();
+  const filas = sh.getLastRow(), cols = sh.getLastColumn();
+  const vals = filas ? sh.getRange(1, 1, filas, cols).getDisplayValues() : [[]];
+  return json({
+    ok: true,
+    generado: new Date().toISOString(),
+    columnas: vals[0],
+    filas: vals.slice(1).filter(r => r[0])
+  });
 }
 
 function doPost(e) {
