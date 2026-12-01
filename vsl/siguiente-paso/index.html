@@ -71,7 +71,7 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
     </a>
 
     <h1 id="titulo">Gracias por aplicar</h1>
-    <p class="lead"><span data-saludo></span>Mira este video corto: te explico por qué por ahora no vamos a agendar una llamada y qué puedes hacer para avanzar.</p>
+    <p class="lead" id="lead">Mira este video corto: te explico por qué por ahora no vamos a agendar una llamada y qué puedes hacer para avanzar.</p>
 
     <p class="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>Sube el volumen</p>
     <div class="player" id="player">
@@ -101,7 +101,10 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
 
   let lead = {};
   try{ lead = JSON.parse(localStorage.getItem("neo_lead") || "{}"); }catch(e){}
-  if (lead.nombre) document.querySelector("[data-saludo]").textContent = `${lead.nombre.split(" ")[0]}, `;
+  if (lead.nombre){
+    const p = document.getElementById("lead");
+    p.textContent = `${lead.nombre.split(" ")[0]}, mira` + p.textContent.slice("Mira".length);
+  }
 
   // botón al contenido gratuito de YouTube
   const btn = document.getElementById("cta-free");
