@@ -12,7 +12,7 @@
 <meta property="og:image" content="../img/oscar-triana.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Pinyon+Script&family=Instrument+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Corinthia:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    TOKENS · marca Oscar Triana / Método NEO
@@ -91,22 +91,15 @@ a{color:inherit}
 }
 .hero .wrap{position:relative;max-width:1000px}
 .brand{display:flex;width:fit-content;align-items:center;gap:10px;text-decoration:none;margin:0 auto clamp(24px,3vw,36px)}
-.brand-text{font-family:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;font-weight:400;font-size:clamp(54px,6vw,84px);line-height:1.05;letter-spacing:.01em;color:var(--ink);text-shadow:0 0 34px rgba(255,46,62,.22)}
+.brand-text{font-family:"Cherolina","Corinthia","Snell Roundhand",cursive;font-weight:400;font-size:clamp(66px,7.4vw,104px);line-height:1;letter-spacing:.01em;color:var(--ink);text-shadow:0 0 34px rgba(255,46,62,.22)}
 
 .pre{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;padding:8px 16px;border:1px solid var(--line-strong);border-radius:999px;font-size:15px;font-weight:500;color:var(--ink-2);background:color-mix(in srgb, var(--coal) 70%, transparent)}
 .pre .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:var(--red-glow);flex:none}
 
-.headline{font-size:clamp(32px,3.9vw,54px);margin:0 auto;max-width:24ch}
-.pay{display:block;margin:clamp(14px,2vw,22px) auto 0}
-.pay{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.2vw,28px);margin:clamp(16px,2.2vw,24px) auto 0;font-family:var(--f-display);font-size:clamp(24px,3.1vw,42px);line-height:1.05;text-transform:uppercase;color:var(--ink);text-wrap:balance}
-.pay-text{min-width:0}
-.pay .amt{background:linear-gradient(180deg,#FF7480 0%,#FF2E3E 55%,#C81626 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,46,62,.35));white-space:nowrap}
-.pay-line{flex:0 1 clamp(40px,9vw,120px);height:1px;background:linear-gradient(90deg,transparent,rgba(255,46,62,.9));transform:scaleX(0);transform-origin:right;animation:line 1s var(--ease-out) .3s forwards}
-.pay-line:last-child{background:linear-gradient(270deg,transparent,rgba(255,46,62,.9));transform-origin:left}
-@keyframes line{to{transform:scaleX(1)}}
-.perks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;list-style:none;margin:clamp(18px,2.4vw,26px) 0 0;padding:0}
-.perks li{display:flex;align-items:center;gap:9px;font-size:clamp(16px,1.3vw,18px);font-weight:600;color:var(--ink)}
-.perks svg{width:20px;height:20px;color:var(--red);flex:none}
+.headline{font-size:clamp(30px,3.7vw,52px);margin:0 auto;max-width:30ch;line-height:1}
+.headline .amt{background:linear-gradient(180deg,#FF7480 0%,#FF2E3E 55%,#C81626 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,46,62,.35));white-space:nowrap}
+.sub-dos span{display:block}
+.sub-dos span + span{margin-top:2px;color:var(--ink);font-weight:600}
 @keyframes draw{to{stroke-dashoffset:0}}
 .sub{margin:clamp(16px,2vw,22px) auto 0;max-width:52ch;font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--ink-2);text-wrap:pretty}
 .sub strong{color:var(--ink);font-weight:600}
@@ -168,26 +161,25 @@ a{color:inherit}
    ============================================================ */
 .faq-head{max-width:720px}
 .faq-head .lead{margin-top:20px}
-.faqs{margin:clamp(36px,5vw,56px) 0 0;border-top:1px solid var(--line-strong)}
-.faq{border-bottom:1px solid var(--line-strong)}
-.faq summary{
-  list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;
-  padding:clamp(20px,2.4vw,28px) 0;font-size:clamp(19px,1.7vw,24px);font-weight:600;line-height:1.3;color:var(--ink);
-}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:hover .toggle{border-color:var(--red);color:var(--ink)}
-.toggle{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);color:var(--ink-2);transition:border-color .2s, background .2s, color .2s}
-.toggle::before,.toggle::after{content:"";position:absolute;width:14px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s var(--ease-out)}
-.toggle::after{transform:rotate(90deg)}
-.faq[open] .toggle{background:var(--red-fill);border-color:var(--red-fill);color:#fff}
-.faq[open] .toggle::after{transform:rotate(0)}
-.faq-body{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;padding:0 0 clamp(28px,3vw,40px)}
-.faq-body.no-video{grid-template-columns:1fr}
-.faq[open] .faq-body{animation:rise .4s var(--ease-out)}
-.faq-video{position:relative;aspect-ratio:var(--ratio,9/16);border-radius:14px;overflow:hidden;background:var(--coal);border:1px solid var(--line-strong)}
-.faq-video > iframe,.faq-video > video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:cover}
-.faq-video .placeholder{gap:12px;text-align:center}
-.faq-video .play{width:56px;height:56px;box-shadow:0 0 0 7px rgba(224,30,46,.18)}
+.faq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:clamp(32px,4vw,48px) 0 0}
+.faq-q{appearance:none;width:100%;height:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;cursor:pointer;
+  padding:16px 18px;border-radius:14px;border:1px solid var(--line-strong);background:var(--coal);color:var(--ink);
+  font:inherit;font-size:clamp(16px,1.25vw,18px);font-weight:600;line-height:1.35;transition:border-color .2s, background .2s;touch-action:manipulation}
+.faq-q:hover{border-color:var(--ash)}
+.faq-ico{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--coal-2);border:1px solid var(--line-strong);color:var(--red);transition:background .2s,color .2s}
+.faq-ico svg{width:13px;height:13px;margin-left:2px}
+.faq-q[aria-pressed="true"]{border-color:var(--red-fill);background:linear-gradient(180deg, rgba(224,30,46,.18), rgba(224,30,46,.05))}
+.faq-q[aria-pressed="true"] .faq-ico{background:var(--red-fill);border-color:var(--red-fill);color:#fff}
+.faq-stage{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:clamp(28px,4vw,44px);
+  padding:clamp(18px,3vw,32px);border-radius:18px;border:1px solid var(--line-strong);background:radial-gradient(ellipse 70% 80% at 20% 50%, rgba(224,30,46,.10), transparent 70%), var(--coal);scroll-margin-top:20px}
+.faq-player{position:relative;aspect-ratio:var(--ratio,9/16);width:100%;max-width:340px;border-radius:14px;overflow:hidden;background:var(--night);border:1px solid var(--line-strong)}
+.faq-player.is-wide{max-width:none}
+.faq-stage.is-wide{grid-template-columns:1fr}
+.faq-player > iframe,.faq-player > video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain}
+.faq-player .placeholder{gap:12px;text-align:center}
+.faq-player .play{width:60px;height:60px;box-shadow:0 0 0 7px rgba(224,30,46,.18)}
+.faq-kicker{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--red)}
+.faq-title{margin:0 0 12px;font-size:clamp(22px,2.2vw,30px);font-weight:700;line-height:1.2;letter-spacing:-.01em}
 .faq-text{max-width:60ch}
 .faq-text p{margin:0;color:var(--ink-2);font-size:clamp(17px,1.3vw,19px)}
 .faq-text p + p{margin-top:14px}
@@ -213,13 +205,12 @@ a{color:inherit}
 @media (max-width:900px){
   .proof-head{grid-template-columns:1fr}
   .stories{grid-template-columns:1fr;max-width:360px;margin-left:auto;margin-right:auto}
-  .faq-body{grid-template-columns:1fr}
-  .faq-video{max-width:300px}
+  .faq-grid{grid-template-columns:1fr}
+  .faq-stage{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .faq-player{max-width:300px}
+  .faq-text{margin:0 auto}
 }
 @media (max-width:560px){
-  .pay-line{display:none}
-  .perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
-  .perks li{flex-direction:column;gap:6px;font-size:14px;line-height:1.25;text-align:center}
   .hero{padding-top:20px}
   .brand{margin-bottom:28px}
   .pre{font-size:14px;padding:7px 14px}
@@ -311,20 +302,12 @@ html.apply-open,html.apply-open body{overflow:hidden}
         <span class="brand-text">Oscar Triana</span>
       </a>
 
-      <h1 id="titulo" class="display headline">Empresas de Estados Unidos están buscando latinos para atender citas con sus clientes por Zoom</h1>
-      <p class="pay">
-        <span class="pay-line" aria-hidden="true"></span>
-        <span class="pay-text">Y pagan de <span class="amt">US$2.000</span> a <span class="amt">US$6.000</span> al mes</span>
-        <span class="pay-line" aria-hidden="true"></span>
+      <h1 id="titulo" class="display headline">Gana de <span class="amt">US$2.000</span> a <span class="amt">US$6.000</span> al mes trabajando para empresas de Estados Unidos que están contratando latinos para atender a sus clientes por Zoom</h1>
+
+      <p class="sub sub-dos">
+        <span>Trabajas desde tu casa, con horario flexible y 100&nbsp;% en español.</span>
+        <span>No necesitas inglés ni experiencia en ventas.</span>
       </p>
-
-      <ul class="perks">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Trabajas desde casa</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horario flexible</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>100&nbsp;% en español</li>
-      </ul>
-
-      <p class="sub">No necesitas inglés ni haber vendido antes: en este video te muestro cómo funciona y cómo empezar.</p>
 
       <div class="vsl" id="vsl">
         <p class="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>Sube el volumen y mira el video completo</p>
@@ -357,7 +340,7 @@ html.apply-open,html.apply-open body{overflow:hidden}
       <ul class="stories">
         <li class="story">
           <div class="clip">
-            <video src="../videos/testimonio-duvan.mp4" poster="../videos/testimonio-duvan.jpg" preload="none" playsinline controls aria-label="Testimonio de Duvan Libreros"></video>
+            <video src="../videos/testimonio-duvan-corto.mp4" poster="../videos/testimonio-duvan.jpg" preload="none" playsinline controls aria-label="Testimonio de Duvan Libreros"></video>
           </div>
           <div class="story-body">
             <p class="story-name">Duvan Libreros</p>
@@ -367,7 +350,7 @@ html.apply-open,html.apply-open body{overflow:hidden}
         </li>
         <li class="story">
           <div class="clip">
-            <video src="../videos/testimonio-yuli.mp4" poster="../videos/testimonio-yuli.jpg" preload="none" playsinline controls aria-label="Testimonio de Yuli Velásquez"></video>
+            <video src="../videos/testimonio-yuli-corto.mp4" poster="../videos/testimonio-yuli.jpg" preload="none" playsinline controls aria-label="Testimonio de Yuli Velásquez"></video>
           </div>
           <div class="story-body">
             <p class="story-name">Yuli Velásquez</p>
@@ -377,7 +360,7 @@ html.apply-open,html.apply-open body{overflow:hidden}
         </li>
         <li class="story">
           <div class="clip">
-            <video src="../videos/testimonio-sergio.mp4" poster="../videos/testimonio-sergio.jpg" preload="none" playsinline controls aria-label="Testimonio de Sergio Salamanca"></video>
+            <video src="../videos/testimonio-sergio-corto.mp4" poster="../videos/testimonio-sergio.jpg" preload="none" playsinline controls aria-label="Testimonio de Sergio Salamanca"></video>
           </div>
           <div class="story-body">
             <p class="story-name">Sergio Salamanca</p>
@@ -413,106 +396,90 @@ html.apply-open,html.apply-open body{overflow:hidden}
     <div class="wrap">
       <div class="faq-head">
         <h2 id="t-faq" class="display h2">Preguntas frecuentes</h2>
-        <p class="lead">Grabé un video corto para responder cada una. Toca la pregunta para verlo.</p>
+        <p class="lead">Grabé un video corto para responder cada una. Toca la pregunta y dale reproducir.</p>
       </div>
 
       <!--
         Cada pregunta tiene su video en data-video. Acepta enlaces de YouTube, Vimeo,
         Wistia/otro iframe o un archivo .mp4 (por ejemplo "../videos/faq-ingles.mp4").
         Si lo dejas vacío se muestra el recuadro "Video en camino".
+        Las preguntas van en 3 columnas; al tocar una, su video aparece en el reproductor de abajo.
         data-ratio cambia la forma del video: "9/16" vertical (celular) o "16/9" horizontal.
       -->
-      <div class="faqs">
-        <details class="faq" data-video="" data-ratio="9/16">
-          <summary>¿Qué hago exactamente en este trabajo?<span class="toggle" aria-hidden="true"></span></summary>
-          <div class="faq-body">
-            <div class="faq-video" data-video-slot></div>
-            <div class="faq-text">
-              <p>Hablas por Zoom con personas que <strong>ya pidieron información</strong> sobre el programa o servicio de una empresa. Las escuchas, entiendes qué necesitan y las ayudas a decidir si es para ellas.</p>
-              <p>No llamas en frío ni persigues a nadie: las citas llegan agendadas a tu calendario.</p>
-            </div>
-          </div>
-        </details>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <button type="button" class="faq-q" data-video="" data-ratio="9/16" aria-controls="faq-stage" aria-pressed="false">
+            <span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="faq-q-txt">¿Qué hago exactamente en este trabajo?</span>
+          </button>
+          <div class="faq-a" hidden><p>Hablas por Zoom con personas que <strong>ya pidieron información</strong> sobre el programa o servicio de una empresa. Las escuchas, entiendes qué necesitan y las ayudas a decidir si es para ellas.</p>
+              <p>No llamas en frío ni persigues a nadie: las citas llegan agendadas a tu calendario.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" data-video="" data-ratio="9/16" aria-controls="faq-stage" aria-pressed="false">
+            <span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="faq-q-txt">¿Necesito saber inglés?</span>
+          </button>
+          <div class="faq-a" hidden><p>No. Las empresas con las que trabajas venden a clientes de habla hispana, así que <strong>todas tus llamadas son en español</strong>.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" data-video="" data-ratio="9/16" aria-controls="faq-stage" aria-pressed="false">
+            <span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="faq-q-txt">Nunca he vendido nada. ¿Puedo hacerlo?</span>
+          </button>
+          <div class="faq-a" hidden><p>Sí. La mayoría de las personas que entrenamos llegó sin experiencia en ventas. Aprendes el <strong>Método NEO</strong> paso a paso y practicas con llamadas simuladas antes de hablar con un cliente real.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" data-video="" data-ratio="9/16" aria-controls="faq-stage" aria-pressed="false">
+            <span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="faq-q-txt">¿Cuánto tiempo necesito al día?</span>
+          </button>
+          <div class="faq-a" hidden><p>Tú decides en qué horarios recibes citas. Durante el entrenamiento son <strong>3 sesiones en vivo de 1 hora por semana</strong>, más la práctica que dejamos entre clases.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" data-video="" data-ratio="9/16" aria-controls="faq-stage" aria-pressed="false">
+            <span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="faq-q-txt">¿Cómo y cuánto me pagan?</span>
+          </button>
+          <div class="faq-a" hidden><p>Ganas una <strong>comisión en dólares</strong> por cada venta que cierras; en ventas de alto valor suele estar entre el 8 y el 15 %. Lo que ganes depende de tu nivel, de tu constancia y de la oferta donde trabajes.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" data-video="" data-ratio="9/16" aria-controls="faq-stage" aria-pressed="false">
+            <span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="faq-q-txt">¿Ustedes me ayudan a conseguir el trabajo?</span>
+          </button>
+          <div class="faq-a" hidden><p>Sí. Armamos contigo tu perfil con tu certificación, te conectamos con negocios que buscan personas entrenadas y, <strong>durante tu primer mes</strong>, revisamos tus llamadas contigo hasta tus primeros cierres.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" data-video="" data-ratio="9/16" aria-controls="faq-stage" aria-pressed="false">
+            <span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="faq-q-txt">¿Cómo sé que esto es real?</span>
+          </button>
+          <div class="faq-a" hidden><p>Mira los testimonios de arriba: son personas reales, con nombre y apellido, contando su historia en video. Y antes de empezar hablas conmigo o con mi equipo para resolver cualquier duda.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" data-video="" data-ratio="9/16" aria-controls="faq-stage" aria-pressed="false">
+            <span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="faq-q-txt">¿Qué necesito para empezar?</span>
+          </button>
+          <div class="faq-a" hidden><p>Un computador, internet estable, audífonos con micrófono y ganas de practicar cada semana. Puedes hacerlo desde cualquier país de Latinoamérica.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" data-video="" data-ratio="9/16" aria-controls="faq-stage" aria-pressed="false">
+            <span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="faq-q-txt">¿Qué pasa después de aplicar?</span>
+          </button>
+          <div class="faq-a" hidden><p>Llenas un formulario corto y agendamos una llamada contigo para conocerte y ver si este camino es para ti. Si no lo es, te lo decimos con honestidad.</p></div>
+        </div>
+      </div>
 
-        <details class="faq" data-video="" data-ratio="9/16">
-          <summary>¿Necesito saber inglés?<span class="toggle" aria-hidden="true"></span></summary>
-          <div class="faq-body">
-            <div class="faq-video" data-video-slot></div>
-            <div class="faq-text">
-              <p>No. Las empresas con las que trabajas venden a clientes de habla hispana, así que <strong>todas tus llamadas son en español</strong>.</p>
-            </div>
-          </div>
-        </details>
-
-        <details class="faq" data-video="" data-ratio="9/16">
-          <summary>Nunca he vendido nada. ¿Puedo hacerlo?<span class="toggle" aria-hidden="true"></span></summary>
-          <div class="faq-body">
-            <div class="faq-video" data-video-slot></div>
-            <div class="faq-text">
-              <p>Sí. La mayoría de las personas que entrenamos llegó sin experiencia en ventas. Aprendes el <strong>Método NEO</strong> paso a paso y practicas con llamadas simuladas antes de hablar con un cliente real.</p>
-            </div>
-          </div>
-        </details>
-
-        <details class="faq" data-video="" data-ratio="9/16">
-          <summary>¿Cuánto tiempo necesito al día?<span class="toggle" aria-hidden="true"></span></summary>
-          <div class="faq-body">
-            <div class="faq-video" data-video-slot></div>
-            <div class="faq-text">
-              <p>Tú decides en qué horarios recibes citas. Durante el entrenamiento son <strong>3 sesiones en vivo de 1 hora por semana</strong>, más la práctica que dejamos entre clases.</p>
-            </div>
-          </div>
-        </details>
-
-        <details class="faq" data-video="" data-ratio="9/16">
-          <summary>¿Cómo y cuánto me pagan?<span class="toggle" aria-hidden="true"></span></summary>
-          <div class="faq-body">
-            <div class="faq-video" data-video-slot></div>
-            <div class="faq-text">
-              <p>Ganas una <strong>comisión en dólares</strong> por cada venta que cierras; en ventas de alto valor suele estar entre el 8 y el 15 %. Lo que ganes depende de tu nivel, de tu constancia y de la oferta donde trabajes.</p>
-            </div>
-          </div>
-        </details>
-
-        <details class="faq" data-video="" data-ratio="9/16">
-          <summary>¿Ustedes me ayudan a conseguir el trabajo?<span class="toggle" aria-hidden="true"></span></summary>
-          <div class="faq-body">
-            <div class="faq-video" data-video-slot></div>
-            <div class="faq-text">
-              <p>Sí. Armamos contigo tu perfil con tu certificación, te conectamos con negocios que buscan personas entrenadas y, <strong>durante tu primer mes</strong>, revisamos tus llamadas contigo hasta tus primeros cierres.</p>
-            </div>
-          </div>
-        </details>
-
-        <details class="faq" data-video="" data-ratio="9/16">
-          <summary>¿Cómo sé que esto es real?<span class="toggle" aria-hidden="true"></span></summary>
-          <div class="faq-body">
-            <div class="faq-video" data-video-slot></div>
-            <div class="faq-text">
-              <p>Mira los testimonios de arriba: son personas reales, con nombre y apellido, contando su historia en video. Y antes de empezar hablas conmigo o con mi equipo para resolver cualquier duda.</p>
-            </div>
-          </div>
-        </details>
-
-        <details class="faq" data-video="" data-ratio="9/16">
-          <summary>¿Qué necesito para empezar?<span class="toggle" aria-hidden="true"></span></summary>
-          <div class="faq-body">
-            <div class="faq-video" data-video-slot></div>
-            <div class="faq-text">
-              <p>Un computador, internet estable, audífonos con micrófono y ganas de practicar cada semana. Puedes hacerlo desde cualquier país de Latinoamérica.</p>
-            </div>
-          </div>
-        </details>
-
-        <details class="faq" data-video="" data-ratio="9/16">
-          <summary>¿Qué pasa después de aplicar?<span class="toggle" aria-hidden="true"></span></summary>
-          <div class="faq-body">
-            <div class="faq-video" data-video-slot></div>
-            <div class="faq-text">
-              <p>Llenas un formulario corto y agendamos una llamada contigo para conocerte y ver si este camino es para ti. Si no lo es, te lo decimos con honestidad.</p>
-            </div>
-          </div>
-        </details>
+      <div class="faq-stage" id="faq-stage" aria-live="polite">
+        <div class="faq-player" id="faq-player" data-video-slot></div>
+        <div class="faq-now">
+          <p class="faq-kicker">Respuesta</p>
+          <h3 class="faq-title" id="faq-titulo">Elige una pregunta</h3>
+          <div class="faq-text" id="faq-texto"><p>Toca cualquier pregunta de arriba y aquí aparece su video.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -593,24 +560,36 @@ const CONFIG = window.NEO_CONFIG;
     }
   }
 
-  /* ---------- preguntas frecuentes: el video carga al abrir ---------- */
-  document.querySelectorAll(".faq").forEach(faq => {
-    const slot = faq.querySelector("[data-video-slot]");
-    const src = faq.dataset.video.trim();
-    slot.style.setProperty("--ratio", faq.dataset.ratio || "9/16");
-    if (!src){ slot.innerHTML = placeholderHTML("Video en camino"); return; }
-    let loaded = false;
-    faq.addEventListener("toggle", () => {
-      if (faq.open && !loaded){ embed(slot, src, { title: faq.querySelector("summary").textContent }); loaded = true; }
-      if (!faq.open){ const v = slot.querySelector("video"); if (v) v.pause(); }
-    });
-  });
+  /* ---------- preguntas frecuentes: 3 columnas y un reproductor debajo ---------- */
+  const faqBtns = [...document.querySelectorAll(".faq-q")];
+  const stage = document.getElementById("faq-stage");
+  const player = document.getElementById("faq-player");
+  function verPregunta(btn, desdeClic){
+    faqBtns.forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+    document.getElementById("faq-titulo").textContent = btn.querySelector(".faq-q-txt").textContent;
+    document.getElementById("faq-texto").innerHTML = btn.parentElement.querySelector(".faq-a").innerHTML;
+    const ratio = btn.dataset.ratio || "9/16";
+    const ancho = ratio === "16/9";
+    player.style.setProperty("--ratio", ratio);
+    player.classList.toggle("is-wide", ancho);
+    stage.classList.toggle("is-wide", ancho);
+    const src = (btn.dataset.video || "").trim();
+    const prev = player.querySelector("video"); if (prev) prev.pause();
+    if (!src) player.innerHTML = placeholderHTML("Video en camino");
+    else {
+      const el = embed(player, src, { title: btn.querySelector(".faq-q-txt").textContent });
+      if (desdeClic && el && el.tagName === "VIDEO") el.play().catch(() => {});
+    }
+    if (desdeClic && stage.getBoundingClientRect().top > window.innerHeight * 0.6){
+      stage.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+  }
+  faqBtns.forEach(b => b.addEventListener("click", () => verPregunta(b, true)));
+  if (faqBtns.length) verPregunta(faqBtns[0], false);
 
   /* ---------- un solo video de testimonio sonando a la vez ---------- */
   const clips = document.querySelectorAll(".clip video");
   clips.forEach(v => v.addEventListener("play", () => clips.forEach(o => { if (o !== v) o.pause(); })));
-
-  /* ---------- recuadro rojo del titular ---------- */
 
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
