@@ -105,25 +105,26 @@ window.NEO_CONFIG = {
   ],
 
   // Calificación de prospectos (máximo 100 = urgencia 30 + inversión 70).
+  // Estados de más caliente a más frío: HOT, WARM, NURTURE, COOL, COLD.
   // Solo las preguntas con "califica" suman puntos; las demás son informativas.
   calificacion: {
     // de mayor a menor: el primer rango cuyo "desde" alcance el puntaje es el que aplica
     niveles: [
-      { estado: "HOT",       desde: 90, llamada: true,  accion: "Prioridad alta: contactar y confirmar la llamada cuanto antes." },
-      { estado: "QUALIFIED", desde: 70, llamada: true,  accion: "Buen perfil: confirmar la cita y llegar con la oferta clara." },
-      { estado: "WARM",      desde: 40, llamada: true,  accion: "Interesado: en la llamada resolver dudas de precio y de tiempo." },
-      { estado: "NURTURE",   desde: 15, llamada: true,  accion: "Aún no está listo: trabajar la urgencia y opciones de pago." },
-      { estado: "COLD",      desde: 0,  llamada: false, accion: "No califica para llamada por ahora: enviar contenido gratuito." }
+      { estado: "HOT",     desde: 90, llamada: true,  accion: "Prioridad alta: contactar y confirmar la llamada cuanto antes." },
+      { estado: "WARM",    desde: 70, llamada: true,  accion: "Buen perfil: confirmar la cita y llegar con la oferta clara." },
+      { estado: "NURTURE", desde: 40, llamada: true,  accion: "Interesado: en la llamada resolver dudas de precio y de tiempo." },
+      { estado: "COOL",    desde: 15, llamada: true,  accion: "Quiere empezar pronto pero necesita ahorrar: en la llamada mostrar opciones de pago y un plan para arrancar." },
+      { estado: "COLD",    desde: 0,  llamada: false, accion: "No califica para llamada por ahora: enviar contenido gratuito." }
     ],
     // Reglas que mandan sobre el puntaje. Se revisan en orden; la primera que se cumpla decide.
-    // "si" compara con el texto exacto de la respuesta en las preguntas que califican.
+    // "si" compara con el texto exacto de la respuesta; una lista significa "cualquiera de estas".
     reglas: [
       { si: { inversion: "Actualmente no tengo capacidad de inversión" },
         estado: "COLD", motivo: "No tiene capacidad de inversión" },
-      { si: { inversion: "Necesito ahorrar antes de poder invertir", urgencia: "Por ahora solo estoy explorando opciones" },
-        estado: "COLD", motivo: "Necesita ahorrar y solo está explorando opciones" },
-      { si: { inversion: "Necesito ahorrar antes de poder invertir", urgencia: "En los próximos 2 o 3 meses" },
-        estado: "COLD", motivo: "Necesita ahorrar y no empezaría antes de 2 o 3 meses" }
+      { si: { inversion: "Necesito ahorrar antes de poder invertir", urgencia: ["Por ahora solo estoy explorando opciones", "En los próximos 2 o 3 meses"] },
+        estado: "COLD", motivo: "Necesita ahorrar y no tiene urgencia" },
+      { si: { inversion: "Necesito ahorrar antes de poder invertir", urgencia: ["Lo antes posible", "En los próximos 30 días"] },
+        estado: "COOL", motivo: "" }
     ]
   }
 };

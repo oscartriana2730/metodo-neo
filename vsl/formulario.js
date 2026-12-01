@@ -153,14 +153,15 @@
       puntos[q.califica] = o && typeof o.puntos === "number" ? o.puntos : 0;
     });
     const score = Math.max(0, Math.min(100, puntos.urgencia + puntos.inversion));
-    const regla = CAL.reglas.find(rg => Object.keys(rg.si).every(k => resp[k] === rg.si[k]));
+    const cumple = (valor, esperado) => Array.isArray(esperado) ? esperado.includes(valor) : valor === esperado;
+    const regla = CAL.reglas.find(rg => Object.keys(rg.si).every(k => cumple(resp[k], rg.si[k])));
     const nivel = regla
       ? CAL.niveles.find(n => n.estado === regla.estado)
       : CAL.niveles.find(n => score >= n.desde) || CAL.niveles[CAL.niveles.length - 1];
     return {
       score, estado: nivel.estado, llamada: !!nivel.llamada, accion: nivel.accion || "",
       urgencia: puntos.urgencia, inversion: puntos.inversion,
-      motivo: regla ? regla.motivo : (nivel.llamada ? "" : `Puntuación de ${score} sobre 100`)
+      motivo: regla && regla.motivo ? regla.motivo : (nivel.llamada ? "" : `Puntuación de ${score} sobre 100`)
     };
   }
 

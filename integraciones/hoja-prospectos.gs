@@ -175,10 +175,11 @@ function desdeLanding(b) {
   escribir(fila, v);
 }
 
-// la calificación la calcula la página con las reglas de vsl/config.js; aquí solo se valida
-const ESTADOS = ['HOT', 'QUALIFIED', 'WARM', 'NURTURE', 'COLD'];
+// la calificación la calcula la página con las reglas de vsl/config.js; aquí solo se valida.
+// Acepta cualquier estado en MAYÚSCULAS (HOT, WARM, NURTURE, COOL, COLD…) para que cambiar
+// los estados en config.js no obligue a actualizar este script.
 function calificacionValida(c) {
-  if (!c || ESTADOS.indexOf(c.estado) < 0) return null;
+  if (!c || !/^[A-Z]{3,12}$/.test(String(c.estado || ''))) return null;
   const n = x => Math.max(0, Math.min(100, Math.round(Number(x) || 0)));
   return {
     estado: c.estado, score: n(c.score), urgencia: n(c.urgencia), inversion: n(c.inversion),
