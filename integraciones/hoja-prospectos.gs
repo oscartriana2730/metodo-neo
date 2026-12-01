@@ -135,6 +135,7 @@ function desdeLanding(b) {
     Object.keys(b.respuestas || {}).forEach(k => {
       if (cols[k] && !PROTEGIDAS[k]) v[k] = limpiar(b.respuestas[k]);   // solo columnas de preguntas
     });
+    if (b.resumen) v['Resumen para el closer'] = limpiar(b.resumen).slice(0, 2000);
   }
 
   if (b.evento === 'respuesta' && leer(fila, 'Formulario completo') !== 'Sí') {
@@ -145,9 +146,26 @@ function desdeLanding(b) {
   if (b.evento === 'completo') {
     v['Formulario completo'] = 'Sí';
     if (!leer(fila, 'Fecha formulario completo')) v['Fecha formulario completo'] = ahora;
+    const cal = calificacionValida(b.calificacion);
+    if (cal) {
+      Object.assign(v, {
+        'Lead Status': cal.estado,
+        'Lead Score': cal.score,
+        '% de calificación': cal.score / 100,
+        'Urgency Score': cal.urgencia,
+        'Investment Score': cal.inversion,
+        'Qualified for Call': cal.llamada ? 'Sí' : 'No',
+        'Disqualification Reason': cal.llamada ? '' : cal.motivo
+      });
+    }
     if (leer(fila, 'Agendó llamada') !== 'Sí') {
-      v['Estado'] = 'Completó formulario';
-      v['Se quedó en'] = 'Falta agendar la llamada';
+      if (cal && !cal.llamada) {
+        v['Estado'] = 'No calificado';
+        v['Se quedó en'] = 'Se le mostró contenido gratuito, sin acceso al calendario';
+      } else {
+        v['Estado'] = 'Completó formulario';
+        v['Se quedó en'] = 'Falta agendar la llamada';
+      }
     }
   }
 
@@ -157,12 +175,26 @@ function desdeLanding(b) {
   escribir(fila, v);
 }
 
+// la calificación la calcula la página con las reglas de vsl/config.js; aquí solo se valida
+const ESTADOS = ['HOT', 'QUALIFIED', 'WARM', 'NURTURE', 'COLD'];
+function calificacionValida(c) {
+  if (!c || ESTADOS.indexOf(c.estado) < 0) return null;
+  const n = x => Math.max(0, Math.min(100, Math.round(Number(x) || 0)));
+  return {
+    estado: c.estado, score: n(c.score), urgencia: n(c.urgencia), inversion: n(c.inversion),
+    llamada: c.estado !== 'COLD' && c.llamada !== false,
+    motivo: limpiar(c.motivo).slice(0, 200)
+  };
+}
+
 // columnas que solo escribe este script, nunca una "respuesta" que llegue de la página
 const PROTEGIDAS = {
   'ID': 1, 'Fecha de registro': 1, 'Nombre': 1, 'Correo': 1, 'País': 1, 'Indicativo': 1, 'Teléfono': 1,
   'WhatsApp': 1, 'Estado': 1, 'Se quedó en': 1, 'Formulario completo': 1, 'Fecha formulario completo': 1,
   'Agendó llamada': 1, 'Fecha en que agendó': 1, 'Fecha de la llamada': 1, 'Última actividad': 1,
-  'Fuente': 1, 'Campaña': 1, 'Anuncio': 1, 'Dispositivo': 1, 'ID de la cita': 1
+  'Fuente': 1, 'Campaña': 1, 'Anuncio': 1, 'Dispositivo': 1, 'ID de la cita': 1,
+  'Lead Status': 1, 'Lead Score': 1, '% de calificación': 1, 'Urgency Score': 1, 'Investment Score': 1,
+  'Qualified for Call': 1, 'Disqualification Reason': 1, 'Resumen para el closer': 1
 };
 
 /* ================================================================
@@ -263,15 +295,18 @@ function marcarAgendado(fila, inicio, uid, ahora, v) {
   const esNueva = !yaEstaba || (uid && citaAntes && citaAntes !== String(uid));
   if (AVISAR_POR_CORREO && esNueva) {
     const nombre = leer(fila, 'Nombre') || 'Un prospecto';
+    const estado = leer(fila, 'Lead Status');
+    const resumenCloser = leer(fila, 'Resumen para el closer');
     const cuando = fecha && !isNaN(fecha)
       ? Utilities.formatDate(fecha, SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone(), "dd/MM/yyyy 'a las' HH:mm")
       : '';
     try {
       MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
-        (yaEstaba ? 'Llamada reagendada: ' : 'Nueva llamada agendada: ') + nombre,
+        (yaEstaba ? 'Llamada reagendada: ' : 'Nueva llamada agendada: ') + nombre + (estado ? ' (' + estado + ')' : ''),
         nombre + (yaEstaba ? ' cambió su llamada' : ' agendó su llamada') + (cuando ? ' para el ' + cuando : '') + '.\n\n' +
         'Correo: ' + (leer(fila, 'Correo') || '') + '\n' +
         'WhatsApp: +' + (leer(fila, 'Indicativo') || '') + ' ' + (leer(fila, 'Teléfono') || '') + '\n\n' +
+        (resumenCloser ? resumenCloser + '\n\n' : '') +
         SpreadsheetApp.getActiveSpreadsheet().getUrl());
     } catch (err) {
       registrar('Correo', '', '', 'No se pudo enviar el aviso: ' + err.message);

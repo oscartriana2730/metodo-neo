@@ -55,6 +55,7 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
 .cal.is-cal::before{display:none}
 .cal:not(.is-cal) iframe{width:100%;height:min(760px, 92dvh);min-height:640px;border:0;display:block}
 .cal.is-empty{background:var(--coal);display:grid;place-items:center;min-height:420px;padding:28px;color:var(--ink-2)}
+.cta-free{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 30px;border-radius:12px;background:var(--red-fill);color:#fff;text-decoration:none;font-family:var(--f-display);font-size:22px;text-transform:uppercase}
 .cal.is-empty code{color:var(--ink);background:var(--coal-2);padding:2px 6px;border-radius:6px}
 
 .done-msg{margin:28px auto 0;max-width:52ch;padding:20px 24px;border:1px solid var(--red-fill);border-radius:14px;background:linear-gradient(180deg, rgba(224,30,46,.14), rgba(224,30,46,.04));text-align:left}
@@ -115,6 +116,18 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
 
   const box = document.getElementById("cal");
   const src = (C.agenda || "").trim();
+
+  // COLD: no ve el calendario, ve el contenido gratuito
+  if (lead.llamada === false){
+    const g = C.contenidoGratuito || {};
+    document.getElementById("titulo").textContent = "Gracias por aplicar";
+    document.querySelector(".lead").textContent = "Por tus respuestas, este no es el mejor momento para agendar una llamada. Mientras tanto, te compartimos contenido gratuito para que avances.";
+    document.querySelector(".steps").hidden = true;
+    document.querySelector(".notes").hidden = true;
+    box.classList.add("is-empty");
+    box.innerHTML = g.url ? `<a class="cta-free" href="${g.url}" target="_blank" rel="noopener">${g.boton || "Ver contenido gratuito"}</a>` : "<p>Pronto te escribiremos con contenido gratuito para que avances.</p>";
+    return;
+  }
   if (!src){
     box.classList.add("is-empty");
     box.innerHTML = "<p>Aquí aparece tu calendario. Pega el enlace de Cal.com en <code>vsl/config.js</code> (agenda).</p>";

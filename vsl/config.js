@@ -27,40 +27,101 @@ window.NEO_CONFIG = {
   // País que aparece por defecto en el teléfono (código ISO de 2 letras).
   paisPorDefecto: "co",
 
+  // Si el prospecto queda como COLD no ve el calendario: le mostramos este contenido gratuito.
+  contenidoGratuito: {
+    url: "",                     // por ejemplo tu canal de YouTube o tu Instagram
+    boton: "Ver contenido gratuito"
+  },
+
   // Preguntas del formulario, en orden. "columna" debe ser igual al encabezado en la hoja.
-  // Preguntas con "opciones" se responden con un toque; tipo "texto" deja escribir.
+  // "resumen" es la etiqueta con la que aparece la respuesta en el párrafo para el closer.
+  // Una opción puede ser texto, o { texto, puntos, abreCampo } cuando necesita algo más:
+  //   puntos    → solo en las preguntas que califican (califica: "urgencia" o "inversion")
+  //   abreCampo → muestra una caja para escribir cuando la eligen
   preguntas: [
     {
       columna: "¿A qué te dedicas hoy?",
+      resumen: "Situación laboral",
       titulo: "¿A qué te dedicas hoy?",
-      opciones: ["Tengo un empleo", "Trabajo por mi cuenta", "Estoy sin empleo", "Estudio", "Otra cosa"]
+      opciones: ["Tengo un empleo", "Trabajo por mi cuenta", "Estoy sin empleo", "Estudio", "Estudio y trabajo", "Otra situación"]
     },
     {
       columna: "Ingreso mensual actual",
-      titulo: "¿Cuánto ganas al mes hoy, más o menos?",
+      resumen: "Ingresos mensuales",
+      titulo: "¿Cuál es tu promedio de ingresos mensuales?",
       ayuda: "En dólares. Nos ayuda a entender tu punto de partida.",
-      opciones: ["Menos de US$500", "Entre US$500 y 1.000", "Entre US$1.000 y 2.000", "Más de US$2.000"]
+      opciones: ["Actualmente no genero ingresos", "Menos de US$500", "Entre US$500 y 1.000", "Entre US$1.000 y 2.000", "Más de US$2.000"]
     },
     {
       columna: "Experiencia en ventas",
+      resumen: "Experiencia en ventas",
       titulo: "¿Has trabajado en ventas antes?",
-      opciones: ["No, nunca", "Sí, en ventas presenciales", "Sí, por teléfono o por internet"]
+      opciones: ["No, nunca", "Sí, en ventas presenciales", "Sí, por teléfono o por internet", "Sí, como closer de ventas"]
     },
     {
       columna: "Horas por semana",
+      resumen: "Tiempo disponible",
       titulo: "¿Cuántas horas a la semana le podrías dedicar?",
-      opciones: ["Menos de 5", "Entre 5 y 10", "Entre 10 y 20", "Más de 20"]
+      opciones: ["Menos de 5 horas", "Entre 5 y 8 horas", "Entre 8 y 10 horas", "Más de 10 horas"]
     },
     {
       columna: "¿Por qué ahora?",
+      resumen: "Objetivo",
       titulo: "¿Por qué quieres empezar ahora?",
-      ayuda: "Cuéntanos en pocas palabras qué te gustaría cambiar.",
-      tipo: "texto"
+      opciones: [
+        "Trabajar desde casa y tener más libertad",
+        "Aumentar mis ingresos actuales",
+        "Cambiar de profesión",
+        "Conseguir una oportunidad laboral",
+        "Mejorar mis habilidades comerciales",
+        { texto: "Otro objetivo", abreCampo: true, placeholder: "Cuéntanos cuál es tu objetivo" }
+      ]
+    },
+    {
+      columna: "¿Cuándo quiere comenzar?",
+      resumen: "Quiere comenzar",
+      titulo: "Si descubres que este entrenamiento es adecuado para ti, ¿cuándo te gustaría comenzar?",
+      califica: "urgencia",
+      opciones: [
+        { texto: "Lo antes posible", puntos: 30 },
+        { texto: "En los próximos 30 días", puntos: 25 },
+        { texto: "En los próximos 2 o 3 meses", puntos: 15 },
+        { texto: "Por ahora solo estoy explorando opciones", puntos: 0 }
+      ]
     },
     {
       columna: "Disposición a invertir",
-      titulo: "Si en la llamada vemos que tienes el perfil, ¿estás en condiciones de invertir en tu formación?",
-      opciones: ["Sí, tengo cómo invertir", "Sí, si hay facilidades de pago", "No por ahora"]
+      resumen: "Capacidad de inversión",
+      titulo: "Si durante la llamada descubrimos que el Método NEO es adecuado para ti, ¿estás en condiciones de invertir en tu formación profesional?",
+      califica: "inversion",
+      opciones: [
+        { texto: "Sí, cuento con los recursos para invertir", puntos: 70 },
+        { texto: "Sí, si existen facilidades de pago", puntos: 60 },
+        { texto: "Necesito conocer el precio para tomar una decisión", puntos: 40 },
+        { texto: "Necesito ahorrar antes de poder invertir", puntos: 15 },
+        { texto: "Actualmente no tengo capacidad de inversión", puntos: 0 }
+      ]
     }
-  ]
+  ],
+
+  // Calificación de prospectos (máximo 100 = urgencia 30 + inversión 70).
+  // Solo las preguntas con "califica" suman puntos; las demás son informativas.
+  calificacion: {
+    // de mayor a menor: el primer rango cuyo "desde" alcance el puntaje es el que aplica
+    niveles: [
+      { estado: "HOT",       desde: 90, llamada: true,  accion: "Prioridad alta: contactar y confirmar la llamada cuanto antes." },
+      { estado: "QUALIFIED", desde: 70, llamada: true,  accion: "Buen perfil: confirmar la cita y llegar con la oferta clara." },
+      { estado: "WARM",      desde: 40, llamada: true,  accion: "Interesado: en la llamada resolver dudas de precio y de tiempo." },
+      { estado: "NURTURE",   desde: 15, llamada: true,  accion: "Aún no está listo: trabajar la urgencia y opciones de pago." },
+      { estado: "COLD",      desde: 0,  llamada: false, accion: "No califica para llamada por ahora: enviar contenido gratuito." }
+    ],
+    // Reglas que mandan sobre el puntaje. Se revisan en orden; la primera que se cumpla decide.
+    // "si" compara con el texto exacto de la respuesta en las preguntas que califican.
+    reglas: [
+      { si: { inversion: "Actualmente no tengo capacidad de inversión" },
+        estado: "COLD", motivo: "No tiene capacidad de inversión" },
+      { si: { inversion: "Necesito ahorrar antes de poder invertir", urgencia: "Por ahora solo estoy explorando opciones" },
+        estado: "COLD", motivo: "Necesita ahorrar y solo está explorando opciones" }
+    ]
+  }
 };
