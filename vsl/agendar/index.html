@@ -6,7 +6,6 @@
 <title>Agenda tu llamada | Oscar Triana</title>
 <meta name="description" content="Elige el día y la hora de tu llamada por Zoom.">
 <meta name="robots" content="noindex">
-<meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0A08">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,10 +51,11 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
 .lead{margin:18px auto 0;max-width:52ch;color:var(--ink-2);font-size:clamp(17px,1.4vw,20px);text-wrap:pretty}
 .lead strong{color:var(--ink);font-weight:600}
 
-.cal{position:relative;margin:clamp(28px,4vw,40px) auto 0;max-width:1000px;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line-strong);box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
+.cal{position:relative;margin:clamp(28px,4vw,40px) auto 0;max-width:1000px;border-radius:16px;overflow:hidden;background:var(--coal);border:1px solid var(--line-strong);box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
 .cal::before{content:"";position:absolute;z-index:2;left:24px;right:24px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);box-shadow:var(--red-glow);pointer-events:none}
-.cal.is-cal{background:#141210;min-height:640px}
-.cal iframe{width:100%;height:min(760px, 92dvh);min-height:640px;border:0;display:block}
+.cal.is-cal{background:transparent;border:0;box-shadow:none;overflow:visible;min-height:640px;color-scheme:normal}
+.cal.is-cal::before{display:none}
+.cal:not(.is-cal) iframe{width:100%;height:min(760px, 92dvh);min-height:640px;border:0;display:block}
 .cal.is-empty{background:var(--coal);display:grid;place-items:center;min-height:420px;padding:28px;color:var(--ink-2)}
 .cal.is-empty code{color:var(--ink);background:var(--coal-2);padding:2px 6px;border-radius:6px}
 
