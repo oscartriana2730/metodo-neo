@@ -121,7 +121,9 @@ window.NEO_CONFIG = {
       { si: { inversion: "Actualmente no tengo capacidad de inversión" },
         estado: "COLD", motivo: "No tiene capacidad de inversión" },
       { si: { inversion: "Necesito ahorrar antes de poder invertir", urgencia: "Por ahora solo estoy explorando opciones" },
-        estado: "COLD", motivo: "Necesita ahorrar y solo está explorando opciones" }
+        estado: "COLD", motivo: "Necesita ahorrar y solo está explorando opciones" },
+      { si: { inversion: "Necesito ahorrar antes de poder invertir", urgencia: "En los próximos 2 o 3 meses" },
+        estado: "COLD", motivo: "Necesita ahorrar y no empezaría antes de 2 o 3 meses" }
     ]
   }
 };
