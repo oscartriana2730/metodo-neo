@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu llamada está agendada | Oscar Triana</title>
+<meta name="description" content="Mira este video de 3 minutos antes de tu llamada.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0A08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../faq.css?v=20261202a">
+<style>
+/* Post agenda: barra de preparación, título con duración, video corto, logros en bucle, pasos, preguntas y VSL. */
+:root{
+  --night:#0B0A08; --coal:#141210; --coal-2:#1C1916; --line:#2A2622; --line-strong:#3B3631;
+  --ink:#F5F1E8; --ink-2:#CFC9BD; --ash:#A39E94;
+  --red:#FF2E3E; --red-fill:#E01E2E; --red-hover:#C81626;
+  --red-glow:0 0 22px rgba(255,46,62,.3);
+  --lux:linear-gradient(180deg,#F3C6C9 0%,#D9707B 38%,#B42B3A 72%,#8E1B28 100%);
+  --f-display:"Anton","Impact","Arial Narrow",sans-serif;
+  --f-serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --f-body:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --gutter:clamp(18px,5vw,64px);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--night)}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--f-body);font-size:clamp(16px,1.15vw,18px);line-height:1.55;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.wrap{width:100%;max-width:1100px;margin:0 auto}
+
+/* barra superior */
+.prep{display:flex;align-items:center;justify-content:center;gap:10px;padding:11px var(--gutter);text-align:center;
+  background:linear-gradient(90deg,#7A1622,#B42B3A 50%,#7A1622);color:#fff;font-size:clamp(14px,1.1vw,16px);font-weight:600}
+.prep i{flex:none;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7)}
+.prep .dots::after{content:"";display:inline-block;width:1.2em;text-align:left}
+@media (prefers-reduced-motion:no-preference){
+  .prep i{animation:pulse 1.6s ease-out infinite}
+  .prep .dots::after{animation:dots 1.5s steps(4) infinite}
+}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+
+/* encabezado */
+.hero{position:relative;overflow:hidden;padding:clamp(28px,4.5vw,52px) var(--gutter) clamp(36px,5vw,64px);text-align:center}
+.hero::before{content:"";position:absolute;width:90vmax;height:90vmax;left:50%;top:30%;transform:translateX(-50%);background:radial-gradient(closest-side, rgba(255,46,62,.12), rgba(255,46,62,0));pointer-events:none}
+.hero .wrap{position:relative}
+.kicker{margin:0;font-family:var(--f-display);text-transform:uppercase;font-size:clamp(30px,3.6vw,48px);line-height:1;letter-spacing:.005em;
+  background:linear-gradient(180deg,#FF7480 0%,#FF2E3E 55%,#C81626 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,46,62,.35))}
+h1{margin:10px auto 0;max-width:24ch;font-family:var(--f-serif);font-weight:600;font-size:clamp(26px,3.4vw,46px);line-height:1.12;text-wrap:balance}
+h1 em{font-style:italic;background:var(--lux);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.sub{margin:14px auto 0;max-width:52ch;color:var(--ink-2);font-size:clamp(16px,1.3vw,19px);text-wrap:pretty}
+.cita{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:9px 16px;border-radius:999px;border:1px solid var(--line-strong);background:var(--coal);font-size:15px;color:var(--ink-2)}
+.cita svg{width:18px;height:18px;color:var(--red);flex:none}
+.cita b{color:var(--ink);font-weight:600}
+.video{margin:clamp(22px,3vw,34px) auto 0;max-width:960px}
+.video .faq-video{max-width:100%}
+.video .faq-video.is-vertical{max-width:400px;margin:0 auto}
+
+/* cinta de logros */
+.logros{padding:0 var(--gutter)}
+.ticker{display:flex;align-items:stretch;max-width:1100px;margin:0 auto;border:1px solid var(--line-strong);border-radius:999px;background:var(--coal);overflow:hidden}
+.ticker-label{flex:none;display:flex;align-items:center;gap:8px;padding:0 18px;border-right:1px solid var(--line-strong);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.ticker-label span{background:var(--lux);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ticker-view{position:relative;flex:1;min-width:0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ticker-track{display:flex;width:max-content;list-style:none;margin:0;padding:0}
+.ticker-track li{display:flex;align-items:center;gap:9px;padding:14px 22px;white-space:nowrap;font-size:clamp(14px,1.1vw,16px);color:var(--ink-2)}
+.ticker-track svg{width:18px;height:18px;color:#D9707B;flex:none}
+@media (prefers-reduced-motion:no-preference){
+  .ticker-track{animation:desliza var(--dur,60s) linear infinite}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+}
+@media (prefers-reduced-motion:reduce){ .ticker-view{overflow-x:auto} }
+@keyframes desliza{to{transform:translateX(-50%)}}
+@media (max-width:560px){ .ticker-label{padding:0 12px;font-size:11px} .ticker-label b{display:none} }
+
+/* siguientes pasos */
+.pasos{padding:clamp(48px,6vw,80px) var(--gutter) 0}
+.pasos-card{max-width:1000px;margin:0 auto;padding:clamp(22px,3.4vw,40px);border-radius:22px;border:1px solid var(--line-strong);
+  background:radial-gradient(ellipse 70% 60% at 50% 0%, rgba(180,43,58,.16), transparent 70%), var(--coal)}
+.pasos-card h2{margin:0 0 clamp(18px,2.4vw,28px);text-align:center;font-family:var(--f-serif);font-weight:600;font-size:clamp(28px,3.4vw,46px);line-height:1.1}
+.pasos-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.paso{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;padding:clamp(16px,2vw,22px);border-radius:16px;border:1px solid var(--line-strong);background:var(--night)}
+.paso-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--coal-2);border:1px solid var(--line-strong);color:#D9707B}
+.paso-ico svg{width:22px;height:22px}
+.paso h3{margin:0 0 4px;font-size:clamp(17px,1.4vw,20px);font-weight:700}
+.paso p{margin:0;color:var(--ink-2)}
+
+/* VSL */
+.vsl-sec{padding:clamp(64px,8vw,110px) var(--gutter) clamp(56px,7vw,96px);text-align:center}
+.vsl-sec h2{margin:0 auto;max-width:22ch;font-family:var(--f-serif);font-weight:600;font-size:clamp(26px,3.2vw,42px);line-height:1.12;text-wrap:balance}
+.vsl-sec p{margin:12px auto 0;max-width:52ch;color:var(--ink-2)}
+
+.section{padding:clamp(64px,8vw,110px) var(--gutter) 0}
+.foot{padding:36px var(--gutter) 48px;border-top:1px solid var(--line)}
+.foot .wrap{display:grid;gap:14px;justify-items:center;text-align:center;font-size:13px;line-height:1.55;color:var(--ash)}
+.foot p{margin:0;max-width:80ch}
+</style>
+</head>
+<body>
+
+<div class="prep" role="status"><i aria-hidden="true"></i><span>Estamos preparando todo para tu llamada</span><span class="dots" aria-hidden="true"></span></div>
+
+<main>
+  <section class="hero" aria-labelledby="titulo">
+    <div class="wrap">
+      <p class="kicker">¡Obligatorio!</p>
+      <h1 id="titulo">Mira este video de <em>solo <span data-min>3</span> minutos</em> antes de tu llamada</h1>
+      <p class="sub">Tu llamada quedó agendada. Es indispensable que lo veas antes de conectarte, así aprovechamos al máximo nuestro tiempo juntos.</p>
+      <p class="cita" id="cita" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+        <span>Tu llamada: <b data-cita></b></span>
+      </p>
+      <div class="video"><div class="faq-video" id="video-corto"></div></div>
+    </div>
+  </section>
+
+  <section class="logros" aria-label="Logros de alumnos">
+    <div class="ticker">
+      <div class="ticker-label"><span>Logros</span><b>de alumnos</b></div>
+      <div class="ticker-view"><ul class="ticker-track" id="ticker"></ul></div>
+    </div>
+  </section>
+
+  <section class="pasos" aria-labelledby="t-pasos">
+    <div class="pasos-card">
+      <h2 id="t-pasos">Siguientes pasos</h2>
+      <ol class="pasos-list">
+        <li class="paso">
+          <span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <div><h3>1. Revisa tu correo</h3><p>Te enviamos la confirmación con el día, la hora y el enlace de Zoom. Si no la ves, revisa spam o promociones.</p></div>
+        </li>
+        <li class="paso">
+          <span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg></span>
+          <div><h3>2. Revisa tu WhatsApp</h3><p>Te escribiremos por WhatsApp para confirmar tu llamada y enviarte lo que necesitas para llegar preparado.</p></div>
+        </li>
+        <li class="paso">
+          <span class="paso-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></span>
+          <div><h3>3. Prepárate bien</h3><p>Conéctate desde un computador, con audífonos y en un lugar sin ruido. Entra 2 minutos antes de la hora.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section faq-sec" aria-labelledby="t-faq">
+    <div class="wrap">
+      <h2 id="t-faq" class="faq-title">Aquí tienes <span class="hl">las preguntas</span> que más nos hacen durante las sesiones.</h2>
+      <div class="faq-cards" data-faq></div>
+    </div>
+  </section>
+
+  <section class="vsl-sec" aria-labelledby="t-vsl">
+    <div class="wrap">
+      <h2 id="t-vsl">¿Quieres repasar? Aquí está el video completo</h2>
+      <p>El mismo que viste antes de aplicar, por si quieres verlo otra vez antes de tu llamada.</p>
+      <div class="video"><div class="faq-video" id="video-vsl"></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Los resultados que ves en esta página son de personas reales y no son típicos ni una promesa de ingresos. Lo que ganes depende de tu dedicación, de tu nivel comercial y de las ofertas donde trabajes.</p>
+    <p>Este sitio no forma parte de Facebook, Instagram ni Meta Platforms, Inc., y no está respaldado por ellos.</p>
+    <p>© <span id="year">2026</span> Oscar Triana. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script src="../config.js?v=20261202a"></script>
+<script src="../medios.js?v=20261202a"></script>
+<script>
+(function(){
+  const C = window.NEO_CONFIG || {};
+  const M = window.NEO_medios;
+  const conf = C.confirmacion || {};
+
+  // minutos del video en el título
+  document.querySelectorAll("[data-min]").forEach(e => { e.textContent = conf.minutos || 3; });
+
+  // video corto y VSL
+  const corto = document.getElementById("video-corto");
+  M.montar(corto, conf.video, { formato: conf.formatoVideo, titulo: "Video antes de tu llamada", texto: "Ver el video", vacio: "Aquí va tu video de " + (conf.minutos || 3) + " minutos" });
+  if ((conf.formatoVideo || "") === "9/16") corto.classList.add("is-vertical");
+  M.montar(document.getElementById("video-vsl"), C.vsl, { formato: "16/9", titulo: "Video completo", texto: "Ver el video completo", vacio: "Aquí va tu VSL" });
+
+  // fecha de la llamada, si la persona viene de agendar en la landing
+  try{
+    const c = JSON.parse(localStorage.getItem("neo_cita") || "{}");
+    const f = c.inicio ? new Date(c.inicio) : null;
+    if (f && !isNaN(f) && Date.now() - (c.ts || 0) < 30 * 864e5){
+      const txt = new Intl.DateTimeFormat("es", { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }).format(f);
+      document.querySelector("[data-cita]").textContent = txt.charAt(0).toUpperCase() + txt.slice(1) + " (tu hora local)";
+      document.getElementById("cita").hidden = false;
+    }
+  }catch(e){}
+
+  // cinta de logros: se duplica para que el bucle no tenga fin
+  const trofeo = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>';
+  const logros = C.logros || [];
+  const track = document.getElementById("ticker");
+  [0, 1].forEach(copia => logros.forEach(t => {
+    const li = document.createElement("li");
+    li.innerHTML = trofeo;
+    li.append(document.createTextNode(t));
+    if (copia) li.setAttribute("aria-hidden", "true");
+    track.append(li);
+  }));
+  track.style.setProperty("--dur", Math.max(30, logros.length * 6) + "s");
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

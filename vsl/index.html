@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Instrument+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="faq.css?v=20261202a">
 <style>
 /* ============================================================
    TOKENS · marca Oscar Triana / Método NEO
@@ -164,23 +165,7 @@ a{color:inherit}
 /* ============================================================
    PREGUNTAS FRECUENTES
    ============================================================ */
-.faq-sec{background:radial-gradient(ellipse 80% 50% at 50% 0%, rgba(224,30,46,.10), transparent 70%), var(--night)}
-.faq-title{margin:0 auto;max-width:24ch;text-align:center;font-family:var(--f-body);font-weight:700;font-size:clamp(30px,4.2vw,58px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
-.faq-title .hl{background:var(--lux);-webkit-background-clip:text;background-clip:text;color:transparent}
-.faq-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,52px) clamp(18px,2.4vw,28px);margin-top:clamp(36px,5vw,60px)}
-.faq-card{margin:0;display:grid;gap:14px;align-content:start;min-width:0}
-.faq-cards .faq-card:last-child:nth-child(odd){grid-column:1 / -1;width:calc(50% - clamp(9px,1.2vw,14px));justify-self:center}
-.faq-q{text-align:center;font-weight:700;font-size:clamp(16px,1.35vw,19px);line-height:1.3;color:var(--ink)}
-.faq-video{position:relative;aspect-ratio:var(--ratio,16/9);max-width:100%;border-radius:14px;overflow:hidden;background:var(--coal);
-  border:1.5px solid rgba(201,84,98,.5);box-shadow:0 0 0 4px rgba(180,43,58,.06), 0 30px 60px -30px rgba(0,0,0,.9)}
-.faq-video > iframe,.faq-video > video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain}
-.faq-play{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;border:0;padding:0;cursor:pointer;color:var(--ink-2);font:inherit;font-size:15px;
-  background:radial-gradient(ellipse 60% 70% at 50% 50%, rgba(224,30,46,.14), transparent 70%), repeating-linear-gradient(135deg, transparent 0 22px, rgba(255,255,255,.018) 22px 23px), var(--coal)}
-.faq-play i{display:grid;place-items:center;width:clamp(64px,7vw,84px);aspect-ratio:1.4;border-radius:8px;background:var(--red-fill);color:#fff;box-shadow:var(--red-glow);transition:transform .2s var(--ease-out),background .2s}
-.faq-play i svg{width:34%;height:auto}
-.faq-play:hover i{transform:scale(1.05);background:var(--red-hover)}
-.faq-play[disabled]{cursor:default}
-.faq-play[disabled] i{background:var(--line-strong);box-shadow:none}
+
 
 
 /* ============================================================
@@ -203,8 +188,6 @@ a{color:inherit}
 @media (max-width:900px){
   .proof-head{grid-template-columns:1fr}
   .stories{grid-template-columns:1fr;max-width:360px;margin-left:auto;margin-right:auto}
-  .faq-cards{grid-template-columns:1fr}
-  .faq-cards .faq-card:last-child:nth-child(odd){width:auto}
 }
 @media (max-width:560px){
   .hero{padding-top:20px}
@@ -388,50 +371,8 @@ html.apply-open,html.apply-open body{overflow:hidden}
     <div class="wrap">
       <h2 id="t-faq" class="faq-title">Aquí tienes <span class="hl">las preguntas</span> que más nos hacen durante las sesiones.</h2>
 
-      <!--
-        Cada pregunta tiene su video en data-video: enlace de YouTube, Vimeo, Wistia
-        o un archivo .mp4 (por ejemplo "../videos/faq-ingles.mp4").
-        Vacío = recuadro "Video en camino".
-        data-ratio: "16/9" horizontal (por defecto) o "9/16" vertical.
-      -->
-      <div class="faq-cards">
-        <figure class="faq-card">
-          <figcaption class="faq-q">“¿Qué hago exactamente en este trabajo?”</figcaption>
-          <div class="faq-video" data-video="" data-ratio="16/9"></div>
-        </figure>
-        <figure class="faq-card">
-          <figcaption class="faq-q">“¿Necesito saber inglés?”</figcaption>
-          <div class="faq-video" data-video="" data-ratio="16/9"></div>
-        </figure>
-        <figure class="faq-card">
-          <figcaption class="faq-q">“Nunca he vendido nada. ¿Puedo hacerlo?”</figcaption>
-          <div class="faq-video" data-video="" data-ratio="16/9"></div>
-        </figure>
-        <figure class="faq-card">
-          <figcaption class="faq-q">“¿Cuánto tiempo necesito al día?”</figcaption>
-          <div class="faq-video" data-video="" data-ratio="16/9"></div>
-        </figure>
-        <figure class="faq-card">
-          <figcaption class="faq-q">“¿Cómo y cuánto me pagan?”</figcaption>
-          <div class="faq-video" data-video="" data-ratio="16/9"></div>
-        </figure>
-        <figure class="faq-card">
-          <figcaption class="faq-q">“¿Ustedes me ayudan a conseguir el trabajo?”</figcaption>
-          <div class="faq-video" data-video="" data-ratio="16/9"></div>
-        </figure>
-        <figure class="faq-card">
-          <figcaption class="faq-q">“¿Cómo sé que esto es real?”</figcaption>
-          <div class="faq-video" data-video="" data-ratio="16/9"></div>
-        </figure>
-        <figure class="faq-card">
-          <figcaption class="faq-q">“¿Qué necesito para empezar?”</figcaption>
-          <div class="faq-video" data-video="" data-ratio="16/9"></div>
-        </figure>
-        <figure class="faq-card">
-          <figcaption class="faq-q">“¿Qué pasa después de aplicar?”</figcaption>
-          <div class="faq-video" data-video="" data-ratio="16/9"></div>
-        </figure>
-      </div>
+      <!-- Las preguntas y sus videos se editan en vsl/config.js (faq). -->
+      <div class="faq-cards" data-faq></div>
     </div>
   </section>
 
@@ -458,7 +399,7 @@ html.apply-open,html.apply-open body{overflow:hidden}
   </div>
 </footer>
 
-<script src="config.js?v=20261201e"></script>
+<script src="config.js?v=20261202a"></script>
 <script src="paises.js?v=20261201e"></script>
 <script>
 const CONFIG = window.NEO_CONFIG;
@@ -512,31 +453,7 @@ const CONFIG = window.NEO_CONFIG;
     }
   }
 
-  /* ---------- preguntas frecuentes: cada pregunta con su video; carga al dar reproducir ---------- */
-  const playSVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
-  document.querySelectorAll(".faq-card").forEach(card => {
-    const box = card.querySelector(".faq-video");
-    const src = (box.dataset.video || "").trim();
-    const pregunta = card.querySelector(".faq-q").textContent.replace(/[“”"]/g, "");
-    box.style.setProperty("--ratio", box.dataset.ratio || "16/9");
-    const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "faq-play";
-    btn.innerHTML = "<i>" + playSVG + "</i><span></span>";
-    box.appendChild(btn);
-    if (!src){
-      btn.disabled = true;
-      btn.querySelector("span").textContent = "Video en camino";
-      btn.setAttribute("aria-label", "Video en camino: " + pregunta);
-      return;
-    }
-    btn.querySelector("span").textContent = "Ver la respuesta";
-    btn.setAttribute("aria-label", "Reproducir respuesta: " + pregunta);
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".faq-video video").forEach(v => v.pause());
-      const el = embed(box, src, { title: pregunta, autoplay: true });
-      if (el && el.tagName === "VIDEO") el.play().catch(() => {});
-    });
-  });
+
 
   /* ---------- un solo video de testimonio sonando a la vez ---------- */
   const clips = document.querySelectorAll(".clip video");
@@ -545,6 +462,7 @@ const CONFIG = window.NEO_CONFIG;
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
 </script>
+<script src="medios.js?v=20261202a"></script>
 <script src="formulario.js?v=20261201e"></script>
 </body>
 </html>

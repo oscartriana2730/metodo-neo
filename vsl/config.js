@@ -8,6 +8,42 @@ window.NEO_CONFIG = {
   vsl: "",
   vslPoster: "",
 
+  // Página de confirmación (vsl/confirmada/): video corto que ve la persona después de agendar.
+  confirmacion: {
+    video: "",                   // YouTube, Vimeo, Wistia o .mp4
+    formatoVideo: "16/9",        // "16/9" horizontal o "9/16" vertical
+    minutos: 3                   // se muestra en el título: "video de 3 minutos"
+  },
+
+  // Preguntas frecuentes con video. Salen en la landing y en la página de confirmación.
+  // video: enlace de YouTube, Vimeo, Wistia o .mp4. Vacío = "Video en camino".
+  faq: [
+    { pregunta: "¿Qué hago exactamente en este trabajo?",   video: "", formato: "16/9" },
+    { pregunta: "¿Necesito saber inglés?",                  video: "", formato: "16/9" },
+    { pregunta: "Nunca he vendido nada. ¿Puedo hacerlo?",   video: "", formato: "16/9" },
+    { pregunta: "¿Cuánto tiempo necesito al día?",          video: "", formato: "16/9" },
+    { pregunta: "¿Cómo y cuánto me pagan?",                 video: "", formato: "16/9" },
+    { pregunta: "¿Ustedes me ayudan a conseguir el trabajo?", video: "", formato: "16/9" },
+    { pregunta: "¿Cómo sé que esto es real?",               video: "", formato: "16/9" },
+    { pregunta: "¿Qué necesito para empezar?",              video: "", formato: "16/9" },
+    { pregunta: "¿Qué pasa después de aplicar?",            video: "", formato: "16/9" }
+  ],
+
+  // Logros reales de alumnos para la cinta que se mueve en la página de confirmación.
+  logros: [
+    "Duvan pagó de contado un viaje a San Andrés con su familia",
+    "Yuli llegó a facturar US$5.000 en un solo mes",
+    "Sergio fue el mejor del equipo a los 2 meses de empezar",
+    "Camila supera los US$5.000 mensuales en comisiones",
+    "Henry va de primero en el equipo de su empresa",
+    "Luz cerró una venta de US$2.500 de contado",
+    "Yuli pasó de closer a líder de equipo",
+    "Duvan pasó de ganar US$600 al mes a trabajar desde casa",
+    "Deissy hoy cierra ventas de alto valor con confianza",
+    "Ingrid aprendió en meses lo que no había aprendido en años",
+    "Laura aprendió a vender high ticket ayudando de verdad"
+  ],
+
   // Botón "Quiero aplicar"
   cta: {
     texto: "Quiero aplicar",

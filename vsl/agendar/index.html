@@ -91,7 +91,7 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
 
     <div class="done-msg" id="done" role="status" hidden>
       <strong>¡Listo, tu llamada quedó agendada!</strong>
-      <p>Te llegó un correo con el día, la hora y el enlace de Zoom. Entra 2 minutos antes y ten audífonos a la mano.</p>
+      <p>Un momento, te llevamos al último paso…</p>
     </div>
 
     <ul class="notes">
@@ -102,7 +102,7 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
 </main>
 
 <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
-<script src="../config.js?v=20261201e"></script>
+<script src="../config.js?v=20261202a"></script>
 <script>
 (function(){
   const C = window.NEO_CONFIG;
@@ -141,6 +141,9 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
     done.hidden = false; done.classList.add("is-in");
     done.scrollIntoView({ behavior: "smooth", block: "center" });
     if (window.fbq) window.fbq("track", "Schedule");
+    // guarda la fecha para mostrarla y pasa a la página de confirmación con su video
+    try{ localStorage.setItem("neo_cita", JSON.stringify({ inicio: inicio || "", ts: Date.now() })); }catch(e){}
+    setTimeout(() => { location.href = "../confirmada/" + location.search; }, 1500);
   };
 
   const url = new URL(src);
