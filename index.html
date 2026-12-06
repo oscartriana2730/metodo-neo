@@ -175,6 +175,10 @@ a{color:inherit}
   pointer-events:none;
 }
 .cover .inner{position:relative}
+.cover-brand{display:flex;align-items:center;gap:14px;margin:0 0 clamp(28px,5vh,56px)}
+.cover-brand-mark{display:grid;place-items:center;height:40px;padding:0 11px;border-radius:9px;background:var(--red-fill);box-shadow:var(--red-glow);
+  font-family:var(--f-display);font-size:21px;line-height:1;letter-spacing:.04em;color:#fff}
+.cover-brand-name{padding-left:14px;border-left:1px solid var(--line-strong);font-weight:600;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
 .for-who{display:inline-flex;align-items:center;gap:10px;font-size:16px;color:var(--ink-2);margin:0 0 36px}
 .cover .for-who{text-transform:uppercase;letter-spacing:.16em;font-size:14px;font-weight:600}
 .for-who .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:var(--red-glow)}
@@ -771,6 +775,8 @@ input[type=range]:focus-visible{outline:3px solid var(--red);outline-offset:4px}
   .g-cur{display:block}
   .g-x{font-size:13px;line-height:1.25;column-gap:8px}
   .cover-title{font-size:clamp(34px, 11vw, 56px)}
+  .cover-brand-mark{height:34px;font-size:18px;padding:0 9px}
+  .cover-brand-name{font-size:12px;letter-spacing:.16em;padding-left:12px}
   .wordmark-text{font-size:18px}
   .btn{width:100%}
 }
@@ -855,6 +861,7 @@ input[type=range]:focus-visible{outline:3px solid var(--red);outline-offset:4px}
   <!-- 1 · PORTADA -->
   <section class="slide cover" id="s-portada" data-chapter="0" aria-labelledby="t-portada">
     <div class="inner">
+      <p class="cover-brand"><span class="cover-brand-mark" aria-hidden="true">RSI</span><span class="cover-brand-name">Remote Sales Institute</span></p>
       <p class="for-who"><span class="dot" aria-hidden="true"></span>Entrenamiento</p>
       <h1 class="display h1 cover-title" id="t-portada"><span class="line">De 0 a</span> <span class="boxed" data-box>closer high ticket<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="100" height="100" rx="2" pathLength="1"/></svg></span></h1>
       <p class="lead">En 60 días, sin tener experiencia previa.</p>
