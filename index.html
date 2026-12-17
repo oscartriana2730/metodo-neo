@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0B0A08">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    TOKENS · marca Oscar Triana / Método NEO
@@ -87,6 +87,14 @@ a{color:inherit}
   --red:#D9192A;--red-fill:#E01E2E;--red-hover:#C81626;
   --red-glow:0 0 20px rgba(224,30,46,.22);--red-tint:rgba(224,30,46,.08);
   --shadow-c:rgba(70,50,30,.28);
+}
+[data-theme="dark"]{
+  --night:#0B0A08;--coal:#141210;--coal-2:#1C1916;
+  --line:#2A2622;--line-strong:#3B3631;
+  --ink:#F5F1E8;--ink-2:#CFC9BD;--ash:#A39E94;
+  --red:#FF2E3E;--red-fill:#E01E2E;--red-hover:#C81626;
+  --red-glow:0 0 22px rgba(255,46,62,.3);--red-tint:rgba(255,46,62,.10);
+  --shadow-c:rgba(0,0,0,.9);
 }
 [data-theme="red"]{
   --night:#E01E2E;--coal:#C81626;--coal-2:#B71322;
@@ -221,7 +229,8 @@ a{color:inherit}
 /* --- Quién soy --- */
 .me{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(28px,4vw,64px);align-items:center;margin-top:clamp(20px,3.5vh,36px)}
 .me-title{line-height:.92}
-.me-title span{display:block;color:var(--red)}
+.me-fig{margin:0;min-width:0}
+.me-sign{margin:clamp(10px,1.6vh,16px) 0 0;text-align:center;font-family:"Mrs Saint Delafield","Snell Roundhand","Brush Script MT",cursive;font-size:clamp(44px,4vw,64px);line-height:1;color:var(--ink);transform:rotate(-3deg)}
 .me-rows{list-style:none;margin:clamp(20px,3.2vh,32px) 0 0;padding:0}
 .me-rows li{display:grid;grid-template-columns:minmax(150px,.7fr) 1.3fr;gap:12px 28px;align-items:baseline;padding:clamp(14px,2.2vh,20px) 0;border-top:1px solid var(--line);opacity:0;transform:translateY(8px)}
 .is-seen .me-rows li{animation:stepin .45s var(--ease-out) var(--d) forwards}
@@ -754,7 +763,6 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
   box-shadow:0 12px 30px -16px var(--shadow-c);transition:border-color .2s,background-color .2s}
 .dock-btn:hover{border-color:var(--red-fill)}
 .dock-btn svg{width:18px;height:18px;flex:none}
-.dock-btn.is-dudas svg{color:var(--red)}
 .back-chip{animation:reveal .3s var(--ease-out)}
 .back-chip span{max-width:28ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
@@ -885,11 +893,15 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
 .b-llamadas{background:var(--red-fill);box-shadow:var(--red-glow)}
 .b-vida{background:color-mix(in srgb,var(--ink) 14%,transparent);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent)}
 .b-empleo{display:grid;place-items:center;background:transparent;border:1px dashed var(--ash);font-family:var(--f-figure);font-weight:700;font-size:15px;color:var(--ash)}
-.day-row{margin-top:14px}
+.day-card{margin-top:16px;padding:clamp(14px,1.6vw,20px) clamp(16px,1.8vw,24px);border-radius:var(--r-panel);background:var(--night);color:var(--ink)}
+.day-today{border:1px solid var(--line-strong);box-shadow:0 10px 30px -18px var(--shadow-c)}
+.day-closer{background:#000;border:1px solid var(--red-fill);box-shadow:var(--red-glow)}
+.day-card .day-axis{margin-bottom:6px}
+.day-closer .day-foot{margin-top:4px}
 .day-label{margin:0 0 8px;font-size:15px;font-weight:700;color:var(--ink-2)}
 .day-label-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:8px}
 .day-label-row .day-label{margin:0}
-.day-label-closer{color:var(--red)}
+.day-label-closer{color:var(--ink)}
 .day-pins{position:relative;height:76px;list-style:none;margin:0;padding:0}
 .day-pins li{position:absolute;left:calc(var(--x) * 1%);top:calc(10px + var(--r) * 34px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;line-height:1.15;animation:fadein .4s var(--ease-out) both}
 .day-pins li.is-start{transform:translateX(-16px);align-items:flex-start}
@@ -1249,11 +1261,14 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
   <!-- QUIÉN SOY -->
   <section class="slide" data-theme="dark" id="s-yo" data-chapter="0" aria-labelledby="t-yo">
     <div class="inner">
-      <h2 class="display h2 me-title" id="t-yo">Tu mentor <span>Oscar Triana</span></h2>
+      <h2 class="display h2 me-title" id="t-yo">Tu mentor</h2>
       <div class="me">
+        <figure class="me-fig">
         <div class="me-photo">
           <img src="img/deck/oscar-triana.jpg" width="1254" height="1254" alt="Oscar Triana, creador del Método NEO" decoding="async">
         </div>
+          <figcaption class="me-sign">Oscar Triana</figcaption>
+        </figure>
         <div class="me-body">
           <ul class="me-stats">
             <li><b class="fig-count" data-count="12" data-prefix="+">+12</b><span>años de experiencia</span></li>
@@ -1262,8 +1277,8 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
           </ul>
           <ol class="me-rows">
             <li style="--d:.15s"><b><i>01</i>El problema</b><p>Las empresas necesitan vendedores preparados.</p></li>
-            <li style="--d:.3s"><b><i>02</i>El sistema</b><p>Transformé mi experiencia en un método de ventas sin manipulación.</p></li>
-            <li style="--d:.45s"><b><i>03</i>El propósito</b><p>Ayudar a personas a desarrollar una habilidad para trabajar en remoto.</p></li>
+            <li style="--d:.3s"><b><i>02</i>El sistema</b><p>Transformó su experiencia en un método para entrenar a estos vendedores en menos de 90 días.</p></li>
+            <li style="--d:.45s"><b><i>03</i>El propósito</b><p>Ayudar a personas a cambiar su vida trabajando desde casa y ganando en dólares, con libertad para disfrutarlos.</p></li>
           </ol>
         </div>
       </div>
@@ -1303,11 +1318,7 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
         <div class="orbit-stage" id="orbit-stage" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Testimonios. Usa las flechas para ver más.">
           <div class="strip-track" id="track">
             <div class="t-item t-story" style="--y:0px;--t:0deg">
-              <div class="t-group">
-                <figure class="t-card t-g-chat"><img class="t-media" src="img/deck/sergio-chat.jpg" width="810" height="1500" loading="lazy" decoding="async" alt="Conversación con Sergio Salamanca confirmando el pago de su primera venta como closer"></figure>
-                <figure class="t-card t-g-photo"><img class="t-media" src="img/deck/sergio-feedback.jpg" width="1100" height="692" loading="lazy" decoding="async" alt="Sergio Salamanca en una sesión de feedback por videollamada con su mentor"></figure>
-                <figure class="t-card t-video t-g-video"><video class="t-media" src="videos/testimonio-sergio-30s.mp4" poster="videos/testimonio-sergio.jpg" preload="metadata" playsinline aria-label="Testimonio en video de Sergio Salamanca"></video><span class="t-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></figure>
-              </div>
+              <figure class="t-card t-video"><video class="t-media" src="videos/testimonio-sergio-30s.mp4" poster="videos/testimonio-sergio.jpg" preload="metadata" playsinline aria-label="Testimonio en video de Sergio Salamanca"></video><span class="t-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></figure>
               <div class="t-info">
                 <h3 class="t-name">Sergio Salamanca</h3>
                 <dl class="t-facts">
@@ -1317,7 +1328,6 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
                 </dl>
                 <dl class="t-row is-now"><dt>Hoy</dt><dd>Closer de ventas. A los 2 meses ya era el mejor de su equipo.</dd></dl>
                 <p class="t-money"><span>Comisiones mensuales</span><b>US$ 2.500 – 3.500</b></p>
-                <p class="t-disc">Resultado individual, no garantía de resultados futuros.</p>
               </div>
             </div>
             <div class="t-item t-story" style="--y:0px;--t:0deg">
@@ -1331,7 +1341,6 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
                 </dl>
                 <dl class="t-row is-now"><dt>Hoy</dt><dd>Closer high ticket desde su casa. Fue la top closer de su empresa y hoy es <strong class="hl">líder de equipo</strong>.</dd></dl>
                 <p class="t-money"><span>Comisiones mensuales</span><b>US$ 4.000 – 5.000</b></p>
-                <p class="t-disc">Resultado individual, no garantía de resultados futuros.</p>
               </div>
             </div>
             <div class="t-item t-story" style="--y:0px;--t:0deg">
@@ -1345,7 +1354,6 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
                 </dl>
                 <dl class="t-row is-now"><dt>Hoy</dt><dd>Trabaja desde su casa. Se mudó a una casa más grande y viajó con su familia a conocer el mar.</dd></dl>
                 <p class="t-money"><span>Comisiones mensuales</span><b>US$ 2.500 – 4.000</b></p>
-                <p class="t-disc">Resultado individual, no garantía de resultados futuros.</p>
               </div>
             </div>
             <div class="t-item t-story" style="--y:0px;--t:0deg">
@@ -1517,24 +1525,25 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
       </div>
       <div class="jor">
         <div class="day-tl">
-          <div class="day-axis" id="jor-axis" aria-hidden="true"></div>
-          <div class="day-row">
-            <p class="day-label">Tu empleo actual</p>
+          <div class="day-card day-today" data-theme="light">
+            <p class="day-label">Hoy: tu empleo actual</p>
+            <div class="day-axis jor-axis" aria-hidden="true"></div>
             <div class="day-track" id="jor-job"></div>
           </div>
-          <div class="day-row">
+          <div class="day-card day-closer" data-theme="dark">
             <div class="day-label-row">
-              <p class="day-label day-label-closer">Tu trabajo como closer</p>
+              <p class="day-label day-label-closer">Tu día como closer</p>
               <div class="seg" id="jor-seg" role="tablist" aria-label="Modalidad de trabajo como closer"></div>
             </div>
+            <div class="day-axis jor-axis" aria-hidden="true"></div>
             <div role="tabpanel" aria-live="polite">
               <div class="day-track" id="jor-track"></div>
               <ul class="day-pins" id="jor-pins"></ul>
             </div>
-          </div>
           <div class="day-foot">
             <p class="day-sum"><b id="jor-hours"></b><span id="jor-text"></span></p>
             <ul class="day-legend" id="jor-legend"></ul>
+          </div>
           </div>
         </div>
         <div class="pay">
@@ -1814,7 +1823,6 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
 
 <div class="dock" id="dock">
   <button type="button" class="dock-btn back-chip" id="back-chip" hidden><svg aria-hidden="true"><use href="#i-arrow-left"/></svg><span id="back-label">Volver</span></button>
-  <button type="button" class="dock-btn is-dudas" id="btn-dudas" aria-haspopup="dialog" aria-controls="faq-drawer" title="Resolver dudas (D)"><svg aria-hidden="true"><use href="#i-help"/></svg><span>Resolver dudas</span></button>
 </div>
 
 <dialog class="drawer drawer-left" id="index-drawer" aria-labelledby="index-title">
@@ -1929,9 +1937,9 @@ const CONFIG = {
   /* ---------- simulador de ingresos (valores ilustrativos y editables) ---------- */
   escenarioInicial: "intermedio",
   escenarios: {
-    conservador: { nombre: "Conservador",      ticket: 3000, comision: 10, ventas: 1, base: 300 },   // US$ 1.500
-    intermedio:  { nombre: "Intermedio",       ticket: 2500, comision: 10, ventas: 2, base: 500 },   // US$ 2.500
-    alto:        { nombre: "Alto rendimiento", ticket: 5000, comision: 10, ventas: 2, base: 0 }      // US$ 4.000
+    conservador: { nombre: "Conservador",      ticket: 1500, comision: 10, ventas: 3, base: 300 },
+    intermedio:  { nombre: "Intermedio",       ticket: 2000, comision: 10, ventas: 4, base: 0 },
+    alto:        { nombre: "Alto rendimiento", ticket: 4000, comision: 10, ventas: 4, base: 0 }
   },
 
   /* ---------- jornadas de ejemplo: horas en formato 24 h (12.5 = 12:30) ---------- */
@@ -2497,7 +2505,6 @@ const CONFIG = {
     openDialog(faqDrawer);
     if (id){ const el = $("faq-" + id); if (el) el.scrollIntoView({ block: "nearest" }); }
   }
-  $("btn-dudas").addEventListener("click", () => openFaq());
 
   /* ---------- plataforma ---------- */
   const platList = $("plat-list"), platScreen = $("plat-screen");
@@ -2535,8 +2542,9 @@ const CONFIG = {
   /* ---------- jornadas ---------- */
   const J = CONFIG.jornadas, H0 = J.desde, H1 = J.hasta, pct = h => (h - H0) / (H1 - H0) * 100;
   const fmtH = h => { const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return hh + ":" + String(mm).padStart(2, "0"); };
-  $("jor-axis").innerHTML = [H0, H0 + 4, H0 + 8, H0 + 12, H1].map(h => '<span style="--h:' + pct(h) + '">' + fmtH(h) + "</span>").join("");
-  $("jor-legend").innerHTML = Object.entries(J.tipos).map(([k, t]) => '<li><i class="b-' + k + '"></i>' + esc(t) + "</li>").join("");
+  const axisHtml = [H0, H0 + 4, H0 + 8, H0 + 12, H1].map(h => '<span style="--h:' + pct(h) + '">' + fmtH(h) + "</span>").join("");
+  document.querySelectorAll(".jor-axis").forEach(el => { el.innerHTML = axisHtml; });
+  $("jor-legend").innerHTML = Object.entries(J.tipos).filter(([k]) => k !== "empleo").map(([k, t]) => '<li><i class="b-' + k + '"></i>' + esc(t) + "</li>").join("");
   const block = (a, b, cls, i, txt) => '<span class="day-block b-' + cls + '" style="--s:' + pct(a) + ";--w:" + (pct(b) - pct(a)) + ";--i:" + i + '">' + (txt || "") + "</span>";
   $("jor-job").innerHTML = block(J.empleo[0], J.empleo[1], "empleo", 0, fmtH(J.empleo[0]) + " – " + fmtH(J.empleo[1])) +
     '<span class="sr-only">Tu empleo actual de ' + fmtH(J.empleo[0]) + " a " + fmtH(J.empleo[1]) + ".</span>";
