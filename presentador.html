@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Presentador · Método NEO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0B0A08;--coal:#141210;--coal-2:#1C1916;--line:#2A2622;--line-strong:#3B3631;--ink:#F5F1E8;--ink-2:#CFC9BD;--ash:#A39E94;--red:#FF2E3E;--red-fill:#E01E2E;--gold:#E0A800}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;font-size:16px;line-height:1.5}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:4px}
+.top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 20px;background:var(--coal);border-bottom:1px solid var(--line)}
+.top h1{margin:0;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;letter-spacing:.01em}
+.pos{font-family:Rajdhani,sans-serif;font-weight:700;font-size:20px;color:var(--ash)}
+.pos b{color:var(--ink)}
+.timer{margin-left:auto;font-family:Rajdhani,sans-serif;font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
+.btn{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line-strong);background:var(--coal-2);font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--red-fill)}
+.btn.primary{background:var(--red-fill);border-color:var(--red-fill);color:#fff}
+.status{padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--coal-2);color:var(--ash)}
+.status.ok{color:#7BD88F}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:20px;padding:20px}
+section{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--coal)}
+h2{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--ash)}
+.now-title{margin:0 0 14px;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:32px;line-height:1}
+.note-block{margin-top:14px}
+.note-block h3{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--red)}
+.note-block p,.note-block li{margin:0;color:var(--ink-2)}
+.note-block ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.next{margin-top:14px;color:var(--ash)}
+.next b{color:var(--ink)}
+.stack{display:grid;gap:16px;align-content:start}
+select{width:100%;min-height:42px;padding:0 10px;border-radius:10px;border:1px solid var(--line-strong);background:var(--coal-2)}
+.list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+.list button{width:100%;display:flex;justify-content:space-between;gap:10px;min-height:40px;padding:6px 10px;border:0;border-radius:8px;background:none;text-align:left;cursor:pointer;color:var(--ink-2)}
+.list button:hover{background:var(--coal-2);color:var(--ink)}
+.list button.is-now{background:rgba(224,30,46,.16);color:var(--ink)}
+.list .why{font-size:13px;color:var(--ash)}
+.pend li{padding:6px 0;border-bottom:1px solid var(--line);color:var(--ink-2);font-size:14px}
+.pend li::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--gold)}
+.faq-q{display:block;width:100%;text-align:left;padding:8px 10px;border:0;border-radius:8px;background:none;cursor:pointer;color:var(--ink-2)}
+.faq-q:hover{background:var(--coal-2);color:var(--ink)}
+.faq-cat{margin:10px 0 2px;font-size:13px;font-weight:700;color:var(--ash)}
+.toggle{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--ink-2)}
+.warn{margin:10px 0 0;font-size:13px;color:var(--ash)}
+@media (max-width:820px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Presentador</h1>
+  <span class="pos" id="pos"><b>–</b> / –</span>
+  <button class="btn" id="prev" type="button">← Anterior</button>
+  <button class="btn primary" id="next" type="button">Siguiente →</button>
+  <span class="status" id="status">Buscando la presentación…</span>
+  <span class="timer" id="timer" title="Tiempo de llamada">00:00</span>
+  <button class="btn" id="timer-reset" type="button">Reiniciar</button>
+</header>
+<main>
+  <section>
+    <h2>Slide actual</h2>
+    <p class="now-title" id="now-title">–</p>
+    <div id="notes"></div>
+    <p class="next" id="next-title"></p>
+  </section>
+  <div class="stack">
+    <section>
+      <h2>Perfil del prospecto (solo lo ves tú)</h2>
+      <select id="profile" aria-label="Perfil del prospecto"></select>
+      <ul class="list" id="priority"></ul>
+    </section>
+    <section>
+      <h2>Abrir una duda en la pantalla compartida</h2>
+      <div id="faq"></div>
+      <button class="btn" id="close-dlg" type="button" style="margin-top:10px">Cerrar ventana abierta</button>
+    </section>
+    <section>
+      <h2>Pendiente de validar antes de mostrar</h2>
+      <ul class="list pend" id="pending"></ul>
+      <label class="toggle"><input type="checkbox" id="show-pending"> Mostrar pendientes en la presentación</label>
+      <p class="warn">Solo para revisarlos tú. Apágalo antes de compartir pantalla.</p>
+    </section>
+  </div>
+</main>
+<script>
+/* Notas comerciales privadas por slide. Edita libremente. */
+const NOTES = {
+  "s-portada": { objetivo: "Marcar el tono: esto es una formación profesional, no un curso.", preguntas: ["Antes de empezar, ¿qué te gustaría que te quedara claro al final de esta llamada?", "¿Cómo es hoy tu situación laboral?"], personalizar: "Elige el perfil a la derecha según su respuesta." },
+  "s-yo": { objetivo: "Autoridad sin ego: por qué existe el Método NEO.", objeciones: ["¿Quién me va a enseñar?"], personalizar: "Conecta el problema que viste con lo que te acaba de contar." },
+  "s-ecosistema": { objetivo: "Que entienda qué hace exactamente un closer en su día de trabajo.", preguntas: ["¿Habías visto antes cómo se vende un programa de este valor?", "¿Te ves más dirigiendo la llamada o agendándola?"], objeciones: ["No sé qué haría en el trabajo.", "¿Tengo que conseguir mis propios clientes?"], personalizar: "Aclara que el marketing lo hace la empresa: el closer no sale a buscar clientes." },
+  "s-testimonios": { objetivo: "Evidencia de personas parecidas a él o ella.", preguntas: ["¿Con cuál de estas historias te identificas más?"], personalizar: "Elige la historia más parecida a su perfil (padres, empleo presencial, negocio propio)." },
+  "s-diferente": { objetivo: "Diferenciar de cursos grabados y de la venta por presión.", objeciones: ["Ya hice cursos y no me funcionaron."] },
+  "s-metodo": { objetivo: "Mostrar que hay un proceso con resultado en cada etapa.", personalizar: "Abre NEO si es vendedor con experiencia." },
+  "s-metodologia": { objetivo: "Claridad total: duración, días, horas y fases.", preguntas: ["¿Esos horarios encajan con tu trabajo actual?"], objeciones: ["No tengo tiempo."] },
+  "s-semana": { objetivo: "Compromisos claros de ambos lados.", personalizar: "Abre «Asistencia, tareas y examen» si pregunta qué pasa si falta." },
+  "s-plataforma": { objetivo: "Elevar el valor percibido: hay un campus propio.", objeciones: ["¿Esto es solo un grupo de WhatsApp?"] },
+  "s-jornadas": { objetivo: "Que imagine cómo encaja esto en su vida actual.", preguntas: ["¿Qué modalidad te funcionaría hoy?"], objeciones: ["¿Puedo trabajar medio tiempo?", "¿Hay sueldo fijo?"], personalizar: "Recuerda que todo depende de cada oferta." },
+  "s-curva": { objetivo: "Expectativas realistas de crecimiento.", objeciones: ["¿Cuánto voy a ganar el primer mes?"] },
+  "s-numeros": { objetivo: "Que vea de dónde salen los ingresos, sin promesas.", preguntas: ["¿Cuánto ganas hoy? Pongamos un escenario conservador."], personalizar: "Prueba un cierre del 0 % si duda: muestra que sin habilidad no hay ingresos." },
+  "s-transicion": { objetivo: "Bajar el riesgo percibido: no tiene que renunciar.", preguntas: ["¿Qué tendría que pasar para que te sintieras seguro de hacer el cambio?"], objeciones: ["Tengo un empleo estable y familia."] },
+  "s-career": { objetivo: "Qué pasa después de aprender: aprende a presentarse ante una empresa.", objeciones: ["¿Y si no me contratan?"], personalizar: "Usa tu experiencia entrevistando closers." },
+  "s-vacantes": { objetivo: "Evidencia de demanda real.", personalizar: "Filtra por el perfil del prospecto (idioma, jornada, pago)." },
+  "s-despues": { objetivo: "Proceso estructurado más allá de la certificación.", objeciones: ["¿Qué pasa si no consigo empleo?"] },
+  "s-incluye": { objetivo: "Resumen de valor antes del precio." },
+  "s-paraquien": { objetivo: "Filtrar con honestidad y generar compromiso.", preguntas: ["¿Alguno de estos puntos te describe?"] },
+  "s-inversion": { objetivo: "Presentar la inversión con calma.", preguntas: ["¿Qué te impediría empezar en la próxima cohorte?"], personalizar: "Usa la calculadora para moneda local." }
+};
+const PROFILES = {
+  "": { nombre: "Elige un perfil…", slides: [] },
+  empleado: { nombre: "Profesional con empleo estable", slides: ["s-transicion", "s-jornadas", "s-testimonios", "s-career", "s-vacantes"] },
+  desempleado: { nombre: "Persona desempleada", slides: ["s-ecosistema", "s-metodologia", "s-career", "s-vacantes", "s-despues"] },
+  extra: { nombre: "Busca ingresos adicionales", slides: ["s-jornadas", "s-transicion", "s-numeros", "s-vacantes"] },
+  cambio: { nombre: "Quiere cambiar de profesión", slides: ["s-ecosistema", "s-transicion", "s-career", "s-despues", "s-testimonios"] },
+  vendedor: { nombre: "Vendedor con experiencia", slides: ["s-diferente", "s-metodo", "s-numeros", "s-vacantes"] },
+  bilingue: { nombre: "Profesional bilingüe", slides: ["s-vacantes", "s-jornadas", "s-career", "s-curva"] },
+  emprendedor: { nombre: "Emprendedor", slides: ["s-ecosistema", "s-metodo", "s-numeros", "s-plataforma"] },
+  sinexp: { nombre: "Sin experiencia en ventas", slides: ["s-ecosistema", "s-metodo", "s-semana", "s-career", "s-despues"] }
+};
+
+const bc = "BroadcastChannel" in window ? new BroadcastChannel("rci-deck") : null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let state = null;
+const send = m => bc && bc.postMessage(m);
+
+function block(t, v){
+  if (!v || (Array.isArray(v) && !v.length)) return "";
+  return '<div class="note-block"><h3>' + t + "</h3>" + (Array.isArray(v) ? "<ul>" + v.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "<p>" + esc(v) + "</p>") + "</div>";
+}
+function render(){
+  if (!state) return;
+  const s = state.slides[state.index], n = NOTES[s.id] || {};
+  $("pos").innerHTML = "<b>" + (state.index + 1) + "</b> / " + state.slides.length;
+  $("now-title").textContent = s.title;
+  $("notes").innerHTML = block("Objetivo", n.objetivo) + block("Preguntas para hacer", n.preguntas) + block("Objeciones que previene", n.objeciones) + block("Cómo personalizarla", n.personalizar) || "<p>Sin notas para esta slide.</p>";
+  const nx = state.slides[state.index + 1];
+  $("next-title").innerHTML = nx ? "Siguiente: <b>" + esc(nx.title) + "</b>" : "Es la última slide.";
+  const prof = PROFILES[$("profile").value];
+  $("priority").innerHTML = prof.slides.map(id => {
+    const sl = state.slides.find(x => x.id === id); if (!sl) return "";
+    return '<li><button type="button" data-go="' + id + '"' + (sl.id === s.id ? ' class="is-now"' : "") + "><span>" + esc(sl.title) + '</span><span class="why">Ir</span></button></li>';
+  }).join("");
+  $("pending").innerHTML = state.pending.length ? state.pending.map(p => "<li>" + esc(p) + "</li>").join("") : "<li>Nada pendiente.</li>";
+  $("show-pending").checked = state.showPending;
+}
+function renderFaq(){
+  $("faq").innerHTML = state.faq.map(c => '<p class="faq-cat">' + esc(c.categoria) + "</p>" + c.preguntas.map(q =>
+    '<button class="faq-q" type="button" data-faq="' + q.id + '">' + esc(q.p) + (q.validar ? " · pendiente" : "") + "</button>").join("")).join("");
+}
+Object.entries(PROFILES).forEach(([k, p]) => { const o = document.createElement("option"); o.value = k; o.textContent = p.nombre; $("profile").appendChild(o); });
+$("profile").addEventListener("change", render);
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]"); if (g) send({ type: "go", id: g.dataset.go });
+  const f = e.target.closest("[data-faq]"); if (f) send({ type: "faq", id: f.dataset.faq });
+});
+$("prev").addEventListener("click", () => send({ type: "prev" }));
+$("next").addEventListener("click", () => send({ type: "next" }));
+$("close-dlg").addEventListener("click", () => send({ type: "close" }));
+$("show-pending").addEventListener("change", e => send({ type: "pending", on: e.target.checked }));
+document.addEventListener("keydown", e => {
+  if (e.target.closest("select, input")) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown") send({ type: "next" });
+  if (e.key === "ArrowLeft" || e.key === "PageUp") send({ type: "prev" });
+});
+
+let t0 = Date.now();
+setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $("timer").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }, 1000);
+$("timer-reset").addEventListener("click", () => { t0 = Date.now(); });
+
+if (!bc) $("status").textContent = "Este navegador no permite sincronizar ventanas.";
+else {
+  bc.onmessage = e => {
+    if (e.data && e.data.type === "state"){
+      const first = !state; state = e.data;
+      $("status").textContent = "Conectado"; $("status").classList.add("ok");
+      if (first) renderFaq();
+      render();
+    }
+  };
+  send({ type: "hello" });
+  setTimeout(() => { if (!state) $("status").textContent = "Abre la presentación en otra pestaña o ventana."; }, 1500);
+}
+</script>
+</body>
+</html>
