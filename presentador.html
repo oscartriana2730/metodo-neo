@@ -93,11 +93,11 @@ const NOTES = {
   "s-portada": { objetivo: "Marcar el tono: esto es una formación profesional, no un curso.", preguntas: ["Antes de empezar, ¿qué te gustaría que te quedara claro al final de esta llamada?", "¿Cómo es hoy tu situación laboral?"], personalizar: "Elige el perfil a la derecha según su respuesta." },
   "s-yo": { objetivo: "Autoridad sin ego: por qué existe el Método NEO.", objeciones: ["¿Quién me va a enseñar?"], personalizar: "Conecta el problema que viste con lo que te acaba de contar." },
   "s-ecosistema": { objetivo: "Que entienda qué hace exactamente un closer en su día de trabajo.", preguntas: ["¿Habías visto antes cómo se vende un programa de este valor?", "¿Te imaginas trabajando desde tu casa?"], objeciones: ["No sé qué haría en el trabajo.", "¿Tengo que conseguir mis propios clientes?"], personalizar: "Aclara que el marketing lo hace la empresa: el closer no sale a buscar clientes." },
+  "s-habilidades": { objetivo: "Que entienda qué hace bien un closer y que cada habilidad se aprende.", preguntas: ["¿Cuál de estas crees que ya tienes y cuál te cuesta más?"] },
   "s-testimonios": { objetivo: "Evidencia de personas parecidas a él o ella.", preguntas: ["¿Con cuál de estas historias te identificas más?"], personalizar: "Elige la historia más parecida a su perfil (padres, empleo presencial, negocio propio)." },
   "s-diferente": { objetivo: "Diferenciar de cursos grabados y de la venta por presión.", objeciones: ["Ya hice cursos y no me funcionaron."] },
   "s-metodo": { objetivo: "Mostrar que hay un proceso con resultado en cada etapa.", personalizar: "Abre NEO si es vendedor con experiencia." },
-  "s-metodologia": { objetivo: "Claridad total: duración, días, horas y fases.", preguntas: ["¿Esos horarios encajan con tu trabajo actual?"], objeciones: ["No tengo tiempo."] },
-  "s-semana": { objetivo: "Compromisos claros de ambos lados.", personalizar: "Abre «Asistencia, tareas y examen» si pregunta qué pasa si falta." },
+  "s-semana": { objetivo: "Claridad total: 9 semanas, 3 clases por semana y un tema dominado cada semana (martes, miércoles, jueves y compromiso).", preguntas: ["¿Esos días encajan con tu trabajo actual?"], objeciones: ["No tengo tiempo."], personalizar: "Abre «Asistencia, tareas y examen» si pregunta qué pasa si falta." },
   "s-plataforma": { objetivo: "Elevar el valor percibido: hay un campus propio.", objeciones: ["¿Esto es solo un grupo de WhatsApp?"] },
   "s-jornadas": { objetivo: "Que imagine cómo encaja esto en su vida actual.", preguntas: ["¿Qué modalidad te funcionaría hoy?"], objeciones: ["¿Puedo trabajar medio tiempo?", "¿Hay salario básico?"], personalizar: "Muestra primero la modalidad que le sirve y luego cómo le pagan." },
   "s-curva": { objetivo: "Expectativas realistas de crecimiento.", objeciones: ["¿Cuánto voy a ganar el primer mes?"] },
@@ -113,13 +113,13 @@ const NOTES = {
 const PROFILES = {
   "": { nombre: "Elige un perfil…", slides: [] },
   empleado: { nombre: "Profesional con empleo estable", slides: ["s-transicion", "s-jornadas", "s-testimonios", "s-career", "s-vacantes"] },
-  desempleado: { nombre: "Persona desempleada", slides: ["s-ecosistema", "s-metodologia", "s-career", "s-vacantes", "s-despues"] },
+  desempleado: { nombre: "Persona desempleada", slides: ["s-ecosistema", "s-semana", "s-career", "s-vacantes", "s-despues"] },
   extra: { nombre: "Busca ingresos adicionales", slides: ["s-jornadas", "s-transicion", "s-numeros", "s-vacantes"] },
   cambio: { nombre: "Quiere cambiar de profesión", slides: ["s-ecosistema", "s-transicion", "s-career", "s-despues", "s-testimonios"] },
   vendedor: { nombre: "Vendedor con experiencia", slides: ["s-diferente", "s-metodo", "s-numeros", "s-vacantes"] },
   bilingue: { nombre: "Profesional bilingüe", slides: ["s-vacantes", "s-jornadas", "s-career", "s-curva"] },
   emprendedor: { nombre: "Emprendedor", slides: ["s-ecosistema", "s-metodo", "s-numeros", "s-plataforma"] },
-  sinexp: { nombre: "Sin experiencia en ventas", slides: ["s-ecosistema", "s-metodo", "s-semana", "s-career", "s-despues"] }
+  sinexp: { nombre: "Sin experiencia en ventas", slides: ["s-ecosistema", "s-habilidades", "s-metodo", "s-semana", "s-career", "s-despues"] }
 };
 
 const bc = "BroadcastChannel" in window ? new BroadcastChannel("rci-deck") : null;
