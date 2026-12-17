@@ -880,56 +880,70 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
 .plat-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;margin-top:22px}
 
 /* --- jornadas y remuneración --- */
-.jor{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:clamp(24px,4vw,56px);margin-top:clamp(18px,3.4vh,34px);align-items:start}
-.day-tl{margin-top:24px}
-.day-axis{position:relative;height:20px;margin-bottom:8px;font-family:var(--f-figure);font-weight:700;font-size:14px;color:var(--ash)}
+/* jornada: foto de escritorio de fondo, cuadro blanco (hoy) y cuadro negro (closer) */
+#s-jornadas{padding-top:96px;padding-bottom:88px;isolation:isolate}
+#s-jornadas::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.35) 60%,rgba(0,0,0,.2)),url("img/deck/jornada-fondo.webp") center bottom / cover no-repeat;
+  -webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.jor{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(280px,1fr);gap:clamp(14px,1.4vw,20px) clamp(18px,2vw,28px);margin-top:clamp(16px,2.6vh,28px);align-items:stretch}
+.day-tl{display:flex;flex-direction:column;gap:clamp(12px,1.6vh,16px)}
+.day-card{display:grid;grid-template-columns:clamp(150px,13vw,190px) minmax(0,1fr);align-items:center;gap:clamp(12px,1.4vw,20px);
+  padding:clamp(12px,1.8vh,18px) clamp(14px,1.6vw,22px);border-radius:18px;color:var(--ink)}
+.day-today{background:linear-gradient(180deg,#FFFFFF,#ECE8E1);border:1px solid #fff;box-shadow:0 18px 40px -24px rgba(0,0,0,.9),inset 0 1px 0 #fff}
+.day-closer{background:rgba(6,5,5,.86);border:1.5px solid var(--red-fill);box-shadow:0 0 0 1px rgba(224,30,46,.15),0 0 34px rgba(224,30,46,.28),inset 0 0 40px rgba(224,30,46,.06);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.day-who{display:flex;align-items:center;gap:14px;min-width:0}
+.day-ico{display:grid;place-items:center;flex:none;width:clamp(48px,4.2vw,60px);height:clamp(48px,4.2vw,60px);border-radius:14px}
+.day-ico svg{width:52%;height:52%}
+.day-today .day-ico{background:linear-gradient(180deg,#F4F1EC,#D9D4CB);border:1px solid #fff;color:#2A2622;box-shadow:0 6px 14px -8px rgba(0,0,0,.5),inset 0 1px 0 #fff}
+.day-closer .day-ico,.pay-head .day-ico{background:linear-gradient(180deg,#2A0C0F,#120708);border:1px solid rgba(224,30,46,.45);color:var(--red);box-shadow:0 0 18px rgba(224,30,46,.22)}
+.day-label{margin:0;font-size:clamp(17px,1.45vw,22px);font-weight:700;line-height:1.08;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.day-label span{color:var(--red)}
+.day-time{min-width:0}
+.day-closer .seg{display:flex;width:max-content;max-width:100%;margin:0 0 10px auto;background:rgba(255,255,255,.04)}
+.day-closer .seg button{min-height:36px;font-size:14px;padding:0 14px}
+.day-axis{position:relative;height:18px;margin-bottom:6px;font-family:var(--f-figure);font-weight:700;font-size:14px;color:var(--ash)}
 .day-axis span{position:absolute;transform:translateX(-50%);left:calc(var(--h) * 1%)}
 .day-axis span:first-child{transform:none}
 .day-axis span:last-child{transform:translateX(-100%)}
-.day-track{position:relative;height:58px;border-radius:14px;border:1px solid var(--line-strong);
+.day-track{position:relative;height:clamp(46px,6vh,56px);border-radius:12px;border:1px solid var(--line-strong);
   background:repeating-linear-gradient(90deg,transparent 0 calc(100% / 16 - 1px),var(--line) calc(100% / 16 - 1px) calc(100% / 16)),color-mix(in srgb,var(--coal) 55%,transparent)}
-.day-block{position:absolute;top:10px;bottom:10px;left:calc(var(--s) * 1%);width:calc(var(--w) * 1%);border-radius:8px;animation:block-in .45s var(--ease-out) both;animation-delay:calc(var(--i) * 45ms)}
+.day-today .day-track{background:repeating-linear-gradient(90deg,transparent 0 calc(100% / 16 - 1px),#E8E3DA calc(100% / 16 - 1px) calc(100% / 16)),#FBFAF7;box-shadow:inset 0 1px 3px rgba(0,0,0,.06)}
+.day-closer .day-track{background:repeating-linear-gradient(90deg,transparent 0 calc(100% / 16 - 1px),rgba(255,255,255,.05) calc(100% / 16 - 1px) calc(100% / 16)),#0E0C0B;border-color:#26221F}
+.day-block{position:absolute;top:7px;bottom:7px;left:calc(var(--s) * 1%);width:calc(var(--w) * 1%);display:grid;place-items:center;border-radius:9px;animation:block-in .45s var(--ease-out) both;animation-delay:calc(var(--i) * 45ms)}
 @keyframes block-in{from{opacity:0;transform:scaleY(.4)}to{opacity:1;transform:none}}
-.b-llamadas{background:var(--red-fill);box-shadow:var(--red-glow)}
-.b-vida{background:color-mix(in srgb,var(--ink) 14%,transparent);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent)}
-.b-empleo{display:grid;place-items:center;background:transparent;border:1px dashed var(--ash);font-family:var(--f-figure);font-weight:700;font-size:15px;color:var(--ash)}
-.day-card{margin-top:16px;padding:clamp(14px,1.6vw,20px) clamp(16px,1.8vw,24px);border-radius:var(--r-panel);background:var(--night);color:var(--ink)}
-.day-today{border:1px solid var(--line-strong);box-shadow:0 10px 30px -18px var(--shadow-c)}
-.day-closer{background:#000;border:1px solid var(--red-fill);box-shadow:var(--red-glow)}
-.day-card .day-axis{margin-bottom:6px}
-.day-closer .day-foot{margin-top:4px}
-.day-label{margin:0 0 8px;font-size:15px;font-weight:700;color:var(--ink-2)}
-.day-label-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:8px}
-.day-label-row .day-label{margin:0}
-.day-label-closer{color:var(--ink)}
-.day-pins{position:relative;height:76px;list-style:none;margin:0;padding:0}
-.day-pins li{position:absolute;left:calc(var(--x) * 1%);top:calc(10px + var(--r) * 34px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;line-height:1.15;animation:fadein .4s var(--ease-out) both}
-.day-pins li.is-start{transform:translateX(-16px);align-items:flex-start}
-.day-pins li.is-end{transform:translateX(calc(-100% + 16px));align-items:flex-end}
-.day-pins li::before{content:"";position:absolute;bottom:100%;left:50%;width:1px;height:calc(10px + var(--r) * 34px);background:var(--line-strong)}
-.day-pins li.is-start::before{left:16px}
-.day-pins li.is-end::before{left:auto;right:16px}
+.b-llamadas{background:linear-gradient(180deg,#F2333F,#D0172A);box-shadow:0 0 18px rgba(224,30,46,.55),inset 0 1px 0 rgba(255,255,255,.25);color:#fff}
+.b-llamadas svg{width:20px;height:20px}
+.b-vida{background:linear-gradient(180deg,#4A4541,#35312E);border:1px solid #57514C;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.b-empleo{background:transparent;border:1.5px dashed #9A948B;font-family:var(--f-figure);font-weight:700;font-size:16px;color:#2A2622}
+.day-pins{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:12px 0 0;padding:0}
+.day-pins li{display:flex;align-items:flex-start;gap:8px;padding:0 10px;border-left:1px solid #2A2622;animation:fadein .4s var(--ease-out) both;animation-delay:calc(var(--i) * 50ms)}
+.day-pins li:first-child{border-left:0;padding-left:0}
+.day-pins svg{flex:none;width:20px;height:20px;margin-top:1px;color:var(--red)}
+.day-pins span{display:flex;flex-direction:column;min-width:0;line-height:1.2}
 .day-pins b{font-size:14px;font-weight:600;color:var(--ink)}
-.day-pins small{font-family:var(--f-figure);font-weight:700;font-size:13px;color:var(--ash)}
-.day-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;margin-top:10px}
-.day-foot .day-sum,.day-foot .day-legend{margin:0}
-.b-libre{background:transparent}
-.day-legend{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:14px 0 0;padding:0;font-size:14px;color:var(--ink-2)}
-.day-legend li{display:flex;align-items:center;gap:8px}
-.day-legend i{width:18px;height:12px;border-radius:3px;flex:none}
-.day-sum{display:flex;align-items:baseline;gap:12px;margin:18px 0 0}
-.day-sum b{flex:none;white-space:nowrap;font-family:var(--f-display);font-weight:400;font-size:clamp(40px,3.6vw,60px);line-height:.9;color:var(--ink)}
-.day-sum span{font-size:16px;color:var(--ink-2);max-width:46ch}
-.pay{padding:clamp(20px,2.4vw,30px);border-radius:var(--r-panel);border:1px solid var(--line-strong);background:color-mix(in srgb,var(--coal) 60%,transparent)}
-.pay h3{margin:0 0 14px;font-size:17px;font-weight:700;color:var(--ink)}
+.day-pins small{margin-top:2px;font-family:var(--f-figure);font-weight:700;font-size:14px;color:var(--ash)}
+.pay{display:flex;flex-direction:column;padding:clamp(18px,2.2vw,28px);border-radius:18px;border:1px solid var(--line-strong);background:rgba(10,9,8,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 24px 50px -30px #000}
+.pay-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.pay h3{margin:0;font-size:clamp(20px,1.7vw,26px);font-weight:700;letter-spacing:-.01em;color:var(--ink)}
 .pay .seg{display:flex;width:100%}
-.pay .seg button{flex:1;padding:0 10px;font-size:14px}
-.pay-bar{display:flex;height:14px;margin:20px 0 8px;border-radius:7px;overflow:hidden;background:var(--line)}
+.pay .seg button{flex:1;padding:0 10px;font-size:15px}
+.pay-bar{display:flex;height:14px;margin:22px 0 8px;border-radius:7px;overflow:hidden;background:var(--line)}
 .pay-bar i{display:block;height:100%;transition:width .45s var(--ease-out)}
-.pay-fixed{background:var(--ink-2)}
-.pay-var{background:var(--red-fill)}
+.pay-fixed{background:linear-gradient(180deg,#fff,#D9D4CB)}
+.pay-var{background:linear-gradient(180deg,#F2333F,#D0172A)}
 .pay-keys{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--ash)}
-.pay-text{margin:16px 0 0;font-size:16px;line-height:1.5;color:var(--ink-2);min-height:4.5em}
+.pay-text{margin:18px 0 0;font-size:clamp(16px,1.25vw,19px);line-height:1.65;color:var(--ink-2)}
+.pay-text mark{padding:1px 8px;border-radius:7px;background:rgba(224,30,46,.2);border:1px solid rgba(224,30,46,.5);color:#fff;font-weight:600;white-space:nowrap}
+.day-foot{grid-column:1 / -1;display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);overflow:hidden;border-radius:16px;border:1px solid var(--line-strong);background:rgba(10,9,8,.84);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.day-sum{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px);flex:1;min-width:0;margin:0}
+.day-sum b{display:flex;align-items:center;gap:14px;flex:none;align-self:stretch;padding:10px clamp(28px,3vw,44px) 10px clamp(18px,2vw,28px);
+  background:linear-gradient(100deg,#B5101F,#E8222F);clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%);box-shadow:0 0 30px rgba(224,30,46,.4);
+  white-space:nowrap;font-family:var(--f-display);font-weight:400;font-size:clamp(40px,3.6vw,56px);line-height:1;color:#fff}
+.day-sum b svg{width:clamp(30px,2.6vw,40px);height:clamp(30px,2.6vw,40px)}
+.day-sum > span{padding:12px 0;padding-right:clamp(16px,2.4vw,36px);border-right:1px solid var(--line-strong);font-size:clamp(15px,1.2vw,18px);line-height:1.4;color:var(--ink-2);max-width:52ch}
+.day-legend{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;margin:0;padding:12px clamp(16px,2vw,28px) 12px 0;font-size:15px;color:var(--ink-2)}
+.day-legend li{display:flex;align-items:center;gap:10px}
+.day-legend i{width:22px;height:16px;border-radius:5px;flex:none}
 .pay-alt{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--ink-2)}
 .pay-alt b{color:var(--ink)}
 .pay-alt .link-btn{margin-top:10px;min-height:38px;font-size:14px}
@@ -1070,9 +1084,16 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
    ============================================================ */
 @media (max-width:959px){
   .g-level-tag{max-width:62%}
-  .day-pins{height:auto;display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px}
-  .day-pins li,.day-pins li.is-start,.day-pins li.is-end{position:static;transform:none;flex-direction:row;align-items:baseline;gap:6px}
-  .day-pins li::before{display:none}
+  .day-card{grid-template-columns:1fr;gap:12px}
+  .day-closer .seg{width:100%;margin:0 0 10px}
+  .day-closer .seg button{flex:1 1 auto}
+  .day-pins{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 0}
+  .day-pins li{border-left:0;padding:0}
+  .day-foot{flex-direction:column;align-items:stretch;gap:0}
+  .day-sum{flex-direction:column;align-items:stretch;gap:0}
+  .day-sum b{clip-path:none;justify-content:center}
+  .day-sum > span{padding:14px 16px;border-right:0;border-bottom:1px solid var(--line-strong)}
+  .day-legend{padding:12px 16px}
   .b-empleo{font-size:12px}
   .slide{padding:104px var(--gutter) 96px}
   .shift,.method-head,.includes,.sim,.invest{grid-template-columns:1fr}
@@ -1223,6 +1244,10 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
     <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
     <symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+    <symbol id="i-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></symbol>
+    <symbol id="i-dumbbell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></symbol>
+    <symbol id="i-sofa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0z"/><path d="M4 18v2M20 18v2"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
     <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
     <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
@@ -1517,7 +1542,7 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
   </section>
 
   <!-- JORNADAS Y REMUNERACIÓN -->
-  <section class="slide" id="s-jornadas" data-chapter="2" data-short="Jornadas y remuneración" aria-labelledby="t-jornadas">
+  <section class="slide" data-theme="dark" id="s-jornadas" data-chapter="2" data-short="Jornadas y remuneración" aria-labelledby="t-jornadas">
     <div class="inner">
       <div class="sec-head">
         <h2 class="display h2" id="t-jornadas">Así puede ser tu jornada laboral</h2>
@@ -1526,32 +1551,43 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
       <div class="jor">
         <div class="day-tl">
           <div class="day-card day-today" data-theme="light">
-            <p class="day-label">Hoy: tu empleo actual</p>
-            <div class="day-axis jor-axis" aria-hidden="true"></div>
-            <div class="day-track" id="jor-job"></div>
+            <div class="day-who">
+              <span class="day-ico" aria-hidden="true"><svg><use href="#i-briefcase"/></svg></span>
+              <p class="day-label">Hoy: tu empleo actual</p>
+            </div>
+            <div class="day-time">
+              <div class="day-axis jor-axis" aria-hidden="true"></div>
+              <div class="day-track" id="jor-job"></div>
+            </div>
           </div>
           <div class="day-card day-closer" data-theme="dark">
-            <div class="day-label-row">
-              <p class="day-label day-label-closer">Tu día como closer</p>
+            <div class="day-who">
+              <span class="day-ico" aria-hidden="true"><svg><use href="#i-headset"/></svg></span>
+              <p class="day-label">Tu día como <span>closer</span></p>
+            </div>
+            <div class="day-time">
               <div class="seg" id="jor-seg" role="tablist" aria-label="Modalidad de trabajo como closer"></div>
+              <div class="day-axis jor-axis" aria-hidden="true"></div>
+              <div role="tabpanel" aria-live="polite">
+                <div class="day-track" id="jor-track"></div>
+                <ul class="day-pins" id="jor-pins"></ul>
+              </div>
             </div>
-            <div class="day-axis jor-axis" aria-hidden="true"></div>
-            <div role="tabpanel" aria-live="polite">
-              <div class="day-track" id="jor-track"></div>
-              <ul class="day-pins" id="jor-pins"></ul>
-            </div>
-          <div class="day-foot">
-            <p class="day-sum"><b id="jor-hours"></b><span id="jor-text"></span></p>
-            <ul class="day-legend" id="jor-legend"></ul>
-          </div>
           </div>
         </div>
         <div class="pay">
-          <h3>¿Cómo te pagan?</h3>
+          <div class="pay-head">
+            <span class="day-ico" aria-hidden="true"><svg><use href="#i-coins"/></svg></span>
+            <h3>¿Cómo te pagan?</h3>
+          </div>
           <div class="seg" id="pay-seg" role="tablist" aria-label="Modalidad de remuneración"></div>
           <div class="pay-bar" aria-hidden="true"><i class="pay-fixed" id="pay-fixed"></i><i class="pay-var" id="pay-var"></i></div>
           <div class="pay-keys" aria-hidden="true"><span>Fijo</span><span>Variable según tus ventas</span></div>
           <p class="pay-text" id="pay-text" aria-live="polite"></p>
+        </div>
+        <div class="day-foot">
+          <p class="day-sum"><b><svg aria-hidden="true"><use href="#i-clock"/></svg><span id="jor-hours"></span></b><span id="jor-text"></span></p>
+          <ul class="day-legend" id="jor-legend"></ul>
         </div>
       </div>
     </div>
@@ -1947,6 +1983,7 @@ const CONFIG = {
     desde: 6, hasta: 22,
     empleo: [8, 17],                    // la barra de arriba: tu empleo actual
     tipos: { llamadas: "Llamadas comerciales", vida: "Tiempo para ti", empleo: "Tu empleo actual" },
+    iconos: { "Gym": "i-dumbbell", "Tiempo de ocio": "i-sofa" },   // el resto (comidas) usa i-utensils
     modalidades: [
       { nombre: "Medio tiempo", texto: "Ejemplo: 4 horas de llamadas en la mañana y el resto del día es tuyo.",
         llamadas: [[8, 12]],
@@ -2560,12 +2597,11 @@ const CONFIG = {
   segment($("jor-seg"), J.modalidades, k => {
     const m = J.modalidades[k];
     const items = m.llamadas.map(b => [b[0], b[1], "llamadas"]).concat(m.vida.map(b => [b[0], b[1], "vida", b[2]])).sort((a, b) => a[0] - b[0]);
-    $("jor-track").innerHTML = items.map((b, i) => block(b[0], b[1], b[2], i)).join("") +
+    $("jor-track").innerHTML = items.map((b, i) => block(b[0], b[1], b[2], i, b[2] === "llamadas" ? '<svg aria-hidden="true"><use href="#i-phone"/></svg>' : "")).join("") +
       '<span class="sr-only">' + items.map(b => fmtH(b[0]) + " a " + fmtH(b[1]) + ": " + (b[3] || J.tipos[b[2]])).join(". ") + "</span>";
-    $("jor-pins").innerHTML = m.vida.map((b, i) => {
-      const x = pct((b[0] + b[1]) / 2), edge = x < 12 ? " is-start" : x > 88 ? " is-end" : "";
-      return '<li class="' + edge.trim() + '" style="--x:' + x + ";--r:" + (i % 2) + '" aria-hidden="true"><b>' + esc(b[2]) + "</b><small>" + fmtH(b[0]) + "</small></li>";
-    }).join("");
+    $("jor-pins").innerHTML = m.vida.map((b, i) =>
+      '<li style="--i:' + i + '" aria-hidden="true"><svg><use href="#' + ((J.iconos || {})[b[2]] || "i-utensils") + '"/></svg><span><b>' + esc(b[2]) + "</b><small>" + fmtH(b[0]) + "</small></span></li>"
+    ).join("");
     const horas = m.llamadas.reduce((a, b) => a + b[1] - b[0], 0);
     $("jor-hours").textContent = (Math.round(horas * 2) / 2).toString().replace(".", ",") + " h";
     $("jor-text").textContent = m.texto;
@@ -2574,7 +2610,7 @@ const CONFIG = {
   segment($("pay-seg"), PAY, k => {
     $("pay-fixed").style.width = PAY[k].fijo + "%";
     $("pay-var").style.width = (100 - PAY[k].fijo) + "%";
-    $("pay-text").textContent = PAY[k].texto;
+    $("pay-text").innerHTML = esc(PAY[k].texto).replace(/US\$ [\d.,]+\d/g, m => "<mark>" + m + "</mark>");
   }, 0);
 
   /* ---------- simulador de ingresos ---------- */
