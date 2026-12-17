@@ -219,15 +219,23 @@ a{color:inherit}
 .is-seen .flow-arrow{animation:fadein .3s ease-out var(--d) forwards}
 
 /* --- Quién soy --- */
-.me{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:center}
-.me-photo{position:relative;height:min(68vh,640px);border-radius:var(--r-panel);overflow:hidden}
+.me{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(28px,4vw,64px);align-items:center;margin-top:clamp(20px,3.5vh,36px)}
+.me-title{line-height:.92}
+.me-title span{display:block;color:var(--red)}
+.me-rows{list-style:none;margin:clamp(20px,3.2vh,32px) 0 0;padding:0}
+.me-rows li{display:grid;grid-template-columns:minmax(150px,.7fr) 1.3fr;gap:12px 28px;align-items:baseline;padding:clamp(14px,2.2vh,20px) 0;border-top:1px solid var(--line);opacity:0;transform:translateY(8px)}
+.is-seen .me-rows li{animation:stepin .45s var(--ease-out) var(--d) forwards}
+.me-rows b{display:flex;gap:10px;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.me-rows i{font-style:normal;font-family:var(--f-figure);color:var(--red)}
+.me-rows p{margin:0;font-size:clamp(16px,1.3vw,19px);line-height:1.45;color:var(--ink-2)}
+.me-photo{position:relative;min-width:0;aspect-ratio:1;max-height:min(54vh,480px);border-radius:var(--r-panel);overflow:hidden}
 .me-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;
   -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 12%, #000 62%, transparent 100%), linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
   -webkit-mask-composite:source-in;mask-composite:intersect;
   mask-image:linear-gradient(to bottom, transparent 0, #000 12%, #000 62%, transparent 100%), linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%)}
 .me-photo::after{content:"";position:absolute;left:12%;right:12%;bottom:8%;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);box-shadow:var(--red-glow)}
 .me-kicker{margin:0 0 14px;font-size:17px;font-weight:600;color:var(--red)}
-.me-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px);list-style:none;margin:30px 0 0;padding:24px 0 0;border-top:1px solid var(--line)}
+.me-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px);list-style:none;margin:0;padding:0}
 .me-stats li{display:flex;flex-direction:column;gap:6px}
 .me-stats b{font-family:var(--f-display);font-weight:400;font-size:clamp(44px,4.6vw,76px);line-height:.9;color:var(--ink);font-variant-numeric:tabular-nums}
 .me-stats span{font-size:16px;color:var(--ash);line-height:1.35}
@@ -282,7 +290,7 @@ a{color:inherit}
 .split-legend span:last-child{color:var(--ink);font-weight:600}
 
 .timeline{margin-top:30px}
-.timeline{--tl-cols:1.9fr repeat(5,1fr) 1.9fr 1.9fr}
+.timeline{--tl-cols:1.7fr 1.7fr repeat(5,1fr) 1.7fr 1.7fr}
 .tl-weeks{column-gap:10px;display:grid;grid-template-columns:var(--tl-cols);list-style:none;margin:0;padding:0 0 14px;position:relative}
 .tl-weeks::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--line-strong)}
 .tl-weeks li{position:relative;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--night);border:2px solid var(--line-strong);font-family:var(--f-figure);font-weight:700;font-size:16px;color:var(--ink-2)}
@@ -325,6 +333,13 @@ a{color:inherit}
   opacity:0;
 }
 .g-cur{color:var(--ash)}
+.g-level{position:absolute;left:0;right:0;z-index:2;pointer-events:none;bottom:calc(var(--lo) / var(--g-max) * 100%);height:calc((var(--hi) - var(--lo)) / var(--g-max) * 100%);
+  border-top:1.5px dashed var(--red);border-bottom:1.5px dashed var(--red);background:linear-gradient(90deg,transparent,var(--red-tint) 30%,var(--red-tint));opacity:0}
+.is-seen .g-level{animation:fadein .6s ease-out 1.5s forwards}
+.g-level-tag{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:10px;margin:0;max-width:25%;padding:8px 12px;border-radius:12px;background:var(--night);border:1px solid var(--red-fill);box-shadow:var(--red-glow)}
+.g-level-tag svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.g-level-tag span{display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.3;color:var(--ink-2)}
+.g-level-tag b{font-family:var(--f-figure);font-weight:700;font-size:18px;color:var(--ink);letter-spacing:.02em}
 .g-x{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 0 56px;text-align:center;font-size:16px;font-weight:600;color:var(--ink-2)}
 .g-note{margin:28px 0 0;font-size:14px;color:var(--ash);max-width:80ch}
 .is-seen .g-bar{animation:grow .7s var(--ease-out) var(--d) forwards}
@@ -365,8 +380,8 @@ a{color:inherit}
 
 /* --- Método --- */
 .method-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
-.phases{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;margin-top:40px;list-style:none;padding:0;border-bottom:1px solid var(--line-strong)}
-.phase{--rise:clamp(36px,6.5vh,64px);position:relative;display:flex;flex-direction:column;padding:22px 22px calc(22px + var(--i) * var(--rise));border-radius:16px 16px 0 0;border-top:2px solid var(--line-strong);background:linear-gradient(180deg, color-mix(in srgb, var(--coal-2) calc(45% + var(--i) * 15%), transparent), color-mix(in srgb, var(--coal) 20%, transparent));opacity:0;transform:translateY(30px)}
+.phases{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:end;margin-top:40px;list-style:none;padding:0;border-bottom:1px solid var(--line-strong)}
+.phase{--rise:clamp(28px,5.5vh,52px);position:relative;display:flex;flex-direction:column;padding:22px 22px calc(22px + var(--i) * var(--rise));border-radius:16px 16px 0 0;border-top:2px solid var(--line-strong);background:linear-gradient(180deg, color-mix(in srgb, var(--coal-2) calc(45% + var(--i) * 15%), transparent), color-mix(in srgb, var(--coal) 20%, transparent));opacity:0;transform:translateY(30px)}
 .is-seen .phase{animation:stepin .6s var(--ease-out) calc(.15s + var(--i) * .18s) forwards}
 .phase::before{content:"";position:absolute;left:22px;top:-2px;width:44px;height:2px;background:var(--red);box-shadow:var(--red-glow)}
 .phase-last{border-top-color:var(--red-fill);background:linear-gradient(180deg, rgba(224,30,46,.2), rgba(224,30,46,.03));box-shadow:0 -12px 40px -18px rgba(255,46,62,.6)}
@@ -516,7 +531,14 @@ input[type=range]:focus-visible{outline:3px solid var(--red);outline-offset:4px}
 }
 /* video + historia */
 .t-story{display:flex;align-items:center;gap:26px}
-.t-info{width:clamp(280px,25vw,350px);display:flex;flex-direction:column;gap:12px}
+.t-info{width:clamp(290px,27vw,380px);display:flex;flex-direction:column;gap:12px}
+.t-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0}
+.t-facts div{display:flex;flex-direction:column;gap:3px}
+.t-facts dt{font-size:12px;color:var(--ash)}
+.t-facts dd{margin:0;font-size:14px;font-weight:600;line-height:1.35;color:var(--ink)}
+.t-fact-hot{grid-column:1 / -1;flex-direction:row !important;align-items:baseline;justify-content:space-between;gap:12px !important;padding-top:10px;border-top:1px solid var(--line)}
+.t-fact-hot dd{font-family:var(--f-display);font-weight:400;font-size:clamp(28px,2.4vw,38px);line-height:.9;color:var(--red);white-space:nowrap}
+.t-disc{margin:-4px 0 0;font-size:12px;color:var(--ash)}
 .t-name{margin:0;font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:clamp(26px,2.2vw,34px);line-height:.95;color:var(--ink)}
 .t-money{align-self:flex-start;display:inline-flex;flex-direction:column;padding:8px 14px;border-radius:12px;
   background:linear-gradient(180deg, rgba(224,30,46,.2), rgba(224,30,46,.07));border:1px solid var(--red-fill);box-shadow:var(--red-glow)}
@@ -579,8 +601,8 @@ input[type=range]:focus-visible{outline:3px solid var(--red);outline-offset:4px}
 .wk-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 48px}
 .wk-head .h2{font-size:clamp(38px,4.2vw,68px)}
 .wk-head .lead{max-width:36ch;font-size:clamp(16px,1.25vw,19px);text-align:right}
-.week{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;gap:8px;list-style:none;padding:0;margin:clamp(18px,3vh,30px) 0 0}
-.wk-day{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+.week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,16px);list-style:none;padding:0;margin:clamp(18px,3vh,30px) 0 0}
+.wk-day{display:flex;flex-direction:column;gap:8px;padding:clamp(18px,2vw,26px);border-radius:var(--r-panel);border:1px solid var(--line);
   background:color-mix(in srgb, var(--coal) 55%, transparent);min-height:96px;opacity:0;transform:translateY(8px)}
 .is-seen .wk-day{animation:stepin .45s var(--ease-out) calc(.1s + var(--i) * .07s) forwards}
 .wk-day b{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ash)}
@@ -588,7 +610,9 @@ input[type=range]:focus-visible{outline:3px solid var(--red);outline-offset:4px}
 .wk-practice span{font-size:13px;color:var(--ash)}
 .wk-class{border-color:var(--red-fill);background:linear-gradient(180deg, rgba(224,30,46,.16), rgba(224,30,46,.04));box-shadow:var(--red-glow)}
 .wk-class b{color:var(--red)}
-.wk-class span{color:var(--ink);font-weight:600}
+.wk-class span{color:var(--ink);font-weight:600;font-size:clamp(18px,1.5vw,22px);line-height:1.25}
+.wk-ico{width:34px;height:34px;margin-bottom:8px;color:var(--red)}
+.duty p{margin:0;font-size:clamp(16px,1.35vw,20px);line-height:1.45;color:var(--ink)}
 .wk-class small{font-size:12px;color:var(--ink-2)}
 .wk-task{grid-column:4 / span 4;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:-2px;padding:9px 14px;border-radius:10px;
   border:1px dashed var(--line-strong);font-size:14px;color:var(--ink-2);opacity:0}
@@ -661,13 +685,13 @@ input[type=range]:focus-visible{outline:3px solid var(--red);outline-offset:4px}
 .story-bullets li{position:relative;padding-left:16px;font-size:clamp(16px,1.2vw,18px);line-height:1.45;color:var(--ink-2)}
 .story-bullets li::before{content:"";position:absolute;left:0;top:.68em;width:8px;height:2px;background:var(--red)}
 .w{color:#fff;font-weight:700}
-.diff-checks{list-style:none;margin:clamp(20px,3.4vh,36px) 0 0;padding:clamp(22px,2.6vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.2vh,22px) clamp(24px,3vw,48px);
+.diff-checks{list-style:none;margin:clamp(20px,3.4vh,36px) 0 0;padding:clamp(22px,2.6vw,34px);display:grid;grid-template-columns:1fr;gap:clamp(8px,1.3vh,14px);max-width:760px;
   border:1px solid var(--line-strong);border-radius:var(--r-panel);
   background:radial-gradient(ellipse 80% 70% at 50% 0%, rgba(224,30,46,.12), rgba(224,30,46,0) 70%), color-mix(in srgb, var(--coal) 60%, transparent)}
-.diff-checks li{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;font-size:clamp(17px,1.4vw,21px);line-height:1.35;color:var(--ink);opacity:0;transform:translateY(8px)}
+.diff-checks li{display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:center;font-size:clamp(17px,1.4vw,21px);line-height:1.35;color:var(--ink);opacity:0;transform:translateY(8px)}
 .is-seen .diff-checks li{animation:stepin .45s var(--ease-out) var(--d) forwards}
-.diff-checks svg{width:24px;height:24px;margin-top:2px;color:var(--red)}
-.diff-checks li:last-child:nth-child(odd){grid-column:1 / -1}
+.dc-ico{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red-tint);border:1px solid color-mix(in srgb,var(--red-fill) 45%,transparent)}
+.diff-checks svg{width:20px;height:20px;color:var(--red)}
 .shift-solo{grid-template-columns:1fr;max-width:980px}
 .fit-solo{grid-template-columns:1fr;max-width:760px}
 .fit-solo .fit-no{border-style:solid;border-color:var(--red-fill);background:radial-gradient(ellipse 80% 70% at 50% 0%, rgba(224,30,46,.1), rgba(224,30,46,0) 70%)}
@@ -795,7 +819,7 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
 .info-note{margin:18px 0 0;font-size:14px;color:var(--ash)}
 
 /* --- Cómo funciona el high ticket closing --- */
-.eco{position:relative;display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr 1fr;gap:clamp(12px,1.8vw,28px);list-style:none;margin:clamp(36px,7vh,72px) 0 0;padding:0}
+.eco{position:relative;display:grid;grid-template-columns:1fr 1.5fr 1fr 1fr;gap:clamp(12px,1.8vw,28px);list-style:none;margin:clamp(36px,7vh,72px) 0 0;padding:0}
 .eco::before,.eco::after{content:"";position:absolute;z-index:0;left:28px;right:8%;top:27px;height:2px;background:var(--line-strong)}
 .eco::after{background:linear-gradient(90deg,var(--line-strong),var(--red) 45%,var(--red) 55%,var(--line-strong));transform-origin:0 50%;transform:scaleX(0)}
 .is-seen .eco::after{animation:grow-x 1.4s var(--ease-out) .2s forwards}
@@ -854,15 +878,29 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
 .day-axis span{position:absolute;transform:translateX(-50%);left:calc(var(--h) * 1%)}
 .day-axis span:first-child{transform:none}
 .day-axis span:last-child{transform:translateX(-100%)}
-.day-track{position:relative;height:84px;border-radius:14px;border:1px solid var(--line-strong);
+.day-track{position:relative;height:58px;border-radius:14px;border:1px solid var(--line-strong);
   background:repeating-linear-gradient(90deg,transparent 0 calc(100% / 16 - 1px),var(--line) calc(100% / 16 - 1px) calc(100% / 16)),color-mix(in srgb,var(--coal) 55%,transparent)}
 .day-block{position:absolute;top:10px;bottom:10px;left:calc(var(--s) * 1%);width:calc(var(--w) * 1%);border-radius:8px;animation:block-in .45s var(--ease-out) both;animation-delay:calc(var(--i) * 45ms)}
 @keyframes block-in{from{opacity:0;transform:scaleY(.4)}to{opacity:1;transform:none}}
 .b-llamadas{background:var(--red-fill);box-shadow:var(--red-glow)}
-.b-seguimiento{background:color-mix(in srgb,var(--red-fill) 38%,var(--coal-2))}
-.b-reunion{background:var(--ink-2)}
-.b-feedback{background:repeating-linear-gradient(45deg,var(--ink-2) 0 3px,transparent 3px 8px);border:1px solid var(--ink-2)}
-.b-empleo{background:transparent;border:1px dashed var(--ash)}
+.b-vida{background:color-mix(in srgb,var(--ink) 14%,transparent);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent)}
+.b-empleo{display:grid;place-items:center;background:transparent;border:1px dashed var(--ash);font-family:var(--f-figure);font-weight:700;font-size:15px;color:var(--ash)}
+.day-row{margin-top:14px}
+.day-label{margin:0 0 8px;font-size:15px;font-weight:700;color:var(--ink-2)}
+.day-label-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:8px}
+.day-label-row .day-label{margin:0}
+.day-label-closer{color:var(--red)}
+.day-pins{position:relative;height:76px;list-style:none;margin:0;padding:0}
+.day-pins li{position:absolute;left:calc(var(--x) * 1%);top:calc(10px + var(--r) * 34px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;line-height:1.15;animation:fadein .4s var(--ease-out) both}
+.day-pins li.is-start{transform:translateX(-16px);align-items:flex-start}
+.day-pins li.is-end{transform:translateX(calc(-100% + 16px));align-items:flex-end}
+.day-pins li::before{content:"";position:absolute;bottom:100%;left:50%;width:1px;height:calc(10px + var(--r) * 34px);background:var(--line-strong)}
+.day-pins li.is-start::before{left:16px}
+.day-pins li.is-end::before{left:auto;right:16px}
+.day-pins b{font-size:14px;font-weight:600;color:var(--ink)}
+.day-pins small{font-family:var(--f-figure);font-weight:700;font-size:13px;color:var(--ash)}
+.day-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;margin-top:10px}
+.day-foot .day-sum,.day-foot .day-legend{margin:0}
 .b-libre{background:transparent}
 .day-legend{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;margin:14px 0 0;padding:0;font-size:14px;color:var(--ink-2)}
 .day-legend li{display:flex;align-items:center;gap:8px}
@@ -1019,6 +1057,11 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
    RESPONSIVE
    ============================================================ */
 @media (max-width:959px){
+  .g-level-tag{max-width:62%}
+  .day-pins{height:auto;display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px}
+  .day-pins li,.day-pins li.is-start,.day-pins li.is-end{position:static;transform:none;flex-direction:row;align-items:baseline;gap:6px}
+  .day-pins li::before{display:none}
+  .b-empleo{font-size:12px}
   .slide{padding:104px var(--gutter) 96px}
   .shift,.method-head,.includes,.sim,.invest{grid-template-columns:1fr}
   .ab{grid-template-columns:1fr}
@@ -1033,7 +1076,8 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
   .neo-letter{width:32px;height:32px;font-size:18px}
   .wk-head{flex-direction:column;align-items:flex-start}
   .wk-head .lead{text-align:left}
-  .week{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .week{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .me-rows li{grid-template-columns:1fr;gap:4px}
   .wk-day b{letter-spacing:.04em;font-size:12px}
   .wk-day{padding:10px;min-height:0}
   .start{flex-direction:column;align-items:flex-start}
@@ -1061,7 +1105,7 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
   .proof-top .lead{text-align:left}
   .flow{grid-template-columns:1fr}
   .flow-arrow{justify-self:start;margin-left:24px;transform:rotate(90deg)}
-  .me-photo{height:min(52vh,460px)}
+  .me-photo{width:100%;height:auto;max-height:none}
   .plan-facts{grid-template-columns:repeat(3,auto);justify-content:start}
   .plan-split{grid-column:1 / -1;justify-self:stretch;max-width:none}
   .tl-weeks{display:none}
@@ -1102,7 +1146,7 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
   .boxed rect,.g-curve path,.ab-arrow path:first-child{stroke-dashoffset:0}
-  .flow-node,.flow-arrow,.story-step,.diff-col,.phase,.wk-day,.wk-task,.wk-task-note,.diff-checks li{opacity:1;transform:none}
+  .flow-node,.flow-arrow,.story-step,.me-rows li,.g-level,.diff-col,.phase,.wk-day,.wk-task,.wk-task-note,.diff-checks li{opacity:1;transform:none}
   .story::before{transform:none}
   .ab-arrow path:last-child{opacity:1}
   .g-bar{transform:none;opacity:1}
@@ -1198,38 +1242,30 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
       <p class="cover-brand"><span class="cover-brand-mark" aria-hidden="true">RCI</span><span class="cover-brand-name">Remote Closing Institute</span></p>
       <p class="for-who"><span class="dot" aria-hidden="true"></span>Entrenamiento</p>
       <h1 class="display h1 cover-title" id="t-portada"><span class="line">De 0 a</span> <span class="boxed" data-box>closer high ticket<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="100" height="100" rx="2" pathLength="1"/></svg></span></h1>
-      <p class="lead">En 60 días, sin tener experiencia previa.</p>
+      <p class="lead">En 9 semanas, sin tener experiencia previa.</p>
     </div>
   </section>
 
   <!-- QUIÉN SOY -->
   <section class="slide" data-theme="dark" id="s-yo" data-chapter="0" aria-labelledby="t-yo">
-    <div class="inner me">
-      <div class="me-photo">
-        <img src="img/deck/oscar-triana.jpg" width="1120" height="1400" alt="Oscar Triana, creador del Método NEO" decoding="async">
-      </div>
-      <div class="me-body">
-        <h2 class="display h2" id="t-yo">Tu mentor</h2>
-        <ol class="story">
-          <li class="story-step" style="--d:.15s">
-            <span class="story-node" aria-hidden="true">01</span>
-            <div><small>El problema que vio</small><ul class="story-bullets"><li>Las empresas no encuentran vendedores (<span class="w">closers</span>) preparados.</li><li>Los profesionales no saben dónde aprender la habilidad.</li></ul></div>
-          </li>
-          <li class="story-step" style="--d:.45s">
-            <span class="story-node" aria-hidden="true">02</span>
-            <div><small>El sistema que creó</small><p>Convirtió 12 años de ventas en el <strong>Método NEO</strong>: una metodología para que cualquier persona aprenda a vender sin manipular.</p></div>
-          </li>
-          <li class="story-step story-now" style="--d:.75s">
-            <span class="story-node" aria-hidden="true">03</span>
-            <div><small>A quién ayuda hoy</small><p>A personas que quieren cambiar su situación, emplearse de forma remota y aprender una habilidad para ganar en dólares.</p></div>
-          </li>
-        </ol>
-
-        <ul class="me-stats">
-          <li><b class="fig-count" data-count="12" data-prefix="+">+12</b><span>años de experiencia comercial</span></li>
-          <li><b class="fig-count" data-count="300" data-prefix="+">+300</b><span><span class="w">closers</span> entrenados</span></li>
-          <li><b class="fig-count" data-count="1000" data-prefix="+">+1.000</b><span><span class="w">closers</span> entrevistados</span></li>
-        </ul>
+    <div class="inner">
+      <h2 class="display h2 me-title" id="t-yo">Tu mentor <span>Oscar Triana</span></h2>
+      <div class="me">
+        <div class="me-photo">
+          <img src="img/deck/oscar-triana.jpg" width="1254" height="1254" alt="Oscar Triana, creador del Método NEO" decoding="async">
+        </div>
+        <div class="me-body">
+          <ul class="me-stats">
+            <li><b class="fig-count" data-count="12" data-prefix="+">+12</b><span>años de experiencia</span></li>
+            <li><b class="fig-count" data-count="300" data-prefix="+">+300</b><span><span class="w">closers</span> entrenados</span></li>
+            <li><b class="fig-count" data-count="1000" data-prefix="+">+1.000</b><span><span class="w">closers</span> entrevistados</span></li>
+          </ul>
+          <ol class="me-rows">
+            <li style="--d:.15s"><b><i>01</i>El problema</b><p>Las empresas necesitan vendedores preparados.</p></li>
+            <li style="--d:.3s"><b><i>02</i>El sistema</b><p>Transformé mi experiencia en un método de ventas sin manipulación.</p></li>
+            <li style="--d:.45s"><b><i>03</i>El propósito</b><p>Ayudar a personas a desarrollar una habilidad para trabajar en remoto.</p></li>
+          </ol>
+        </div>
       </div>
     </div>
   </section>
@@ -1243,14 +1279,12 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
         <p class="lead">Nadie compra un programa de 1.000 a 10.000 dólares con un clic. Necesita hablar con alguien que entienda su problema y le ayude a decidir. <strong>Esa persona es el closer.</strong></p>
       </div>
       <ol class="eco" aria-label="Recorrido de una venta high ticket">
-        <li class="eco-step" style="--i:0"><span class="eco-dot"><svg aria-hidden="true"><use href="#i-megaphone"/></svg></span><b>Marketing</b><span>La empresa atrae potenciales clientes.</span></li>
-        <li class="eco-step" style="--i:1"><span class="eco-dot"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span><b>Appointment setter</b><span>Contacta, califica y agenda la reunión.</span></li>
-        <li class="eco-step eco-closer" style="--i:2"><span class="eco-dot"><svg aria-hidden="true"><use href="#i-headset"/></svg></span><b>Closer high ticket</b><span>Dirige la videollamada comercial y acompaña al cliente en su decisión.</span><em class="eco-you">Aquí trabajas tú</em></li>
-        <li class="eco-step" style="--i:3"><span class="eco-dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span><b>Venta</b><span>El cliente adquiere el producto o servicio.</span></li>
-        <li class="eco-step" style="--i:4"><span class="eco-dot"><svg aria-hidden="true"><use href="#i-coins"/></svg></span><b>Comisión</b><span>El closer recibe la remuneración acordada.</span></li>
+        <li class="eco-step" style="--i:0"><span class="eco-dot"><svg aria-hidden="true"><use href="#i-megaphone"/></svg></span><b>Marketing</b><span>La empresa atrae potenciales clientes interesados.</span></li>
+        <li class="eco-step eco-closer" style="--i:1"><span class="eco-dot"><svg aria-hidden="true"><use href="#i-headset"/></svg></span><b>Closer high ticket</b><span>Dirige la videollamada comercial y acompaña al cliente en su decisión.</span><em class="eco-you">Aquí trabajas tú</em></li>
+        <li class="eco-step" style="--i:2"><span class="eco-dot"><svg aria-hidden="true"><use href="#i-check"/></svg></span><b>Venta</b><span>El cliente adquiere el producto o servicio.</span></li>
+        <li class="eco-step" style="--i:3"><span class="eco-dot"><svg aria-hidden="true"><use href="#i-coins"/></svg></span><b>Comisión</b><span>El closer recibe la remuneración acordada.</span></li>
       </ol>
       <div class="eco-foot">
-        <button type="button" class="link-btn" data-info="tpl-setter" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-users"/></svg>Setter vs. closer: ¿qué hace cada uno?</button>
         <p class="note">Ejemplo de un modelo comercial inbound. Las responsabilidades pueden variar según la empresa.</p>
       </div>
     </div>
@@ -1272,37 +1306,46 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
               <div class="t-group">
                 <figure class="t-card t-g-chat"><img class="t-media" src="img/deck/sergio-chat.jpg" width="810" height="1500" loading="lazy" decoding="async" alt="Conversación con Sergio Salamanca confirmando el pago de su primera venta como closer"></figure>
                 <figure class="t-card t-g-photo"><img class="t-media" src="img/deck/sergio-feedback.jpg" width="1100" height="692" loading="lazy" decoding="async" alt="Sergio Salamanca en una sesión de feedback por videollamada con su mentor"></figure>
-                <figure class="t-card t-video t-g-video"><video class="t-media" src="videos/testimonio-sergio.mp4" poster="videos/testimonio-sergio.jpg" preload="metadata" playsinline aria-label="Testimonio en video de Sergio Salamanca"></video><span class="t-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></figure>
+                <figure class="t-card t-video t-g-video"><video class="t-media" src="videos/testimonio-sergio-30s.mp4" poster="videos/testimonio-sergio.jpg" preload="metadata" playsinline aria-label="Testimonio en video de Sergio Salamanca"></video><span class="t-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></figure>
               </div>
               <div class="t-info">
                 <h3 class="t-name">Sergio Salamanca</h3>
-                <ul class="t-tags" aria-label="Perfil de Sergio"><li>Ingeniero</li><li>Tenía su propio negocio</li></ul>
-                <p class="t-money"><b>US$ 2.500 – 3.500</b><span>en comisiones al mes</span></p>
-                <dl class="t-row"><dt>Antes</dt><dd>Ingeniero, dueño de un minimarket en su ciudad, y hacía Uber para sacar adelante a su familia.</dd></dl>
-                <dl class="t-row" data-validar="Testimonio de Sergio: proceso y tiempo hasta su primera comisión"><dt>Proceso</dt><dd>[Cómo fue su formación, cuándo consiguió su primer empleo y su primera comisión.]</dd></dl>
-                <dl class="t-row is-now"><dt>Hoy</dt><dd>Closer de ventas. Compró uno de los servicios que vende para aprender a hacerlo.</dd></dl>
+                <dl class="t-facts">
+                  <div><dt>Antes del closing</dt><dd>Ingeniero, comerciante y conductor de Uber</dd></div>
+                  <div><dt>Experiencia inicial</dt><dd>Sin experiencia previa como closer</dd></div>
+                  <div class="t-fact-hot"><dt>Tiempo hasta su primer empleo</dt><dd>10 días</dd></div>
+                </dl>
+                <dl class="t-row is-now"><dt>Hoy</dt><dd>Closer de ventas. A los 2 meses ya era el mejor de su equipo.</dd></dl>
+                <p class="t-money"><span>Comisiones mensuales</span><b>US$ 2.500 – 3.500</b></p>
+                <p class="t-disc">Resultado individual, no garantía de resultados futuros.</p>
               </div>
             </div>
             <div class="t-item t-story" style="--y:0px;--t:0deg">
-              <figure class="t-card t-video"><video class="t-media" src="videos/testimonio-yuli.mp4" poster="videos/testimonio-yuli.jpg" preload="metadata" playsinline aria-label="Testimonio en video de Yuli Velásquez"></video><span class="t-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></figure>
+              <figure class="t-card t-video"><video class="t-media" src="videos/testimonio-yuli-30s.mp4" poster="videos/testimonio-yuli.jpg" preload="metadata" playsinline aria-label="Testimonio en video de Yuli Velásquez"></video><span class="t-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></figure>
               <div class="t-info">
                 <h3 class="t-name">Yuli Velásquez</h3>
-                <ul class="t-tags" aria-label="Perfil de Yuli"><li>Madre de familia</li><li>Venía de un empleo presencial</li></ul>
-                <p class="t-money"><b>US$ 4.000 – 5.000</b><span>en comisiones al mes</span></p>
-                <dl class="t-row"><dt>Antes</dt><dd>Ingeniera en el área comercial, trabajando de forma presencial.</dd></dl>
-                <dl class="t-row" data-validar="Testimonio de Yuli: proceso y tiempo hasta su primera comisión"><dt>Proceso</dt><dd>[Cómo fue su formación, cuándo consiguió su primer empleo y su primera comisión.]</dd></dl>
-                <dl class="t-row is-now"><dt>Hoy</dt><dd>Closer high ticket desde su casa. Se mudó con sus hijos a un apartamento en una zona mejor de su ciudad, se convirtió en la top closer de su empresa y meses después es <strong class="hl">líder de equipo</strong>.</dd></dl>
+                <dl class="t-facts">
+                  <div><dt>Antes del closing</dt><dd>Ingeniera industrial en ventas presenciales</dd></div>
+                  <div><dt>Experiencia inicial</dt><dd>Experiencia comercial, nunca había sido closer</dd></div>
+                  <div class="t-fact-hot"><dt>Tiempo hasta su primer empleo</dt><dd>26 días</dd></div>
+                </dl>
+                <dl class="t-row is-now"><dt>Hoy</dt><dd>Closer high ticket desde su casa. Fue la top closer de su empresa y hoy es <strong class="hl">líder de equipo</strong>.</dd></dl>
+                <p class="t-money"><span>Comisiones mensuales</span><b>US$ 4.000 – 5.000</b></p>
+                <p class="t-disc">Resultado individual, no garantía de resultados futuros.</p>
               </div>
             </div>
             <div class="t-item t-story" style="--y:0px;--t:0deg">
-              <figure class="t-card t-video"><video class="t-media" src="videos/testimonio-duvan.mp4" poster="videos/testimonio-duvan.jpg" preload="metadata" playsinline aria-label="Testimonio en video de Duvan Libreros"></video><span class="t-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></figure>
+              <figure class="t-card t-video"><video class="t-media" src="videos/testimonio-duvan-30s.mp4" poster="videos/testimonio-duvan.jpg" preload="metadata" playsinline aria-label="Testimonio en video de Duvan Libreros"></video><span class="t-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></figure>
               <div class="t-info">
                 <h3 class="t-name">Duvan Libreros</h3>
-                <ul class="t-tags" aria-label="Perfil de Duvan"><li>Padre de familia</li><li>Venía de un empleo presencial</li></ul>
-                <p class="t-money"><b>US$ 2.500 – 4.000</b><span>en comisiones al mes</span></p>
-                <dl class="t-row"><dt>Antes</dt><dd>Operador logístico presencial en Tecnoquímicas. Ganaba US$ 600 al mes y trabajaba para pagar deudas y la cuota de casi US$ 200 de su casa.</dd></dl>
-                <dl class="t-row" data-validar="Testimonio de Duvan: proceso y tiempo hasta su primera comisión"><dt>Proceso</dt><dd>[Cómo fue su formación, cuándo consiguió su primer empleo y su primera comisión.]</dd></dl>
-                <dl class="t-row is-now"><dt>Hoy</dt><dd>Trabaja desde su casa. Vendió la que estaba pagando y se mudó a una más grande en una mejor zona, cambió a sus hijos de colegio y en sus primeras vacaciones viajó por primera vez en avión a conocer el mar con su esposa y sus 2 hijos.</dd></dl>
+                <dl class="t-facts">
+                  <div><dt>Antes del closing</dt><dd>Operador logístico presencial. Ganaba US$ 600 al mes</dd></div>
+                  <div><dt>Experiencia inicial</dt><dd>Sin experiencia previa como closer</dd></div>
+                  <div class="t-fact-hot"><dt>Tiempo hasta su primer empleo</dt><dd>13 días</dd></div>
+                </dl>
+                <dl class="t-row is-now"><dt>Hoy</dt><dd>Trabaja desde su casa. Se mudó a una casa más grande y viajó con su familia a conocer el mar.</dd></dl>
+                <p class="t-money"><span>Comisiones mensuales</span><b>US$ 2.500 – 4.000</b></p>
+                <p class="t-disc">Resultado individual, no garantía de resultados futuros.</p>
               </div>
             </div>
             <div class="t-item t-story" style="--y:0px;--t:0deg">
@@ -1345,13 +1388,14 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
         <p class="lead">No enseñamos a convencer clientes. <strong>Enseñamos a guiarlos para que ellos mismos lleguen al SÍ.</strong></p>
       </div>
       <ul class="diff-checks">
-          <li style="--d:0.10s"><svg aria-hidden="true"><use href="#i-check"/></svg><span>No necesitas experiencia previa.</span></li>
-          <li style="--d:0.18s"><svg aria-hidden="true"><use href="#i-check"/></svg><span>No necesitas inglés.</span></li>
-          <li style="--d:0.26s"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Tu mentor ya vendió, y ya entrenó y lideró a vendedores.</span></li>
-          <li style="--d:0.34s"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Aprendes el Método NEO para usarlo toda la vida.</span></li>
-          <li style="--d:0.42s"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Te enseñamos de 0 a 100: no nos guardamos nada para cobrarte después.</span></li>
-          <li style="--d:0.50s"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Tu entrenamiento es 100&nbsp;% en vivo.</span></li>
-          <li style="--d:0.58s"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Te enseñamos a conectar con oportunidades laborales y te ayudamos a armar tu perfil.</span></li>
+          <li style="--d:0.10s"><span class="dc-ico"><svg aria-hidden="true"><use href="#i-cap"/></svg></span><span>No necesitas experiencia previa.</span></li>
+          <li style="--d:0.16s"><span class="dc-ico"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><span>No necesitas inglés.</span></li>
+          <li style="--d:0.22s"><span class="dc-ico"><svg aria-hidden="true"><use href="#i-briefcase"/></svg></span><span>No necesitas renunciar a tu trabajo.</span></li>
+          <li style="--d:0.28s"><span class="dc-ico"><svg aria-hidden="true"><use href="#i-award"/></svg></span><span>Tu mentor ya vendió, entrenó y lideró vendedores.</span></li>
+          <li style="--d:0.34s"><span class="dc-ico"><svg aria-hidden="true"><use href="#i-book"/></svg></span><span>Aprendes un método para toda la vida.</span></li>
+          <li style="--d:0.40s"><span class="dc-ico"><svg aria-hidden="true"><use href="#i-layers"/></svg></span><span>Te enseñamos de 0 a 100, sin guardarnos nada.</span></li>
+          <li style="--d:0.46s"><span class="dc-ico"><svg aria-hidden="true"><use href="#i-camera"/></svg></span><span>Entrenamiento 100&nbsp;% en vivo.</span></li>
+          <li style="--d:0.52s"><span class="dc-ico"><svg aria-hidden="true"><use href="#i-user"/></svg></span><span>Te ayudamos a armar tu perfil laboral.</span></li>
       </ul>
       </div>
     </div>
@@ -1366,10 +1410,11 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
         </div>
       </div>
       <ol class="phases">
-        <li style="--i:0" class="phase"><span class="phase-n" aria-hidden="true">01</span><h3 class="display h3">Auditoría personalizada</h3><p>La auditoría sirve para armar un roadmap: un plan de acción personalizado para saber en dónde enfocarnos primero.</p><p class="phase-out"><b>Resultado</b>Tu roadmap personalizado</p></li>
-        <li style="--i:1" class="phase"><span class="phase-n" aria-hidden="true">02</span><button type="button" class="neo-btn" id="neo-open" aria-haspopup="dialog" aria-label="Ver qué significa NEO">NEO</button><h3 class="display h3">Técnica</h3><p>Dominas el paso a paso del Método NEO para dirigir una llamada completa: desde el saludo hasta que el cliente decide comprar.</p><p class="phase-out"><b>Resultado</b>Sabes llevar una llamada de principio a fin</p></li>
-        <li style="--i:2" class="phase"><span class="phase-n" aria-hidden="true">03</span><h3 class="display h3">Examen final</h3><p>Antes del examen haces simulaciones de llamadas reales con tu mentor para perfeccionar cada etapa. Llegas con confianza, y esa llamada entra a tu portafolio como tu primera venta.</p><p class="phase-out"><b>Resultado</b>Tu primera venta en el portafolio</p></li>
-        <li style="--i:3" class="phase phase-last"><span class="phase-n" aria-hidden="true">04</span><h3 class="display h3">Perfil comercial</h3><p>Te preparamos para el mercado laboral: te ayudamos a armar tu perfil de closer con tu certificación y te enseñamos a conectar con empresas de todo el mundo de habla hispana.</p><p class="phase-out"><b>Resultado</b>Listo para empezar a trabajar</p></li>
+        <li style="--i:0" class="phase"><span class="phase-n" aria-hidden="true">01</span><h3 class="display h3">Auditoría personalizada</h3><p>Vemos tu nivel actual de comunicación.</p><p class="phase-out"><b>Resultado</b>Tu roadmap personalizado</p></li>
+        <li style="--i:1" class="phase"><span class="phase-n" aria-hidden="true">02</span><h3 class="display h3">Psicología comercial</h3><p>Entiendes por qué y cómo compran las personas.</p><p class="phase-out"><b>Resultado</b>Entiendes cómo decide tu cliente</p></li>
+        <li style="--i:2" class="phase"><span class="phase-n" aria-hidden="true">03</span><button type="button" class="neo-btn" id="neo-open" aria-haspopup="dialog" aria-label="Ver qué significa NEO">NEO</button><h3 class="display h3">Técnica</h3><p>Método NEO de 0 a 100 para dominar una venta de inicio a fin.</p><p class="phase-out"><b>Resultado</b>Dominas la habilidad</p></li>
+        <li style="--i:3" class="phase"><span class="phase-n" aria-hidden="true">04</span><h3 class="display h3">Examen final</h3><p>Semana de práctica intensiva y examen final.</p><p class="phase-out"><b>Resultado</b>Te certificas</p></li>
+        <li style="--i:4" class="phase phase-last"><span class="phase-n" aria-hidden="true">05</span><h3 class="display h3">Perfil comercial</h3><p>Preparamos tu salida al mercado laboral.</p><p class="phase-out"><b>Resultado</b>Consigues trabajo</p></li>
       </ol>
     </div>
   </section>
@@ -1382,7 +1427,7 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
       </div>
 
       <ul class="plan-facts">
-        <li><b data-prog="duracionDias">60</b><span>días</span></li>
+        <li><b data-prog="semanas">9</b><span>semanas</span></li>
         <li><b data-prog="sesionesPorSemana">3</b><span>sesiones por semana</span></li>
         <li><b data-prog="horasPorSesion">1</b><span>hora por sesión</span></li>
         <li class="plan-split">
@@ -1400,13 +1445,14 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
 
       <div class="timeline">
         <ol class="tl-weeks" aria-hidden="true">
-          <li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li class="is-exam">7</li><li>8</li>
+          <li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li class="is-exam">8</li><li>9</li>
         </ol>
         <ol class="tl-phases">
-          <li class="tl-phase" style="--from:1;--to:2"><span class="tl-range">Semana 1</span><h3>Auditoría y operatividad comercial del negocio</h3></li>
-          <li class="tl-phase" style="--from:2;--to:7"><span class="tl-range">Semanas 2 a 6</span><h3>Técnica comercial</h3><p>5 semanas para dominar la llamada completa: Método NEO enfocado en preguntas de alto impacto.</p></li>
-          <li class="tl-phase tl-exam glass" style="--from:7;--to:8"><span class="tl-range">Semana 7</span><h3>Práctica intensiva y examen final</h3><p>Tu examen final es la primera llamada de tu portafolio.</p></li>
-          <li class="tl-phase" style="--from:8;--to:9"><span class="tl-range">Semana 8</span><h3>Perfil laboral + primeras ofertas</h3></li>
+          <li class="tl-phase" style="--from:1;--to:2"><span class="tl-range">Semana 1</span><h3>Auditoría individual</h3><p>Antes de las clases en grupo medimos tu nivel actual de comunicación.</p></li>
+          <li class="tl-phase" style="--from:2;--to:3"><span class="tl-range">Semana 2</span><h3>Mentalidad y operatividad comercial</h3><p>Cómo funciona el negocio en el que vas a vender.</p></li>
+          <li class="tl-phase" style="--from:3;--to:8"><span class="tl-range">Semanas 3 a 7</span><h3>Técnica comercial</h3><p>5 semanas para dominar la llamada completa con el Método NEO.</p></li>
+          <li class="tl-phase tl-exam glass" style="--from:8;--to:9"><span class="tl-range">Semana 8</span><h3>Práctica intensiva y examen final</h3><p>Tu examen es la primera llamada de tu portafolio.</p></li>
+          <li class="tl-phase" style="--from:9;--to:10"><span class="tl-range">Semana 9</span><h3>Perfil laboral y primeras ofertas</h3></li>
         </ol>
       </div>
     </div>
@@ -1422,29 +1468,22 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
         <button type="button" class="link-btn" data-info="tpl-reglas" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-file"/></svg>Asistencia, tareas y examen</button>
       </div>
       <ol class="week" aria-label="Semana tipo del entrenamiento">
-          <li class="wk-day wk-class" style="--i:0"><b>Martes</b><span>Sesión en vivo</span><small>20&nbsp;% teoría · 80&nbsp;% práctica</small></li>
-          <li class="wk-day wk-class" style="--i:1"><b>Miércoles</b><span>Sesión en vivo</span><small>20&nbsp;% teoría · 80&nbsp;% práctica</small></li>
-          <li class="wk-day wk-class" style="--i:2"><b>Jueves</b><span>Sesión de práctica</span><small>Afianzas lo que vimos en la semana</small></li>
-        <li class="wk-task-note" aria-hidden="true">↓ Se setean los compromisos</li>
+        <li class="wk-day wk-class" style="--i:0"><svg class="wk-ico" aria-hidden="true"><use href="#i-camera"/></svg><b>Martes</b><span>Sesión en vivo</span></li>
+        <li class="wk-day wk-class" style="--i:1"><svg class="wk-ico" aria-hidden="true"><use href="#i-camera"/></svg><b>Miércoles</b><span>Sesión en vivo</span></li>
+        <li class="wk-day wk-class" style="--i:2"><svg class="wk-ico" aria-hidden="true"><use href="#i-target"/></svg><b>Jueves</b><span>Práctica intensiva</span></li>
+        <li class="wk-day wk-class" style="--i:3"><svg class="wk-ico" aria-hidden="true"><use href="#i-file"/></svg><b>Después</b><span>Compromisos y feedback</span></li>
       </ol>
       <div class="duties">
         <div class="duty">
-          <h3><svg aria-hidden="true"><use href="#i-users"/></svg>Lo que hacemos nosotros</h3>
-          <ul>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Damos 3 sesiones en vivo: martes, miércoles y jueves, que es de práctica.</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Después de la sesión del jueves se setean los compromisos de la semana.</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Calificamos tus compromisos antes de la siguiente semana.</li>
-          </ul>
+          <h3><svg aria-hidden="true"><use href="#i-users"/></svg>Nosotros</h3>
+          <p>Enseñamos, acompañamos y calificamos tus compromisos.</p>
         </div>
         <div class="duty duty-you">
-          <h3><svg aria-hidden="true"><use href="#i-user"/></svg>Tus compromisos</h3>
-          <ul>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Asistes a clase puntual y con cuaderno en mano.</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Realizas los compromisos que dejamos en la semana, que son calificables.</li>
-          </ul>
+          <h3><svg aria-hidden="true"><use href="#i-user"/></svg>Tú</h3>
+          <p>Asistes, practicas y cumples los compromisos de la semana.</p>
         </div>
       </div>
-      <p class="start"><b>Cómo empiezas</b><span class="start-step"><i>1</i>Te matriculas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span class="start-step"><i>2</i>Te ubicamos en el cohort más cercano según disponibilidad y cupos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span class="start-step"><i>3</i>Onboarding</span></p>
+      <p class="start"><b>Cómo empiezas</b><span class="start-step"><i>1</i>Matrícula</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span class="start-step"><i>2</i>Cohorte según cupos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span class="start-step"><i>3</i>Onboarding</span></p>
     </div>
   </section>
 
@@ -1477,13 +1516,25 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
         <p class="lead">Ejemplos ilustrativos. El horario, la modalidad y el pago dependen de cada empresa y de cada oferta.</p>
       </div>
       <div class="jor">
-        <div>
-          <div class="seg" id="jor-seg" role="tablist" aria-label="Modalidad de trabajo"></div>
-          <div class="day-tl" id="jor-tl" role="tabpanel" aria-live="polite">
-            <div class="day-axis" id="jor-axis" aria-hidden="true"></div>
-            <div class="day-track" id="jor-track"></div>
-            <ul class="day-legend" id="jor-legend"></ul>
+        <div class="day-tl">
+          <div class="day-axis" id="jor-axis" aria-hidden="true"></div>
+          <div class="day-row">
+            <p class="day-label">Tu empleo actual</p>
+            <div class="day-track" id="jor-job"></div>
+          </div>
+          <div class="day-row">
+            <div class="day-label-row">
+              <p class="day-label day-label-closer">Tu trabajo como closer</p>
+              <div class="seg" id="jor-seg" role="tablist" aria-label="Modalidad de trabajo como closer"></div>
+            </div>
+            <div role="tabpanel" aria-live="polite">
+              <div class="day-track" id="jor-track"></div>
+              <ul class="day-pins" id="jor-pins"></ul>
+            </div>
+          </div>
+          <div class="day-foot">
             <p class="day-sum"><b id="jor-hours"></b><span id="jor-text"></span></p>
+            <ul class="day-legend" id="jor-legend"></ul>
           </div>
         </div>
         <div class="pay">
@@ -1492,10 +1543,6 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
           <div class="pay-bar" aria-hidden="true"><i class="pay-fixed" id="pay-fixed"></i><i class="pay-var" id="pay-var"></i></div>
           <div class="pay-keys" aria-hidden="true"><span>Fijo</span><span>Variable según tus ventas</span></div>
           <p class="pay-text" id="pay-text" aria-live="polite"></p>
-          <div class="pay-alt">
-            <b>Appointment setting:</b> otra puerta de entrada al mundo comercial. El setter contacta, califica y agenda las llamadas del closer.
-            <br><button type="button" class="link-btn" data-info="tpl-setter" aria-haspopup="dialog">Ver diferencias con el closer</button>
-          </div>
         </div>
       </div>
     </div>
@@ -1533,6 +1580,9 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
             <span style="--x:62.5;--v:2750"></span>
             <span style="--x:87.5;--v:5500"></span>
           </div>
+          <div class="g-level" style="--lo:2000;--hi:2500">
+            <p class="g-level-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg><span><b>US$ 2.000 – 2.500</b>Los closers más disciplinados y con más ambición arrancan aquí</span></p>
+          </div>
         </div>
         <div class="g-x" aria-hidden="true">
           <span>0 a 3 meses</span>
@@ -1549,6 +1599,7 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
             <tr><td>7 meses a 1 año</td><td>Entre 2.500 y 3.000 dólares</td></tr>
             <tr><td>Más de 1 año</td><td>5.000 dólares o más</td></tr>
           </tbody>
+          <tfoot><tr><td colspan="2">Los closers más disciplinados y con más ambición arrancan entre 2.000 y 2.500 dólares.</td></tr></tfoot>
         </table></div>
         <figcaption class="g-note">Rangos de referencia en dólares por mes. No es una promesa de ingresos: lo que ganes depende de tu nivel comercial y de los tickets que maneje la oferta donde trabajes.</figcaption>
       </figure>
@@ -1567,22 +1618,19 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
           <div class="seg" id="sc-seg" role="group" aria-label="Escenario"></div>
           <div class="sf"><label for="s-ticket">Ticket promedio de la oferta</label><output id="o-s-ticket" for="s-ticket"></output><input type="range" id="s-ticket" data-k="ticket" min="500" max="10000" step="100"></div>
           <div class="sf"><label for="s-comision">Comisión por venta</label><output id="o-s-comision" for="s-comision"></output><input type="range" id="s-comision" data-k="comision" min="0" max="30" step="1"></div>
-          <div class="sf"><label for="s-agendas">Agendas por día</label><output id="o-s-agendas" for="s-agendas"></output><input type="range" id="s-agendas" data-k="agendas" min="0" max="15" step="1"></div>
-          <div class="sf"><label for="s-dias">Días trabajados al mes</label><output id="o-s-dias" for="s-dias"></output><input type="range" id="s-dias" data-k="dias" min="0" max="31" step="1"></div>
-          <div class="sf"><label for="s-show">Show rate (asisten a la llamada)</label><output id="o-s-show" for="s-show"></output><input type="range" id="s-show" data-k="show" min="0" max="100" step="5"></div>
-          <div class="sf"><label for="s-cierre">Close rate (compran)</label><output id="o-s-cierre" for="s-cierre"></output><input type="range" id="s-cierre" data-k="cierre" min="0" max="100" step="1"></div>
+          <div class="sf"><label for="s-ventas">Ventas por semana</label><output id="o-s-ventas" for="s-ventas"></output><input type="range" id="s-ventas" data-k="ventas" min="0" max="10" step="1"></div>
           <div class="sf"><label for="s-base">Salario base (opcional)</label><output id="o-s-base" for="s-base"></output><input type="range" id="s-base" data-k="base" min="0" max="3000" step="50"></div>
         </div>
         <div class="funnel glass" aria-live="polite">
-          <div class="fn-row"><span>Agendas al mes</span><b id="f-agendas"></b><span class="fn-bar" aria-hidden="true"><i id="fb-agendas"></i></span></div>
-          <div class="fn-row"><span>Llamadas efectivas</span><b id="f-llamadas"></b><span class="fn-bar" aria-hidden="true"><i id="fb-llamadas"></i></span></div>
-          <div class="fn-row"><span>Ventas estimadas</span><b id="f-ventas"></b><span class="fn-bar" aria-hidden="true"><i id="fb-ventas"></i></span></div>
+          <div class="fn-row"><span>Ventas al mes</span><b id="f-ventas"></b><span class="fn-bar" aria-hidden="true"><i id="fb-ventas"></i></span></div>
+          <div class="fn-row"><span>Comisión por cada venta</span><b id="f-porventa"></b></div>
+          <div class="fn-row"><span>Comisiones al mes</span><b id="f-comisiones"></b><span class="fn-bar" aria-hidden="true"><i id="fb-comisiones"></i></span></div>
           <div class="fn-total">
             <p class="label">Ingresos brutos estimados al mes</p>
             <p class="fn-big" id="f-total"></p>
             <p class="fn-split" id="f-split"></p>
           </div>
-          <p class="disclaimer">Simulación ilustrativa de ingresos brutos, antes de impuestos. No es una garantía de resultados: depende de la oferta, de la empresa y de tu desempeño.</p>
+          <p class="disclaimer">Calculado con un mes de 4 semanas. Simulación ilustrativa de ingresos brutos, antes de impuestos. No es una garantía de resultados: depende de la oferta, de la empresa y de tu desempeño.</p>
         </div>
       </div>
     </div>
@@ -1806,21 +1854,6 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
   <div id="info-body"></div>
 </dialog>
 
-<template id="tpl-setter">
-  <h3 id="info-title">Setter vs. closer</h3>
-  <p class="sub">Dos roles que trabajan en equipo. Así se reparten el trabajo en un modelo inbound típico.</p>
-  <table class="cmp">
-    <thead><tr><th scope="col"><span class="sr-only">Aspecto</span></th><th scope="col">Appointment setter</th><th scope="col" class="is-hot">Closer</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Qué hace</th><td>Contacta a los interesados, los califica y agenda la reunión.</td><td class="is-hot">Dirige la videollamada comercial y acompaña al cliente hasta su decisión.</td></tr>
-      <tr><th scope="row">Conversación</th><td>Mensajes y llamadas cortas.</td><td class="is-hot">Videollamadas de diagnóstico y cierre.</td></tr>
-      <tr><th scope="row">Su resultado</th><td>Reuniones calificadas en la agenda del closer.</td><td class="is-hot">Ventas cerradas.</td></tr>
-      <tr><th scope="row">Cómo se suele pagar</th><td>Fijo, comisión por agenda o una mezcla.</td><td class="is-hot">Comisión por venta, a veces con un fijo.</td></tr>
-    </tbody>
-  </table>
-  <p class="info-note">Cada empresa define sus funciones y su esquema de pago. En algunas, una misma persona hace ambas cosas.</p>
-</template>
-
 <template id="tpl-reglas">
   <h3 id="info-title">Cómo funciona tu formación</h3>
   <p class="sub">Las reglas que aplican durante el entrenamiento.</p>
@@ -1883,8 +1916,7 @@ const CONFIG = {
 
   /* ---------- programa: cambia aquí los datos de cada cohorte ---------- */
   programa: {
-    duracionDias: 60,
-    semanas: 8,
+    semanas: 9,
     sesionesPorSemana: 3,
     horasPorSesion: 1,
     dias: "Martes, miércoles y jueves",
@@ -1897,28 +1929,31 @@ const CONFIG = {
   /* ---------- simulador de ingresos (valores ilustrativos y editables) ---------- */
   escenarioInicial: "intermedio",
   escenarios: {
-    conservador: { nombre: "Conservador",      ticket: 2000, comision: 8,  agendas: 3, dias: 20, show: 60, cierre: 10, base: 0 },
-    intermedio:  { nombre: "Intermedio",       ticket: 3000, comision: 10, agendas: 4, dias: 22, show: 70, cierre: 15, base: 0 },
-    alto:        { nombre: "Alto rendimiento", ticket: 4000, comision: 12, agendas: 5, dias: 22, show: 75, cierre: 20, base: 0 }
+    conservador: { nombre: "Conservador",      ticket: 3000, comision: 10, ventas: 1, base: 300 },   // US$ 1.500
+    intermedio:  { nombre: "Intermedio",       ticket: 2500, comision: 10, ventas: 2, base: 500 },   // US$ 2.500
+    alto:        { nombre: "Alto rendimiento", ticket: 5000, comision: 10, ventas: 2, base: 0 }      // US$ 4.000
   },
 
-  /* ---------- jornadas de ejemplo: [hora inicio, hora fin, tipo] ---------- */
+  /* ---------- jornadas de ejemplo: horas en formato 24 h (12.5 = 12:30) ---------- */
   jornadas: {
     desde: 6, hasta: 22,
-    tipos: { llamadas: "Llamadas comerciales", seguimiento: "Seguimiento de clientes", reunion: "Reunión de equipo", feedback: "Feedback de llamadas", empleo: "Tu empleo actual" },
+    empleo: [8, 17],                    // la barra de arriba: tu empleo actual
+    tipos: { llamadas: "Llamadas comerciales", vida: "Tiempo para ti", empleo: "Tu empleo actual" },
     modalidades: [
-      { nombre: "Medio tiempo", texto: "Ejemplo: 4 horas en la tarde, después de tu jornada actual.",
-        bloques: [[8, 16.5, "empleo"], [17, 17.5, "seguimiento"], [17.5, 21, "llamadas"]] },
-      { nombre: "Jornada dividida", texto: "Ejemplo: 3 horas en la mañana y 3 en la tarde.",
-        bloques: [[8, 8.5, "reunion"], [8.5, 11, "llamadas"], [17, 17.5, "seguimiento"], [17.5, 20, "llamadas"]] },
-      { nombre: "Tiempo completo", texto: "Ejemplo: llamadas, seguimiento, reunión de equipo y feedback en el mismo día.",
-        bloques: [[9, 9.5, "reunion"], [9.5, 12.5, "llamadas"], [13.5, 14.5, "seguimiento"], [14.5, 17, "llamadas"], [17, 18, "feedback"]] }
+      { nombre: "Medio tiempo", texto: "Ejemplo: 4 horas de llamadas en la mañana y el resto del día es tuyo.",
+        llamadas: [[8, 12]],
+        vida: [[7, 7.75, "Desayunas en casa"], [12.5, 13.5, "Almuerzas en casa"], [16, 17, "Gym"], [17.5, 19, "Tiempo de ocio"], [19.5, 20.5, "Cenas en casa"]] },
+      { nombre: "Jornada dividida", texto: "Ejemplo: 3 horas en la mañana y 3 en la tarde, con el mediodía libre.",
+        llamadas: [[8, 11], [16, 19]],
+        vida: [[7, 7.75, "Desayunas en casa"], [11.5, 12.5, "Gym"], [13, 14, "Almuerzas en casa"], [19.5, 20.5, "Cenas en casa"], [20.5, 22, "Tiempo de ocio"]] },
+      { nombre: "Tiempo completo", texto: "Ejemplo: 8 horas de llamadas desde tu casa, sin perder tiempo en traslados.",
+        llamadas: [[8, 12], [13.5, 17.5]],
+        vida: [[7, 7.75, "Desayunas en casa"], [12, 13.5, "Almuerzas en casa"], [18, 19, "Gym"], [19.5, 20.5, "Cenas en casa"], [20.5, 22, "Tiempo de ocio"]] }
     ]
   },
   remuneracion: [
-    { nombre: "Fijo", fijo: 100, texto: "Recibes el mismo pago cada mes, sin importar cuántas ventas cierres." },
-    { nombre: "Fijo + comisiones", fijo: 35, texto: "Un pago base te da estabilidad y las comisiones premian tus cierres." },
-    { nombre: "Solo comisiones", fijo: 0, texto: "Ganas un porcentaje de cada venta. Tus ingresos dependen por completo de tus cierres." }
+    { nombre: "Fijo + comisiones", fijo: 35, texto: "Hay salarios básicos que van desde US$ 300 hasta US$ 1.500, con comisiones entre el 1 % y el 10 % por cumplimiento de metas." },
+    { nombre: "Solo comisiones", fijo: 0, texto: "Es siempre entre el 8 % y el 10 % de todo lo que vendas en el mes. Con 1 venta de US$ 3.000 ya ganaste US$ 300 de comisión." }
   ],
 
   /* ---------- plataforma RCI · captura: ruta a una imagen real (p. ej. "img/plataforma/inicio.jpg") ---------- */
@@ -1944,7 +1979,6 @@ const CONFIG = {
     // solo se usan con ?demo=vacantes en la dirección, y se marcan como demostración
     demo: [
       { empresa: "Empresa de ejemplo A", cargo: "Closer high ticket", rol: "closer", remuneracion: "Comisión 10 %", pago: "comision", modalidad: "Remoto", jornada: "full", horario: "Lunes a viernes", idioma: "es", experiencia: "sin", restricciones: "Latinoamérica", fecha: "2026-12-10", fuente: "Ejemplo", url: "" },
-      { empresa: "Empresa de ejemplo B", cargo: "Appointment setter", rol: "setter", remuneracion: "US$ 600 + comisiones", pago: "mixto", modalidad: "Remoto", jornada: "part", horario: "Tardes", idioma: "bi", experiencia: "sin", restricciones: "", fecha: "2026-12-08", fuente: "Ejemplo", url: "" },
       { empresa: "Empresa de ejemplo C", cargo: "Closer bilingüe", rol: "closer", remuneracion: "US$ 1.200 fijo + comisiones", pago: "mixto", modalidad: "Remoto", jornada: "full", horario: "Horario de EE. UU.", idioma: "en", experiencia: "con", restricciones: "Inglés C1", fecha: "2026-12-01", fuente: "Ejemplo", url: "" }
     ]
   },
@@ -1971,8 +2005,7 @@ const CONFIG = {
       { id: "renunciar", p: "¿Necesito renunciar a mi trabajo?", r: "No. Puedes formarte mientras conservas tu empleo y decidir cuándo hacer el cambio, según tus oportunidades, tus resultados y tu situación financiera." },
       { id: "mediotiempo", p: "¿Puedo trabajar medio tiempo?", r: "Existen ofertas de medio tiempo, pero no todas las empresas las tienen. Depende de cada oferta." },
       { id: "horarios", p: "¿Puedo trabajar en diferentes horarios?", r: "Algunas empresas tienen horarios flexibles o por turnos; otras, horarios fijos. Lo revisas en cada vacante antes de postularte." },
-      { id: "setter", p: "¿Puedo comenzar como appointment setter?", r: "Es una alternativa. El setter contacta, califica y agenda las llamadas del closer. El entrenamiento está enfocado en closing, y entender la llamada completa también te sirve como setter." },
-      { id: "fijo", p: "¿Existen empleos con salario fijo?", r: "Sí, algunas empresas pagan un fijo o un fijo más comisiones; muchas pagan solo comisiones. Depende de cada oferta." }
+      { id: "fijo", p: "¿Existen empleos con salario básico?", r: "Sí. Hay ofertas con salarios básicos desde US$ 300 hasta US$ 1.500, más comisiones entre el 1 % y el 10 % por cumplimiento de metas. En las de solo comisiones ganas entre el 8 % y el 10 % de lo que vendas en el mes." }
     ]},
     { categoria: "Acompañamiento", preguntas: [
       { id: "acceso", p: "¿Cuánto tiempo tengo acceso al contenido?", validar: true, r: "[Define durante cuánto tiempo tiene acceso a las grabaciones, al material y al campus.]" },
@@ -2375,7 +2408,7 @@ const CONFIG = {
     d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
   });
 
-  /* ---------- ventanas de información (setter vs closer, reglas, alcance) ---------- */
+  /* ---------- ventanas de información (reglas, alcance) ---------- */
   const infoModal = $("info-modal"), infoBody = $("info-body");
   function openInfo(tplId){
     const tpl = $(tplId); if (!tpl) return;
@@ -2504,6 +2537,9 @@ const CONFIG = {
   const fmtH = h => { const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return hh + ":" + String(mm).padStart(2, "0"); };
   $("jor-axis").innerHTML = [H0, H0 + 4, H0 + 8, H0 + 12, H1].map(h => '<span style="--h:' + pct(h) + '">' + fmtH(h) + "</span>").join("");
   $("jor-legend").innerHTML = Object.entries(J.tipos).map(([k, t]) => '<li><i class="b-' + k + '"></i>' + esc(t) + "</li>").join("");
+  const block = (a, b, cls, i, txt) => '<span class="day-block b-' + cls + '" style="--s:' + pct(a) + ";--w:" + (pct(b) - pct(a)) + ";--i:" + i + '">' + (txt || "") + "</span>";
+  $("jor-job").innerHTML = block(J.empleo[0], J.empleo[1], "empleo", 0, fmtH(J.empleo[0]) + " – " + fmtH(J.empleo[1])) +
+    '<span class="sr-only">Tu empleo actual de ' + fmtH(J.empleo[0]) + " a " + fmtH(J.empleo[1]) + ".</span>";
   function segment(el, items, onPick, start){
     items.forEach((it, k) => {
       const b = document.createElement("button");
@@ -2515,10 +2551,14 @@ const CONFIG = {
   }
   segment($("jor-seg"), J.modalidades, k => {
     const m = J.modalidades[k];
-    $("jor-track").innerHTML = m.bloques.map((b, i) =>
-      '<span class="day-block b-' + b[2] + '" style="--s:' + pct(b[0]) + ";--w:" + (pct(b[1]) - pct(b[0])) + ";--i:" + i + '" title="' + fmtH(b[0]) + " – " + fmtH(b[1]) + ": " + esc(J.tipos[b[2]]) + '"></span>').join("") +
-      '<span class="sr-only">' + m.bloques.map(b => fmtH(b[0]) + " a " + fmtH(b[1]) + ": " + J.tipos[b[2]]).join(". ") + "</span>";
-    const horas = m.bloques.filter(b => b[2] !== "empleo" && b[2] !== "libre").reduce((a, b) => a + b[1] - b[0], 0);
+    const items = m.llamadas.map(b => [b[0], b[1], "llamadas"]).concat(m.vida.map(b => [b[0], b[1], "vida", b[2]])).sort((a, b) => a[0] - b[0]);
+    $("jor-track").innerHTML = items.map((b, i) => block(b[0], b[1], b[2], i)).join("") +
+      '<span class="sr-only">' + items.map(b => fmtH(b[0]) + " a " + fmtH(b[1]) + ": " + (b[3] || J.tipos[b[2]])).join(". ") + "</span>";
+    $("jor-pins").innerHTML = m.vida.map((b, i) => {
+      const x = pct((b[0] + b[1]) / 2), edge = x < 12 ? " is-start" : x > 88 ? " is-end" : "";
+      return '<li class="' + edge.trim() + '" style="--x:' + x + ";--r:" + (i % 2) + '" aria-hidden="true"><b>' + esc(b[2]) + "</b><small>" + fmtH(b[0]) + "</small></li>";
+    }).join("");
+    const horas = m.llamadas.reduce((a, b) => a + b[1] - b[0], 0);
     $("jor-hours").textContent = (Math.round(horas * 2) / 2).toString().replace(".", ",") + " h";
     $("jor-text").textContent = m.texto;
   });
@@ -2527,12 +2567,12 @@ const CONFIG = {
     $("pay-fixed").style.width = PAY[k].fijo + "%";
     $("pay-var").style.width = (100 - PAY[k].fijo) + "%";
     $("pay-text").textContent = PAY[k].texto;
-  }, 1);
+  }, 0);
 
   /* ---------- simulador de ingresos ---------- */
   const SC = CONFIG.escenarios, simIn = [...document.querySelectorAll(".sf input")];
   const num = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 1 });
-  const UNITS = { ticket: v => usd.format(v), comision: v => v + " %", agendas: v => v, dias: v => v, show: v => v + " %", cierre: v => v + " %", base: v => usd.format(v) };
+  const UNITS = { ticket: v => usd.format(v), comision: v => v + " %", ventas: v => v, base: v => usd.format(v) };
   const scSeg = $("sc-seg");
   Object.entries(SC).forEach(([k, s]) => {
     const b = document.createElement("button");
@@ -2548,18 +2588,15 @@ const CONFIG = {
   function simCalc(){
     const v = {};
     simIn.forEach(el => { v[el.dataset.k] = +el.value; $("o-" + el.id).textContent = UNITS[el.dataset.k](+el.value); paintRange(el); });
-    const agendas = v.agendas * v.dias;
-    const llamadas = agendas * v.show / 100;
-    const ventas = llamadas * v.cierre / 100;
-    const comisiones = ventas * v.ticket * v.comision / 100;
+    const ventas = v.ventas * 4;
+    const porVenta = v.ticket * v.comision / 100;
+    const comisiones = ventas * porVenta;
     const total = v.base + comisiones;
-    $("f-agendas").textContent = num.format(agendas);
-    $("f-llamadas").textContent = num.format(llamadas);
     $("f-ventas").textContent = num.format(ventas);
-    const max = Math.max(agendas, 1);
-    $("fb-agendas").style.setProperty("--k", agendas ? 1 : 0);
-    $("fb-llamadas").style.setProperty("--k", llamadas / max);
-    $("fb-ventas").style.setProperty("--k", Math.max(ventas / max, ventas > 0 ? .02 : 0));
+    $("f-porventa").textContent = usd.format(porVenta);
+    $("f-comisiones").textContent = usd.format(comisiones);
+    $("fb-ventas").style.setProperty("--k", ventas / 40);
+    $("fb-comisiones").style.setProperty("--k", total ? comisiones / total : 0);
     $("f-total").textContent = usd.format(total);
     $("f-split").textContent = "Comisiones " + usd.format(comisiones) + (v.base ? " + salario base " + usd.format(v.base) : "");
   }
@@ -2571,12 +2608,12 @@ const CONFIG = {
 
   /* ---------- oportunidades laborales ---------- */
   const JOB_FILTERS = [
-    { k: "rol", nombre: "Rol", ops: { closer: "Closer", setter: "Appointment setter" } },
     { k: "idioma", nombre: "Idioma", ops: { es: "Español", en: "Inglés", bi: "Bilingüe" } },
     { k: "jornada", nombre: "Jornada", ops: { part: "Part-time", full: "Full-time" } },
-    { k: "pago", nombre: "Pago", ops: { fijo: "Salario fijo", mixto: "Fijo + comisiones", comision: "Solo comisiones" } },
+    { k: "pago", nombre: "Pago", ops: { mixto: "Fijo + comisiones", comision: "Solo comisiones" } },
     { k: "experiencia", nombre: "Experiencia", ops: { sin: "Sin experiencia", con: "Con experiencia" } }
   ];
+  const JOB_OPS = Object.fromEntries(JOB_FILTERS.map(f => [f.k, f.ops]));
   const jobSel = {}; JOB_FILTERS.forEach(f => { jobSel[f.k] = new Set(); });
   let JOBS = [], jobsDemo = false, jobsState = "loading";
   const jf = $("jobs-filters");
@@ -2613,7 +2650,7 @@ const CONFIG = {
       const row = (t, v) => v ? "<dt>" + t + "</dt><dd>" + esc(v) + "</dd>" : "";
       return '<li class="job"><div><h3>' + esc(j.cargo) + '</h3><span class="co">' + esc(j.empresa) + (j.fecha ? " · " + esc(fechaCorta(j.fecha)) : "") + "</span></div>" +
         "<div>" + (j.remuneracion ? '<span class="pay-v">' + esc(j.remuneracion) + "</span>" : "") + "<dl>" + row("Modalidad", j.modalidad) + row("Horario", j.horario) + "</dl></div>" +
-        "<dl>" + row("Idioma", JOB_FILTERS[1].ops[j.idioma]) + row("Experiencia", j.experienciaTexto || JOB_FILTERS[4].ops[j.experiencia]) + row("Restricciones", j.restricciones) + row("Fuente", j.fuente) + "</dl>" +
+        "<dl>" + row("Idioma", JOB_OPS.idioma[j.idioma]) + row("Experiencia", j.experienciaTexto || JOB_OPS.experiencia[j.experiencia]) + row("Restricciones", j.restricciones) + row("Fuente", j.fuente) + "</dl>" +
         (j.url ? '<a class="link-btn" href="' + esc(j.url) + '" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-external"/></svg>Ver vacante</a>' : "<span></span>") + "</li>";
     }).join("");
   }
