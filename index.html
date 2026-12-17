@@ -515,6 +515,7 @@ input[type=range]:focus-visible{outline:3px solid var(--red);outline-offset:4px}
 .strip-track{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;gap:clamp(36px,4vw,64px);padding:0 50vw;
   transition:transform .7s var(--ease-out);will-change:transform}
 .orbit-stage.is-dragging .strip-track{transition:none}
+.strip-track.no-anim,.strip-track.no-anim .t-item,.strip-track.no-anim .t-media{transition:none !important}
 .t-item{position:relative;flex:none;transform:translateY(var(--y,0)) rotate(var(--t,0deg)) scale(.9);opacity:.5;
   transition:transform .6s var(--ease-out), opacity .6s, filter .6s;filter:brightness(.7)}
 .t-item.is-front{transform:none;opacity:1;filter:none}
@@ -2430,25 +2431,55 @@ const CONFIG = {
 
   const stage = document.getElementById("orbit-stage");
   const track = document.getElementById("track");
+  /* cinta sin fin: una copia de todos los testimonios a cada lado; al salir del bloque central
+     se salta sin animación a la tarjeta equivalente, así nunca se ve el final */
+  const originals = [...track.children];
+  const N = originals.length;
+  const cloneSet = () => originals.map(o => {
+    const c = o.cloneNode(true);
+    c.classList.add("is-clone");
+    c.setAttribute("aria-hidden", "true");
+    c.querySelectorAll("video").forEach(v => { v.preload = "none"; });
+    return c;
+  });
+  cloneSet().forEach(c => track.insertBefore(c, originals[0]));
+  cloneSet().forEach(c => track.appendChild(c));
   const items = [...track.children];
   const btnPrev = document.getElementById("orbit-prev"), btnNext = document.getElementById("orbit-next");
-  let cur = 0, drag = null;
+  let cur = N, drag = null;
 
   function offsetFor(i){
     const it = items[i];
     return stage.offsetWidth / 2 - (it.offsetLeft + it.offsetWidth / 2);
   }
-  function show(i){
-    cur = Math.max(0, Math.min(items.length - 1, i));
+  function render(){
     track.style.transform = `translateX(${offsetFor(cur)}px)`;
     items.forEach((it, k) => {
       it.classList.toggle("is-front", k === cur);
       const v = it.querySelector("video");
       if (v && k !== cur && !v.paused) v.pause();
     });
-    btnPrev.disabled = cur === 0;
-    btnNext.disabled = cur === items.length - 1;
   }
+  // lleva cur al bloque central sin que se note (misma tarjeta, otra copia)
+  function recenter(){
+    const n = ((cur - N) % N + N) % N + N;
+    if (n === cur) return;
+    cur = n;
+    track.classList.add("no-anim");
+    render();
+    void track.offsetWidth;
+    track.classList.remove("no-anim");
+  }
+  function show(i, instant){
+    if (i < 1 || i > items.length - 2){ recenter(); i = cur + Math.sign(i - cur); }
+    cur = i;
+    if (instant) track.classList.add("no-anim");
+    render();
+    if (instant){ void track.offsetWidth; track.classList.remove("no-anim"); }
+  }
+  track.addEventListener("transitionend", e => {
+    if (e.target === track && e.propertyName === "transform" && !drag) recenter();
+  });
   function activate(it){
     const v = it.querySelector("video");
     if (v){ if (v.paused){ v.controls = true; v.play(); } else v.pause(); return; }
@@ -2504,9 +2535,9 @@ const CONFIG = {
   });
   btnNext.addEventListener("click", () => show(cur + 1));
   btnPrev.addEventListener("click", () => show(cur - 1));
-  addEventListener("resize", () => show(cur));
-  addEventListener("load", () => show(cur));
-  show(cur);
+  addEventListener("resize", () => show(cur, true));
+  addEventListener("load", () => show(cur, true));
+  show(cur, true);
 
   document.addEventListener("keydown", e => {
     const t = e.target instanceof Element ? e.target : document.body;
