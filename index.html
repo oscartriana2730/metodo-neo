@@ -946,27 +946,18 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
 .plan-meta dd{margin:0;font-size:clamp(16px,1.25vw,19px);font-weight:600;color:var(--ink)}
 .wk-head .link-btn{flex:none}
 
-/* --- plataforma --- */
-.plat{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.6fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(16px,3vh,30px)}
-.plat-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.plat-list button{width:100%;display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;border:0;border-left:2px solid var(--line);border-radius:0 10px 10px 0;
-  background:none;color:var(--ink-2);font-size:16px;font-weight:600;text-align:left;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
-.plat-list button:hover{color:var(--ink);background:color-mix(in srgb,var(--coal-2) 60%,transparent)}
-.plat-list button[aria-selected="true"]{border-left-color:var(--red);background:var(--red-tint);color:var(--ink)}
-.plat-list svg{width:18px;height:18px;flex:none;color:var(--ash)}
-.plat-list button[aria-selected="true"] svg{color:var(--red)}
-.laptop-screen{position:relative;aspect-ratio:16/10;max-height:min(58vh,560px);margin:0 auto;border:10px solid #1B1917;border-bottom-width:16px;border-radius:16px 16px 4px 4px;background:#0D0C0B;overflow:hidden;
-  box-shadow:0 0 0 1px #3B3631, 0 40px 80px -34px var(--shadow-c)}
-.laptop-base{position:relative;height:14px;margin:0 -5%;border-radius:2px 2px 14px 14px;background:linear-gradient(#34302B,#151311)}
-.laptop-base::before{content:"";position:absolute;left:50%;top:0;width:16%;height:5px;transform:translateX(-50%);border-radius:0 0 6px 6px;background:#0D0C0B}
-.laptop-screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;animation:reveal .35s var(--ease-out)}
-.plat-ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:clamp(20px,3vw,40px);color:#F5F1E8;
-  background:radial-gradient(ellipse 70% 60% at 85% 10%,rgba(224,30,46,.24),rgba(224,30,46,0) 70%),#0D0C0B;animation:reveal .35s var(--ease-out)}
-.plat-ph-brand{position:absolute;left:clamp(20px,3vw,40px);top:clamp(18px,2.6vw,32px);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#CFC9BD}
-.plat-ph-brand i{font-style:normal;font-family:var(--f-display);font-size:15px;padding:4px 8px;border-radius:7px;background:#E01E2E;color:#fff}
-.plat-ph b{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.4vw,56px);line-height:.92}
-.plat-ph p{margin:0;max-width:44ch;font-size:clamp(15px,1.2vw,18px);line-height:1.45;color:#CFC9BD}
-.plat-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;margin-top:22px}
+/* --- plataforma: solo el video --- */
+@media (min-width:960px){#s-plataforma{padding-top:84px;padding-bottom:52px}}
+#s-plataforma .h2{font-size:clamp(36px,4.2vw,68px);text-align:center}
+.plat-video{position:relative;width:min(100%, calc((100dvh - 250px) * 16 / 9));min-width:min(100%,560px);aspect-ratio:16/9;margin:clamp(16px,3vh,28px) auto 0;border-radius:var(--r-panel);overflow:hidden;background:#0B0A08;
+  box-shadow:0 0 0 1px var(--line-strong), 0 34px 80px -30px var(--shadow-c), 0 0 60px -12px rgba(255,46,62,.4)}
+.plat-video video{display:block;width:100%;height:100%;object-fit:contain}
+.plat-play{position:absolute;inset:0;display:grid;place-items:center;width:100%;padding:0;border:0;background:rgba(11,10,8,.28);color:#fff;cursor:pointer;transition:opacity .3s,visibility .3s,background-color .2s}
+.plat-play svg{box-sizing:border-box;width:88px;height:88px;padding:26px 24px 26px 28px;border-radius:50%;background:#E01E2E;fill:currentColor;box-shadow:0 0 34px rgba(255,46,62,.55);transition:transform .2s var(--ease-out)}
+.plat-play:hover{background:rgba(11,10,8,.16)}
+.plat-play:hover svg{transform:scale(1.06)}
+.plat-play:focus-visible{outline:3px solid var(--red);outline-offset:-6px}
+.plat-video.is-on .plat-play{opacity:0;visibility:hidden}
 
 /* --- jornadas y remuneración --- */
 /* jornada: foto de escritorio de fondo, cuadro blanco (hoy) y cuadro negro (closer) */
@@ -1152,8 +1143,7 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
   .eco-step .eco-dot{grid-row:1 / span 3;margin:0}
   .eco-closer{margin:0;padding:16px}
   .plan-meta{grid-template-columns:1fr 1fr}
-  .plat,.jor,.sim2,.cl{grid-template-columns:1fr}
-  .laptop-screen{max-height:none}
+  .jor,.sim2,.cl{grid-template-columns:1fr}
   .tr{--lab:0px}
   .tr-rail{grid-template-columns:1fr;gap:4px}
   .tr-steps{grid-template-columns:1fr;margin-left:0}
@@ -1643,20 +1633,10 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
   <!-- PLATAFORMA -->
   <section class="slide" id="s-plataforma" data-chapter="1" data-extra data-short="Tu plataforma" aria-labelledby="t-plataforma">
     <div class="inner">
-      <div class="sec-head">
-        <h2 class="display h2" id="t-plataforma">Conoce tu plataforma de formación</h2>
-        <p class="lead">Un campus propio de Remote Closing Institute, no un curso suelto en una plataforma genérica.</p>
-      </div>
-      <div class="plat">
-        <ul class="plat-list" id="plat-list" role="tablist" aria-label="Secciones de la plataforma"></ul>
-        <div>
-          <div class="laptop-screen" id="plat-screen" role="tabpanel" aria-live="polite"></div>
-          <div class="laptop-base" aria-hidden="true"></div>
-        </div>
-      </div>
-      <div class="plat-foot">
-        <p class="note">Las clases principales son en vivo. Las grabaciones se publican en el campus después de cada clase.</p>
-        <a class="link-btn" id="plat-demo" href="#" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#i-external"/></svg>Abrir demostración</a>
+      <h2 class="display h2" id="t-plataforma">Conoce tu plataforma de formación</h2>
+      <div class="plat-video" id="plat-video">
+        <video src="videos/plataforma-rci.mp4" poster="videos/plataforma-rci.jpg" width="2560" height="1440" preload="metadata" playsinline aria-label="Recorrido en video por la plataforma de Remote Closing Institute"></video>
+        <button type="button" class="plat-play" aria-label="Reproducir el recorrido por la plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
     </div>
   </section>
@@ -2131,23 +2111,6 @@ const CONFIG = {
     { nombre: "Solo comisiones", fijo: 0, texto: "Es siempre entre el 8 % y el 10 % de todo lo que vendas en el mes. Con 1 venta de US$ 3.000 ya ganaste US$ 300 de comisión." }
   ],
 
-  /* ---------- plataforma RCI · captura: ruta a una imagen real (p. ej. "img/plataforma/inicio.jpg") ---------- */
-  plataforma: {
-    demo: "",                           // enlace a una demostración · vacío = se oculta el botón
-    modulos: [
-      { nombre: "Inicio", icono: "i-home", captura: "", texto: "Tu próxima clase, tus tareas, tu avance y los anuncios en una sola pantalla." },
-      { nombre: "Campus", icono: "i-book", captura: "", texto: "Tus módulos y clases. Cada clase tiene su enlace en vivo, sus recursos y sus tareas." },
-      { nombre: "Clases y grabaciones", icono: "i-play", captura: "", texto: "Las clases son en vivo. La grabación se publica después de cada clase, nunca antes." },
-      { nombre: "Mis calificaciones", icono: "i-chart", captura: "", texto: "Cada componente de tu nota, tu radar de competencias y tu evolución en roleplays." },
-      { nombre: "Seguimiento académico", icono: "i-target", captura: "", texto: "Tu nivel de evolución, tu asistencia y los requisitos que te faltan para graduarte." },
-      { nombre: "Material y guiones", icono: "i-file", captura: "", texto: "Los recursos de cada clase, con guiones comerciales y PDF descargables." },
-      { nombre: "Simulador de clientes NEO", icono: "i-message", captura: "", texto: "Practicas por chat escrito con clientes simulados. Las prácticas por voz se hacen en las sesiones en vivo." },
-      { nombre: "Perfil profesional", icono: "i-user", captura: "", texto: "Tu perfil comercial: pitch, fortalezas, LinkedIn, hoja de vida, video y tu mejor roleplay." },
-      { nombre: "Comunidad", icono: "i-users", captura: "", validar: true, texto: "[Describe la comunidad cuando esté disponible.]" },
-      { nombre: "Bolsa de empleo", icono: "i-briefcase", captura: "", validar: true, texto: "[En desarrollo: actívala cuando esté disponible para estudiantes.]" }
-    ]
-  },
-
   /* ---------- vacantes: archivo vacantes.json en la misma carpeta ---------- */
   vacantes: {
     fuente: "vacantes.json",
@@ -2354,6 +2317,7 @@ const CONFIG = {
     barEls.forEach(el => { if (el) el.dataset.theme = slides[i].dataset.theme || "dark"; });
     orbitActive = slides[i].id === "s-testimonios";
     if (!orbitActive) document.querySelectorAll(".t-video video").forEach(v => v.pause());
+    if (slides[i].id !== "s-plataforma") document.querySelector("#plat-video video").pause();
     document.getElementById("deck-progress").style.setProperty("--k", slides.length > 1 ? i / (slides.length - 1) : 1);
     markIndex(i);
     preload(i);
@@ -2703,38 +2667,15 @@ const CONFIG = {
     if (id){ const el = $("faq-" + id); if (el) el.scrollIntoView({ block: "nearest" }); }
   }
 
-  /* ---------- plataforma ---------- */
-  const platList = $("plat-list"), platScreen = $("plat-screen");
-  const MODS = CONFIG.plataforma.modulos.filter(m => CONFIG.mostrarPendientes || !m.validar);
-  function showMod(k){
-    const m = MODS[k];
-    platList.querySelectorAll("button").forEach((b, j) => { b.setAttribute("aria-selected", String(j === k)); b.tabIndex = j === k ? 0 : -1; });
-    const ph = '<div class="plat-ph"><span class="plat-ph-brand"><i>RCI</i>Campus</span><b>' + esc(m.nombre) + "</b><p>" + esc(m.texto) + "</p></div>";
-    if (m.captura){
-      const img = new Image();
-      img.alt = "Captura de " + m.nombre + " en la plataforma de RCI";
-      img.decoding = "async";
-      img.onerror = () => { platScreen.innerHTML = ph; };
-      img.src = m.captura;
-      platScreen.replaceChildren(img);
-    } else platScreen.innerHTML = ph;
-  }
-  MODS.forEach((m, k) => {
-    const li = document.createElement("li");
-    li.innerHTML = '<button type="button" role="tab"><svg aria-hidden="true"><use href="#' + esc(m.icono) + '"/></svg>' + esc(m.nombre) + "</button>";
-    if (m.validar) li.setAttribute("data-validar", "Plataforma: " + m.nombre);
-    li.querySelector("button").addEventListener("click", () => showMod(k));
-    platList.appendChild(li);
+  /* ---------- plataforma: video ---------- */
+  const platBox = $("plat-video"), platVid = platBox.querySelector("video");
+  platBox.querySelector("button").addEventListener("click", () => {
+    platVid.controls = true;
+    platVid.play();
+    platVid.focus({ preventScroll: true });
   });
-  platList.addEventListener("keydown", e => {
-    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-    e.preventDefault(); e.stopPropagation();
-    const btns = [...platList.querySelectorAll("button")], k = btns.indexOf(document.activeElement);
-    const n = Math.max(0, Math.min(btns.length - 1, k + (e.key === "ArrowDown" ? 1 : -1)));
-    btns[n].focus(); btns[n].click();
-  });
-  if (MODS.length) showMod(0);
-  if (CONFIG.plataforma.demo){ const a = $("plat-demo"); a.href = CONFIG.plataforma.demo; a.hidden = false; }
+  platVid.addEventListener("play", () => platBox.classList.add("is-on"));
+  platVid.addEventListener("ended", () => { platVid.controls = false; platBox.classList.remove("is-on"); platVid.load(); });
 
   /* ---------- jornadas ---------- */
   const J = CONFIG.jornadas, H0 = J.desde, H1 = J.hasta, pct = h => (h - H0) / (H1 - H0) * 100;
@@ -2883,7 +2824,6 @@ const CONFIG = {
     document.querySelectorAll("[data-validar]").forEach(el => out.add(el.dataset.validar));
     document.querySelectorAll("template").forEach(t => t.content.querySelectorAll("[data-validar]").forEach(el => out.add(el.dataset.validar)));
     CONFIG.faq.forEach(c => c.preguntas.forEach(q => { if (q.validar) out.add("Respuesta FAQ: " + q.p); }));
-    CONFIG.plataforma.modulos.forEach(m => { if (m.validar) out.add("Plataforma: " + m.nombre); });
     return [...out];
   }
   function postState(){
