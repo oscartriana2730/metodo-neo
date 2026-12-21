@@ -71,12 +71,10 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
 .cta-free{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 30px;border-radius:12px;background:var(--red-fill);color:#fff;text-decoration:none;font-family:var(--f-display);font-size:22px;text-transform:uppercase}
 .cal.is-empty code{color:var(--ink);background:var(--coal-2);padding:2px 6px;border-radius:6px}
 
-.done-msg{margin:28px auto 0;max-width:52ch;padding:20px 24px;border:1px solid var(--red-fill);border-radius:14px;background:linear-gradient(180deg, rgba(224,30,46,.14), rgba(224,30,46,.04));text-align:left}
-.done-msg strong{display:block;font-size:20px;margin-bottom:4px}
-.done-msg p{margin:0;color:var(--ink-2)}
-.done-msg.is-in{animation:rise .5s var(--ease-out) both}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
+.respaldo{margin:14px auto 0;font-size:16px;color:var(--ink-2)}
+.respaldo a{display:inline-block;padding:10px 4px;color:var(--ink);font-weight:600;text-decoration-color:var(--red);text-underline-offset:4px}
+.cal.is-lista{visibility:hidden}
 .calma{margin:14px auto 0;max-width:44ch;font-size:15px;line-height:1.45;color:var(--ash);text-wrap:balance}
 .plan{margin:clamp(36px,4vw,52px) auto 0;max-width:620px;padding-top:clamp(28px,3vw,36px);border-top:1px solid var(--line-strong);text-align:left}
 .plan h2{margin:0;font-size:clamp(20px,1.7vw,24px);font-weight:700;line-height:1.25;letter-spacing:-.01em}
@@ -115,10 +113,7 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
     </div>
     <div class="cal" id="cal" aria-label="Calendario para agendar"></div>
 
-    <div class="done-msg" id="done" role="status" hidden>
-      <strong>¡Listo, tu llamada quedó agendada!</strong>
-      <p>Un momento, te llevamos al último paso…</p>
-    </div>
+    <p class="respaldo" id="respaldo" role="status" hidden>¿No te carga el calendario? <a target="_blank" rel="noopener noreferrer">Abre la agenda en otra pestaña</a></p>
 
     <p class="calma">Reserva un horario en el que puedas estar tranquilo y sin interrupciones.</p>
 
@@ -135,7 +130,7 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
 </main>
 
 <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
-<script src="../config.js?v=20261202a"></script>
+<script src="../config.js?v=20261221b"></script>
 <script>
 (function(){
   const C = window.NEO_CONFIG;
@@ -172,17 +167,15 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
     fetch(C.hoja.url, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ token: C.hoja.token, id: lead.id, evento: "agendado", inicio, cita }) });
   };
-  let listo = false;
-  const agendado = (inicio, cita) => {
+  let listo = false, zona = "";
+  const agendado = d => {
     if (listo) return; listo = true;
-    avisarHoja(inicio, cita);
-    const done = document.getElementById("done");
-    done.hidden = false; done.classList.add("is-in");
-    done.scrollIntoView({ behavior: "smooth", block: "center" });
+    box.classList.add("is-lista");           // la confirmación se ve en la página siguiente, no aquí
+    avisarHoja(d.inicio, d.uid);
     if (window.fbq) window.fbq("track", "Schedule");
-    // guarda la fecha para mostrarla y pasa a la página de confirmación con su video
-    try{ localStorage.setItem("neo_cita", JSON.stringify({ inicio: inicio || "", ts: Date.now() })); }catch(e){}
-    setTimeout(() => { location.href = "../confirmada/" + location.search; }, 1500);
+    // datos reales de la reserva para la página de confirmación
+    try{ localStorage.setItem("neo_cita", JSON.stringify({ inicio: d.inicio || "", fin: d.fin || "", uid: d.uid || "", enlace: d.enlace || "", zona, ts: Date.now() })); }catch(e){}
+    location.replace("../confirmada/" + location.search);   // "atrás" no vuelve al calendario: evita reservar dos veces
   };
 
   // selector de zona horaria: primero las más comunes, después todas
@@ -230,11 +223,26 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
       Cal.ns.llamada("ui", { theme: "dark", hideEventTypeDetails: celular, layout: "month_view",
         cssVarsPerTheme: { dark: { "cal-brand": "#E01E2E", "cal-brand-text": "#FFFFFF" }, light: { "cal-brand": "#E01E2E", "cal-brand-text": "#FFFFFF" } } });
     };
-    if (celular) zonaHoraria(tz => { config["cal.tz"] = tz; }, pintar);
+    if (celular) zonaHoraria(tz => { config["cal.tz"] = zona = tz; }, pintar);
     box.classList.add("is-cal");
     pintar();
-    Cal.ns.llamada("on", { action: "bookingSuccessfulV2", callback: e => { const d = (e.detail && e.detail.data) || {}; agendado(d.startTime, d.uid); } });
-    Cal.ns.llamada("on", { action: "bookingSuccessful", callback: e => { const d = e.detail && e.detail.data; agendado(d && (d.date || (d.booking && d.booking.startTime)), d && ((d.booking && d.booking.uid) || d.uid)); } });
+    Cal.ns.llamada("on", { action: "bookingSuccessfulV2", callback: e => { const d = (e.detail && e.detail.data) || {}; agendado({ inicio: d.startTime, fin: d.endTime, uid: d.uid, enlace: d.videoCallUrl }); } });
+    Cal.ns.llamada("on", { action: "bookingSuccessful", callback: e => { const d = (e.detail && e.detail.data) || {}, r = d.booking || {}; agendado({ inicio: d.date || r.startTime, fin: r.endTime, uid: r.uid || d.uid }); } });
+
+    // respaldo: si el calendario falla o tarda demasiado, enlace directo a la misma agenda con sus datos
+    const respaldo = document.getElementById("respaldo");
+    const directo = new URL(src);
+    Object.entries(config).forEach(([k, v]) => { if (!["layout", "theme"].includes(k)) directo.searchParams.set(k, v); });
+    respaldo.querySelector("a").href = directo.href;
+    const ayudar = () => { respaldo.hidden = false; };
+    const espera = setTimeout(ayudar, 10000);
+    Cal.ns.llamada("on", { action: "linkFailed", callback: ayudar });
+    Cal.ns.llamada("on", { action: "linkReady", callback: () => {
+      clearTimeout(espera); respaldo.hidden = true;
+      if (!document.querySelector("link[data-sig]")){ const l = document.createElement("link"); l.rel = "prefetch"; l.as = "document"; l.dataset.sig = ""; l.href = "../confirmada/" + location.search; document.head.append(l); }
+    } });
+    const cargador = document.querySelector('script[src*="/embed/embed.js"]');
+    if (cargador) cargador.addEventListener("error", ayudar);
   } else {
     // otro agendador que se pueda insertar
     const f = document.createElement("iframe");

@@ -139,6 +139,7 @@
         nombre, correo, pais: pais.nombre, indicativo: pais.codigo, telefono: tel,
         utm, dispositivo, paso: etiquetaPaso(0)
       });
+      if (window.NEO_precargarAgenda) window.NEO_precargarAgenda();   // baja el calendario mientras responde
       ir(1);
     });
   }

@@ -55,6 +55,20 @@ window.NEO_CONFIG = {
       respuesta: "Respondes unas preguntas cortas y, si tu perfil encaja, eliges el día y la hora de tu sesión de orientación por Google Meet. Si no es el momento, te compartimos contenido gratuito para que avances." }
   ],
 
+  // Preguntas de la página de confirmación (vsl/confirmada/), en este orden. La respuesta y el
+  // video se toman de "preguntasLanding": "igualA" es el texto de la pregunta de esa lista.
+  preguntasConfirmacion: [
+    { pregunta: "¿Puedo empezar sin experiencia?",                        igualA: "¿Puedo empezar sin experiencia?" },
+    { pregunta: "¿Necesito saber inglés?",                                igualA: "¿Necesito saber inglés?" },
+    { pregunta: "¿Cómo funciona el entrenamiento?",                       igualA: "¿Cómo funciona el entrenamiento?" },
+    { pregunta: "¿Cómo me ayudan a encontrar oportunidades laborales?",   igualA: "¿Me ayudan a encontrar oportunidades laborales?" },
+    { pregunta: "¿Cómo se generan ingresos siendo closer?",               igualA: "¿Cómo y cuánto me pagan?" },
+    { pregunta: "¿Qué necesito para comenzar?",                           igualA: "¿Qué necesito para empezar?" },
+    { pregunta: "¿Qué hace exactamente un closer?",                       igualA: "¿Qué hace exactamente un closer?" },
+    { pregunta: "¿Cuánto tiempo necesito?",                               igualA: "¿Cuánto tiempo necesito?" },
+    { pregunta: "¿Cómo sé que esto es real?",                             igualA: "¿Cómo sé que esto es real?" }
+  ],
+
   // Medición. Pega tus IDs cuando los tengas; vacíos no cargan nada.
   medicion: {
     ga4: "",                     // por ejemplo "G-XXXXXXXXXX"

@@ -48,6 +48,7 @@
     btn.addEventListener("click", () => {
       document.querySelectorAll("video").forEach(v => v.pause());
       const el = crear(src, opts.titulo, true);
+      if (opts.alCrear) opts.alCrear(el);           // opcional: medir la reproducción
       caja.replaceChildren(el);
       if (el.tagName === "VIDEO") el.play().catch(() => {});
     });
