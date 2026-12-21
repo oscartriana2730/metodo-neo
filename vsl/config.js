@@ -29,6 +29,38 @@ window.NEO_CONFIG = {
     { pregunta: "¿Qué pasa después de aplicar?",            video: "", formato: "16/9" }
   ],
 
+  // Preguntas de la landing principal, en acordeón. Cada una muestra su respuesta escrita.
+  // El video es opcional: se toma de la lista "faq" de arriba cuando "videoDe" coincide con
+  // el texto de esa pregunta, o de "video" si pones un enlace aquí. Sin video, solo sale el texto.
+  preguntasLanding: [
+    { pregunta: "¿Qué hace exactamente un closer?", videoDe: "¿Qué hago exactamente en este trabajo?",
+      respuesta: "Atiende por videollamada a personas que ya mostraron interés en el programa o servicio de una empresa. Las escucha, entiende qué necesitan y las ayuda a decidir si esa solución es para ellas." },
+    { pregunta: "¿Necesito saber inglés?", videoDe: "¿Necesito saber inglés?",
+      respuesta: "No. Te preparamos para trabajar con empresas que atienden clientes de habla hispana, así que las llamadas son en español." },
+    { pregunta: "¿Puedo empezar sin experiencia?", videoDe: "Nunca he vendido nada. ¿Puedo hacerlo?",
+      respuesta: "Sí. La formación empieza desde cero. Primero hacemos un diagnóstico de tus habilidades de comunicación para saber cuál es tu punto de partida." },
+    { pregunta: "¿Cómo y cuánto me pagan?", videoDe: "¿Cómo y cuánto me pagan?",
+      respuesta: "Cada empresa define su modelo. Lo más común es ganar una comisión por cada venta que cierras, y algunas también ofrecen un pago fijo. Tus ingresos dependen de la empresa, de la oferta y de tu desempeño: no hay un monto garantizado." },
+    { pregunta: "¿Me ayudan a encontrar oportunidades laborales?", videoDe: "¿Ustedes me ayudan a conseguir el trabajo?",
+      respuesta: "Sí. Preparas tu perfil y tus entrevistas con nosotros, accedes a nuestra bolsa de empleo y aprendes a buscar ofertas. Si destacas en el entrenamiento, te presentamos directamente a empresas. La contratación siempre la decide cada empresa." },
+    { pregunta: "¿Cómo funciona el entrenamiento?",
+      respuesta: "Son 9 semanas con 3 clases en vivo por semana, 27 sesiones en total. Practicas con tu mentor, recibes retroalimentación y al final presentas un examen para certificarte." },
+    { pregunta: "¿Cuánto tiempo necesito?", videoDe: "¿Cuánto tiempo necesito al día?",
+      respuesta: "Necesitas asistir a las 3 clases en vivo de la semana y sacar un rato para practicar. No tienes que renunciar a tu trabajo actual para formarte." },
+    { pregunta: "¿Qué necesito para empezar?", videoDe: "¿Qué necesito para empezar?",
+      respuesta: "Un computador, internet estable, audífonos con micrófono y disposición para practicar cada semana." },
+    { pregunta: "¿Cómo sé que esto es real?", videoDe: "¿Cómo sé que esto es real?",
+      respuesta: "En esta página ves a personas con nombre y apellido contando su historia en video. Y en la sesión de orientación puedes hacer todas tus preguntas antes de tomar una decisión." },
+    { pregunta: "¿Qué sucede después de aplicar?", videoDe: "¿Qué pasa después de aplicar?",
+      respuesta: "Respondes unas preguntas cortas y, si tu perfil encaja, eliges el día y la hora de tu sesión de orientación por Google Meet. Si no es el momento, te compartimos contenido gratuito para que avances." }
+  ],
+
+  // Medición. Pega tus IDs cuando los tengas; vacíos no cargan nada.
+  medicion: {
+    ga4: "",                     // por ejemplo "G-XXXXXXXXXX"
+    metaPixel: ""                // el número de tu píxel de Meta
+  },
+
   // Logros reales de alumnos para la cinta que se mueve en la página de confirmación.
   logros: [
     "Duvan pagó de contado un viaje a San Andrés con su familia",

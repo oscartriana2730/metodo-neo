@@ -20,6 +20,9 @@
   const dispositivo = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "Celular" : "Computador";
 
   function enviar(evento, extra = {}){
+    // medición (sin datos personales): la define landing.js
+    if (window.NEO_evento && evento === "datos") window.NEO_evento("formulario_datos_enviados");
+    if (window.NEO_evento && evento === "completo") window.NEO_evento("formulario_completado", { calificacion: (extra.calificacion || {}).estado });
     if (!C.hoja.url) return;
     const body = JSON.stringify({ token: C.hoja.token, id: lead.id, evento, ...extra });
     try{
