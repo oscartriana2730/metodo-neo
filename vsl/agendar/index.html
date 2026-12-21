@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agenda tu llamada | Oscar Triana</title>
-<meta name="description" content="Elige el día y la hora de tu llamada por Google Meet.">
+<meta name="description" content="Elige el día y la hora de tu sesión de orientación profesional por Google Meet.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B0A08">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Corinthia:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://app.cal.com">
+<link rel="preconnect" href="https://app.cal.com" crossorigin>
+<link rel="preload" as="script" href="https://app.cal.com/embed/embed.js">
 <style>
 :root{
   --night:#0B0A08; --coal:#141210; --coal-2:#1C1916;
@@ -29,30 +30,42 @@ body{margin:0;background:var(--night);color:var(--ink);font-family:var(--f-body)
 a{color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
 
-.page{position:relative;overflow:hidden;min-height:100dvh;padding:28px var(--gutter) 56px;text-align:center}
+.page{position:relative;overflow:hidden;min-height:100dvh;padding:clamp(12px,1.8vw,22px) var(--gutter) 56px;text-align:center}
 .page::before{content:"";position:absolute;width:90vmax;height:90vmax;left:50%;top:-30vmax;transform:translateX(-50%);background:radial-gradient(closest-side, rgba(255,46,62,.12), rgba(255,46,62,0));pointer-events:none}
 .wrap{position:relative;max-width:1000px;margin:0 auto}
-.brand{display:flex;width:fit-content;align-items:center;gap:10px;margin:0 auto clamp(28px,4vw,44px);text-decoration:none}
-.brand-text{font-family:"Cherolina","Corinthia","Snell Roundhand",cursive;font-weight:400;font-size:clamp(50px,5vw,66px);line-height:1;letter-spacing:.01em;color:var(--ink);text-shadow:0 0 28px rgba(255,46,62,.18)}
+.brand{display:flex;width:fit-content;align-items:center;gap:10px;margin:0 auto clamp(6px,1vw,12px);text-decoration:none}
+.brand-text{font-family:"Cherolina","Corinthia","Snell Roundhand",cursive;font-weight:400;font-size:clamp(38px,3.8vw,52px);line-height:1;letter-spacing:.01em;color:var(--ink);text-shadow:0 0 28px rgba(255,46,62,.18)}
 
 /* progreso del embudo: paso 1 formulario (hecho), paso 2 agenda */
-.steps{display:flex;justify-content:center;align-items:center;gap:12px;list-style:none;margin:0 0 26px;padding:0;font-size:15px;font-weight:600;color:var(--ash)}
+.steps{display:flex;justify-content:center;align-items:center;gap:10px;list-style:none;margin:0 0 clamp(12px,1.4vw,18px);padding:0;font-size:14px;font-weight:600;color:var(--ash)}
 .steps li{display:flex;align-items:center;gap:8px}
-.steps i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line-strong);font-style:normal;font-size:13px}
+.steps i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-strong);font-style:normal;font-size:12px}
 .steps .done i{background:var(--coal-2);color:var(--ink-2)}
-.steps .done i svg{width:14px;height:14px}
+.steps .done i svg{width:12px;height:12px}
 .steps .now{color:var(--ink)}
 .steps .now i{background:var(--red-fill);border-color:var(--red-fill);color:#fff;box-shadow:var(--red-glow)}
-.steps .bar{width:40px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--line-strong),var(--red))}
+.steps .bar{width:32px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--line-strong),var(--red))}
 
-h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:-.005em;font-size:clamp(34px,4.6vw,60px);margin:0 auto;max-width:18ch;text-wrap:balance}
-.lead{margin:18px auto 0;max-width:52ch;color:var(--ink-2);font-size:clamp(17px,1.4vw,20px);text-wrap:pretty}
-.lead strong{color:var(--ink);font-weight:600}
+h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-height:1.05;letter-spacing:0;font-size:clamp(26px,2.6vw,36px);margin:0 auto;text-wrap:balance}
+.sub{margin:6px auto 0;max-width:46ch;color:var(--ink-2);font-size:clamp(16px,1.25vw,18px);line-height:1.4;text-wrap:balance}
+.datos{display:flex;flex-wrap:wrap;justify-content:center;gap:6px clamp(12px,2vw,26px);list-style:none;margin:12px 0 0;padding:0;font-size:clamp(13.5px,1vw,15px);font-weight:600;line-height:1.3;color:var(--ink)}
+.datos li{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.datos svg{width:16px;height:16px;color:var(--red);flex:none}
+@media (max-width:389px){.datos{gap:6px 9px;font-size:12.5px}.datos li{gap:4px}.datos svg{width:14px;height:14px}}
 
-.cal{position:relative;margin:clamp(28px,4vw,40px) auto 0;max-width:1000px;border-radius:16px;overflow:hidden;background:var(--coal);border:1px solid var(--line-strong);box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
+/* zona horaria propia: solo en celular, donde se oculta la ficha de Cal.com */
+.zona{display:flex;align-items:center;justify-content:center;gap:4px;margin:10px 0 0;font-size:14px;color:var(--ash)}
+.zona[hidden]{display:none}
+.zona label{white-space:nowrap}
+.zona select{appearance:none;-webkit-appearance:none;field-sizing:content;min-width:0;max-width:210px;min-height:44px;padding:0 22px 0 6px;border:0;border-radius:8px;color:var(--ink);font:600 16px/1.2 var(--f-body);text-overflow:ellipsis;cursor:pointer;
+  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF2E3E' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 4px center/13px}
+.zona option,.zona optgroup{background:#141210;color:#F5F1E8}
+
+.cal{position:relative;margin:clamp(14px,1.7vw,24px) auto 0;max-width:1000px;border-radius:16px;overflow:hidden;background:var(--coal);border:1px solid var(--line-strong);box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
 .cal::before{content:"";position:absolute;z-index:2;left:24px;right:24px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);box-shadow:var(--red-glow);pointer-events:none}
 .cal.is-cal{background:transparent;border:0;box-shadow:none;overflow:visible;min-height:640px;color-scheme:normal}
 .cal.is-cal::before{display:none}
+.zona:not([hidden]) + .cal{margin-top:2px}
 .cal:not(.is-cal) iframe{width:100%;height:min(760px, 92dvh);min-height:640px;border:0;display:block}
 .cal.is-empty{background:var(--coal);display:grid;place-items:center;min-height:420px;padding:28px;color:var(--ink-2)}
 .cta-free{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 30px;border-radius:12px;background:var(--red-fill);color:#fff;text-decoration:none;font-family:var(--f-display);font-size:22px;text-transform:uppercase}
@@ -64,9 +77,12 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
 .done-msg.is-in{animation:rise .5s var(--ease-out) both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-.notes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;list-style:none;margin:26px 0 0;padding:0;font-size:15px;color:var(--ash)}
-.notes li{display:flex;align-items:center;gap:8px}
-.notes svg{width:18px;height:18px;color:var(--red);flex:none}
+.calma{margin:14px auto 0;max-width:44ch;font-size:15px;line-height:1.45;color:var(--ash);text-wrap:balance}
+.plan{margin:clamp(36px,4vw,52px) auto 0;max-width:620px;padding-top:clamp(28px,3vw,36px);border-top:1px solid var(--line-strong);text-align:left}
+.plan h2{margin:0;font-size:clamp(20px,1.7vw,24px);font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.plan ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:11px}
+.plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;font-size:16px;line-height:1.45;color:var(--ink-2)}
+.plan svg{width:20px;height:20px;margin-top:2px;color:var(--red)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 </style>
@@ -84,9 +100,19 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
       <li class="now" aria-current="step"><i aria-hidden="true">2</i>Tu llamada</li>
     </ol>
 
-    <h1 id="titulo">Último paso: elige el día y la hora de tu llamada</h1>
-    <p class="lead"><span data-saludo></span>La llamada es por <strong>Google Meet</strong>, dura unos 45 minutos y es <strong>100 % en español</strong>. Ahí resolvemos tus dudas y vemos juntos si este camino es para ti.</p>
+    <h1 id="titulo">¡<span data-nombre></span>estás a un paso!</h1>
+    <p class="sub">Elige el día y la hora de tu sesión de orientación profesional.</p>
 
+    <ul class="datos" aria-label="Datos de la sesión">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 minutos</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="m15 10.5 6-3.5v10l-6-3.5"/></svg>Google Meet</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>100&nbsp;% en español</li>
+    </ul>
+
+    <div class="zona" id="zona" hidden>
+      <label for="tz">Horarios en hora de</label>
+      <select id="tz"></select>
+    </div>
     <div class="cal" id="cal" aria-label="Calendario para agendar"></div>
 
     <div class="done-msg" id="done" role="status" hidden>
@@ -94,10 +120,17 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
       <p>Un momento, te llevamos al último paso…</p>
     </div>
 
-    <ul class="notes">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Los horarios se muestran en tu zona horaria</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg>Recibes la confirmación por correo</li>
-    </ul>
+    <p class="calma">Reserva un horario en el que puedas estar tranquilo y sin interrupciones.</p>
+
+    <section class="plan" aria-labelledby="t-plan">
+      <h2 id="t-plan">¿Qué haremos durante nuestra llamada?</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Conocer tu situación actual y tus objetivos profesionales.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Explicarte cómo funciona nuestro entrenamiento.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Resolver tus dudas sobre la formación y las oportunidades laborales.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Evaluar juntos si este camino profesional es adecuado para ti.</span></li>
+      </ul>
+    </section>
   </div>
 </main>
 
@@ -112,7 +145,13 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
   let lead = {};
   try{ lead = JSON.parse(localStorage.getItem("neo_lead") || "{}"); }catch(e){}
   if (!lead.ts || Date.now() - lead.ts > 7 * 864e5) lead = {};
-  if (lead.nombre) document.querySelector("[data-saludo]").textContent = `${lead.nombre.split(" ")[0]}, ya casi terminamos. `;
+
+  // titular: solo el primer nombre, bien capitalizado; sin un nombre válido queda "¡Estás a un paso!"
+  const primero = String(lead.nombre || "").trim().split(/\s+/)[0];
+  if (/^[\p{L}\p{M}'’-]{2,20}$/u.test(primero)){
+    const bien = primero.toLocaleLowerCase("es").replace(/(^|[-'’])\p{L}/gu, m => m.toLocaleUpperCase("es"));
+    document.querySelector("[data-nombre]").textContent = bien + ", ";
+  }
 
   const box = document.getElementById("cal");
   const src = (C.agenda || "").trim();
@@ -146,6 +185,28 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
     setTimeout(() => { location.href = "../confirmada/" + location.search; }, 1500);
   };
 
+  // selector de zona horaria: primero las más comunes, después todas
+  function zonaHoraria(usar, repintar){
+    let actual = "America/Bogota";
+    try{ actual = Intl.DateTimeFormat().resolvedOptions().timeZone || actual; }catch(e){}
+    const comunes = { "America/Bogota":"Colombia", "America/Mexico_City":"México (centro)", "America/Lima":"Perú", "America/Guayaquil":"Ecuador", "America/Santiago":"Chile",
+      "America/Argentina/Buenos_Aires":"Argentina", "America/Caracas":"Venezuela", "America/La_Paz":"Bolivia", "America/Asuncion":"Paraguay", "America/Montevideo":"Uruguay",
+      "America/Panama":"Panamá", "America/Costa_Rica":"Costa Rica", "America/Guatemala":"Guatemala", "America/El_Salvador":"El Salvador", "America/Tegucigalpa":"Honduras",
+      "America/Managua":"Nicaragua", "America/Santo_Domingo":"Rep. Dominicana", "America/Puerto_Rico":"Puerto Rico", "America/New_York":"EE. UU. (este)", "America/Chicago":"EE. UU. (centro)",
+      "America/Denver":"EE. UU. (montaña)", "America/Los_Angeles":"EE. UU. (pacífico)", "Europe/Madrid":"España" };
+    const bonito = z => z.split("/").slice(1).reverse().join(", ").replace(/_/g, " ") || z;
+    if (actual === "America/Buenos_Aires") actual = "America/Argentina/Buenos_Aires";
+    const sel = document.getElementById("tz");
+    const grupo = (nombre, pares) => { const g = document.createElement("optgroup"); g.label = nombre; pares.forEach(([v, t]) => g.append(new Option(t, v))); sel.append(g); };
+    if (!comunes[actual]) sel.append(new Option(bonito(actual), actual));
+    grupo("Más comunes", Object.entries(comunes));
+    try{ grupo("Todas las zonas", Intl.supportedValuesOf("timeZone").filter(z => !comunes[z] && z !== actual).map(z => [z, bonito(z)])); }catch(e){}
+    sel.value = actual;
+    usar(actual);
+    sel.addEventListener("change", () => { usar(sel.value); repintar(); });
+    document.getElementById("zona").hidden = false;
+  }
+
   const url = new URL(src);
   if (/cal\.com$/.test(url.hostname) || /^cal\./.test(url.hostname)){
     // ----- Cal.com en la página, con nombre, correo y teléfono ya escritos -----
@@ -160,10 +221,18 @@ h1{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-he
     if (lead.id) config["metadata[leadId]"] = lead.id;          // así el aviso de Cal.com encuentra su fila
     ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(k => { const v = q.get(k); if (v) config[k] = v; });
 
+    // En celular se oculta la ficha del evento (repite lo que ya dice la página) para que los días
+    // queden arriba. Como ahí vive el selector de zona horaria de Cal.com, la página pone el suyo.
+    const celular = window.matchMedia("(max-width: 767px)").matches;
+    const pintar = () => {
+      box.replaceChildren();
+      Cal.ns.llamada("inline", { elementOrSelector: "#cal", calLink: url.pathname.replace(/^\//, ""), config });
+      Cal.ns.llamada("ui", { theme: "dark", hideEventTypeDetails: celular, layout: "month_view",
+        cssVarsPerTheme: { dark: { "cal-brand": "#E01E2E", "cal-brand-text": "#FFFFFF" }, light: { "cal-brand": "#E01E2E", "cal-brand-text": "#FFFFFF" } } });
+    };
+    if (celular) zonaHoraria(tz => { config["cal.tz"] = tz; }, pintar);
     box.classList.add("is-cal");
-    Cal.ns.llamada("inline", { elementOrSelector: "#cal", calLink: url.pathname.replace(/^\//, ""), config });
-    Cal.ns.llamada("ui", { theme: "dark", hideEventTypeDetails: false, layout: "month_view",
-      cssVarsPerTheme: { dark: { "cal-brand": "#E01E2E" }, light: { "cal-brand": "#E01E2E" } } });
+    pintar();
     Cal.ns.llamada("on", { action: "bookingSuccessfulV2", callback: e => { const d = (e.detail && e.detail.data) || {}; agendado(d.startTime, d.uid); } });
     Cal.ns.llamada("on", { action: "bookingSuccessful", callback: e => { const d = e.detail && e.detail.data; agendado(d && (d.date || (d.booking && d.booking.startTime)), d && ((d.booking && d.booking.uid) || d.uid)); } });
   } else {

@@ -39,7 +39,7 @@
 .vs td:last-child::before{content:"";position:absolute;left:clamp(14px,2.4vw,28px);top:50%;width:7px;height:13px;margin-top:-9px;border:solid #FF2E3E;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
 .vs tr:last-child td:last-child{border-radius:0 0 18px 18px}
 
-/* ---------- Línea de tiempo: 65 días ---------- */
+/* ---------- Línea de tiempo: 9 semanas ---------- */
 .ruta{--night:#141210}
 .ruta-head{max-width:760px}
 .ruta-head .lead{margin-top:16px}
