@@ -104,7 +104,6 @@ const NOTES = {
   "s-numeros": { objetivo: "Que vea de dónde salen los ingresos, sin promesas.", preguntas: ["¿Cuánto ganas hoy? Pongamos un escenario conservador."], personalizar: "Prueba un cierre del 0 % si duda: muestra que sin habilidad no hay ingresos." },
   "s-transicion": { objetivo: "Bajar el riesgo percibido: no tiene que renunciar.", preguntas: ["¿Qué tendría que pasar para que te sintieras seguro de hacer el cambio?"], objeciones: ["Tengo un empleo estable y familia."] },
   "s-career": { objetivo: "Qué pasa después de aprender: aprende a presentarse ante una empresa.", objeciones: ["¿Y si no me contratan?"], personalizar: "Usa tu experiencia entrevistando closers." },
-  "s-vacantes": { objetivo: "Evidencia de demanda real.", personalizar: "Filtra por el perfil del prospecto (idioma, jornada, pago)." },
   "s-despues": { objetivo: "Proceso estructurado más allá de la certificación.", objeciones: ["¿Qué pasa si no consigo empleo?"] },
   "s-incluye": { objetivo: "Resumen de valor antes del precio." },
   "s-paraquien": { objetivo: "Filtrar con honestidad y generar compromiso.", preguntas: ["¿Alguno de estos puntos te describe?"] },
@@ -112,12 +111,12 @@ const NOTES = {
 };
 const PROFILES = {
   "": { nombre: "Elige un perfil…", slides: [] },
-  empleado: { nombre: "Profesional con empleo estable", slides: ["s-transicion", "s-jornadas", "s-testimonios", "s-career", "s-vacantes"] },
-  desempleado: { nombre: "Persona desempleada", slides: ["s-ecosistema", "s-semana", "s-career", "s-vacantes", "s-despues"] },
-  extra: { nombre: "Busca ingresos adicionales", slides: ["s-jornadas", "s-transicion", "s-numeros", "s-vacantes"] },
+  empleado: { nombre: "Profesional con empleo estable", slides: ["s-transicion", "s-jornadas", "s-testimonios", "s-career"] },
+  desempleado: { nombre: "Persona desempleada", slides: ["s-ecosistema", "s-semana", "s-career", "s-despues"] },
+  extra: { nombre: "Busca ingresos adicionales", slides: ["s-jornadas", "s-transicion", "s-numeros"] },
   cambio: { nombre: "Quiere cambiar de profesión", slides: ["s-ecosistema", "s-transicion", "s-career", "s-despues", "s-testimonios"] },
-  vendedor: { nombre: "Vendedor con experiencia", slides: ["s-diferente", "s-metodo", "s-numeros", "s-vacantes"] },
-  bilingue: { nombre: "Profesional bilingüe", slides: ["s-vacantes", "s-jornadas", "s-career", "s-curva"] },
+  vendedor: { nombre: "Vendedor con experiencia", slides: ["s-diferente", "s-metodo", "s-numeros"] },
+  bilingue: { nombre: "Profesional bilingüe", slides: ["s-jornadas", "s-career", "s-curva"] },
   emprendedor: { nombre: "Emprendedor", slides: ["s-ecosistema", "s-metodo", "s-numeros", "s-plataforma"] },
   sinexp: { nombre: "Sin experiencia en ventas", slides: ["s-ecosistema", "s-habilidades", "s-metodo", "s-semana", "s-career", "s-despues"] }
 };

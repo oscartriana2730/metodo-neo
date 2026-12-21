@@ -1096,28 +1096,6 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
 .cl-group li svg{width:16px;height:16px;margin-top:3px;color:var(--red)}
 .cl-group li small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--ash)}
 
-/* --- oportunidades laborales --- */
-.jobs-filters{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:clamp(14px,2.6vh,26px)}
-.jf-group{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-.jf-group > span{margin-right:2px;font-size:13px;font-weight:600;color:var(--ash)}
-.chip{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line-strong);background:none;color:var(--ink-2);font-size:14px;font-weight:600;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
-.chip:hover{border-color:var(--ash);color:var(--ink)}
-.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--night)}
-.jobs-meta{display:flex;justify-content:space-between;gap:12px;margin:16px 0 0;font-size:14px;color:var(--ash)}
-.jobs{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line-strong);max-height:calc(100dvh - 460px);min-height:180px;overflow:auto;overscroll-behavior:contain}
-.job{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line)}
-.job h3{margin:0;font-size:18px;font-weight:700;line-height:1.3;color:var(--ink)}
-.job .co{display:block;margin-top:2px;font-size:14px;color:var(--ash)}
-.job .pay-v{font-family:var(--f-figure);font-weight:700;font-size:18px;color:var(--ink)}
-.job dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px;line-height:1.4}
-.job dt{color:var(--ash)}
-.job dd{margin:0;color:var(--ink-2)}
-.job .link-btn{min-height:38px;font-size:14px}
-.jobs-empty{padding:44px 12px;text-align:center}
-.jobs-empty b{display:block;font-size:19px;color:var(--ink)}
-.jobs-empty span{display:block;margin-top:6px;font-size:15px;color:var(--ash)}
-.demo-banner{display:inline-flex;margin-top:12px;padding:6px 12px;border-radius:8px;background:#E0A800;color:#0B0A08;font-size:14px;font-weight:700}
-
 /* --- después de graduarte --- */
 .after{--ico:clamp(48px,4.4vw,64px);position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(10px,1.3vw,20px);list-style:none;margin:clamp(34px,6vh,64px) 0 0;padding:0}
 .after::before{content:"";position:absolute;left:16px;right:16px;top:calc(var(--ico) + 34px);height:2px;background:var(--line-strong)}
@@ -1149,8 +1127,6 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
   .tr-steps{grid-template-columns:1fr;margin-left:0}
   .cl-group{grid-template-columns:1fr}
   .cl-group ul{grid-template-columns:1fr}
-  .job{grid-template-columns:1fr}
-  .jobs{max-height:none}
   .after{grid-template-columns:1fr 1fr;row-gap:24px}
   .after::before{display:none}
   .fn-art{width:92px;bottom:auto;top:0}
@@ -1635,7 +1611,7 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
     <div class="inner">
       <h2 class="display h2" id="t-plataforma">Conoce tu plataforma de formación</h2>
       <div class="plat-video" id="plat-video">
-        <video src="videos/plataforma-rci.mp4" poster="videos/plataforma-rci.jpg" width="2560" height="1440" preload="metadata" playsinline aria-label="Recorrido en video por la plataforma de Remote Closing Institute"></video>
+        <video src="videos/plataforma-rci-v3.mp4" poster="videos/plataforma-rci-v3.jpg" width="2560" height="1440" preload="metadata" playsinline aria-label="Recorrido en video por la plataforma de Remote Closing Institute"></video>
         <button type="button" class="plat-play" aria-label="Reproducir el recorrido por la plataforma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       </div>
     </div>
@@ -1844,19 +1820,6 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
     </div>
   </section>
 
-  <!-- OPORTUNIDADES LABORALES -->
-  <section class="slide" id="s-vacantes" data-chapter="2" data-extra data-short="Oportunidades laborales" aria-labelledby="t-vacantes">
-    <div class="inner">
-      <div class="sec-head">
-        <h2 class="display h2" id="t-vacantes">Oportunidades laborales reales</h2>
-        <p class="lead">Vacantes publicadas por empresas, con su fuente original para que las revises tú mismo.</p>
-      </div>
-      <div class="jobs-filters" id="jobs-filters"></div>
-      <p class="jobs-meta"><span id="jobs-count" aria-live="polite"></span><span id="jobs-updated"></span></p>
-      <ul class="jobs" id="jobs" aria-label="Vacantes"></ul>
-    </div>
-  </section>
-
   <!-- DESPUÉS DE GRADUARTE -->
   <section class="slide" id="s-despues" data-chapter="2" data-extra data-short="Después de graduarte" aria-labelledby="t-despues">
     <div class="inner">
@@ -1977,7 +1940,6 @@ html.show-pending [data-validar]{outline:1px dashed #E0A800;outline-offset:4px;b
     <div class="idx-quick">
       <button type="button" data-jump="s-numeros"><svg aria-hidden="true"><use href="#i-sliders"/></svg>Simulador de ingresos</button>
       <button type="button" data-jump="s-transicion"><svg aria-hidden="true"><use href="#i-route"/></svg>Ruta de transición</button>
-      <button type="button" data-jump="s-vacantes"><svg aria-hidden="true"><use href="#i-briefcase"/></svg>Oportunidades laborales</button>
       <button type="button" data-open-faq><svg aria-hidden="true"><use href="#i-help"/></svg>Resolver dudas</button>
     </div>
     <div id="idx-groups"></div>
@@ -2110,16 +2072,6 @@ const CONFIG = {
     { nombre: "Fijo + comisiones", fijo: 35, texto: "Hay salarios básicos que van desde US$ 300 hasta US$ 1.500, con comisiones entre el 1 % y el 10 % por cumplimiento de metas." },
     { nombre: "Solo comisiones", fijo: 0, texto: "Es siempre entre el 8 % y el 10 % de todo lo que vendas en el mes. Con 1 venta de US$ 3.000 ya ganaste US$ 300 de comisión." }
   ],
-
-  /* ---------- vacantes: archivo vacantes.json en la misma carpeta ---------- */
-  vacantes: {
-    fuente: "vacantes.json",
-    // solo se usan con ?demo=vacantes en la dirección, y se marcan como demostración
-    demo: [
-      { empresa: "Empresa de ejemplo A", cargo: "Closer high ticket", rol: "closer", remuneracion: "Comisión 10 %", pago: "comision", modalidad: "Remoto", jornada: "full", horario: "Lunes a viernes", idioma: "es", experiencia: "sin", restricciones: "Latinoamérica", fecha: "2026-12-10", fuente: "Ejemplo", url: "" },
-      { empresa: "Empresa de ejemplo C", cargo: "Closer bilingüe", rol: "closer", remuneracion: "US$ 1.200 fijo + comisiones", pago: "mixto", modalidad: "Remoto", jornada: "full", horario: "Horario de EE. UU.", idioma: "en", experiencia: "con", restricciones: "Inglés C1", fecha: "2026-12-01", fuente: "Ejemplo", url: "" }
-    ]
-  },
 
   /* ---------- resolver dudas · validar: true = se oculta hasta confirmar la respuesta ---------- */
   faq: [
@@ -2750,72 +2702,6 @@ const CONFIG = {
     simCalc();
   }));
   setScenario(CONFIG.escenarioInicial);
-
-  /* ---------- oportunidades laborales ---------- */
-  const JOB_FILTERS = [
-    { k: "idioma", nombre: "Idioma", ops: { es: "Español", en: "Inglés", bi: "Bilingüe" } },
-    { k: "jornada", nombre: "Jornada", ops: { part: "Part-time", full: "Full-time" } },
-    { k: "pago", nombre: "Pago", ops: { mixto: "Fijo + comisiones", comision: "Solo comisiones" } },
-    { k: "experiencia", nombre: "Experiencia", ops: { sin: "Sin experiencia", con: "Con experiencia" } }
-  ];
-  const JOB_OPS = Object.fromEntries(JOB_FILTERS.map(f => [f.k, f.ops]));
-  const jobSel = {}; JOB_FILTERS.forEach(f => { jobSel[f.k] = new Set(); });
-  let JOBS = [], jobsDemo = false, jobsState = "loading";
-  const jf = $("jobs-filters");
-  JOB_FILTERS.forEach(f => {
-    const g = document.createElement("div");
-    g.className = "jf-group"; g.setAttribute("role", "group"); g.setAttribute("aria-label", f.nombre);
-    g.innerHTML = "<span>" + esc(f.nombre) + "</span>";
-    Object.entries(f.ops).forEach(([v, t]) => {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "chip"; b.textContent = t; b.setAttribute("aria-pressed", "false");
-      b.addEventListener("click", () => {
-        const on = !jobSel[f.k].has(v);
-        on ? jobSel[f.k].add(v) : jobSel[f.k].delete(v);
-        b.setAttribute("aria-pressed", String(on));
-        renderJobs();
-      });
-      g.appendChild(b);
-    });
-    jf.appendChild(g);
-  });
-  const fechaCorta = d => { const t = new Date(d + "T12:00:00"); return isNaN(t) ? d : new Intl.DateTimeFormat("es-CO", { day: "numeric", month: "short", year: "numeric" }).format(t); };
-  function renderJobs(){
-    const list = $("jobs");
-    if (jobsState !== "ok"){
-      list.innerHTML = '<li class="jobs-empty"><b>' + (jobsState === "loading" ? "Cargando vacantes…" : "No hay vacantes cargadas en este momento.") + "</b>" +
-        (jobsState === "error" ? "<span>No se pudo leer la fuente de vacantes. Revisa la conexión e intenta de nuevo.</span>" : "") + "</li>";
-      $("jobs-count").textContent = ""; return;
-    }
-    const shown = JOBS.filter(j => JOB_FILTERS.every(f => !jobSel[f.k].size || jobSel[f.k].has(j[f.k])));
-    $("jobs-count").textContent = !JOBS.length ? "" : shown.length + (shown.length === 1 ? " vacante" : " vacantes") + (shown.length !== JOBS.length ? " de " + JOBS.length : "");
-    if (!JOBS.length){ list.innerHTML = '<li class="jobs-empty"><b>No hay vacantes cargadas en este momento.</b></li>'; return; }
-    if (!shown.length){ list.innerHTML = '<li class="jobs-empty"><b>Ninguna vacante coincide con estos filtros.</b><span>Quita algún filtro para ver más opciones.</span></li>'; return; }
-    list.innerHTML = shown.map(j => {
-      const row = (t, v) => v ? "<dt>" + t + "</dt><dd>" + esc(v) + "</dd>" : "";
-      return '<li class="job"><div><h3>' + esc(j.cargo) + '</h3><span class="co">' + esc(j.empresa) + (j.fecha ? " · " + esc(fechaCorta(j.fecha)) : "") + "</span></div>" +
-        "<div>" + (j.remuneracion ? '<span class="pay-v">' + esc(j.remuneracion) + "</span>" : "") + "<dl>" + row("Modalidad", j.modalidad) + row("Horario", j.horario) + "</dl></div>" +
-        "<dl>" + row("Idioma", JOB_OPS.idioma[j.idioma]) + row("Experiencia", j.experienciaTexto || JOB_OPS.experiencia[j.experiencia]) + row("Restricciones", j.restricciones) + row("Fuente", j.fuente) + "</dl>" +
-        (j.url ? '<a class="link-btn" href="' + esc(j.url) + '" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-external"/></svg>Ver vacante</a>' : "<span></span>") + "</li>";
-    }).join("");
-  }
-  async function loadJobs(){
-    jobsDemo = new URLSearchParams(location.search).get("demo") === "vacantes";
-    try {
-      if (jobsDemo){ JOBS = CONFIG.vacantes.demo; }
-      else {
-        const r = await fetch(CONFIG.vacantes.fuente, { cache: "no-store" });
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        const j = await r.json();
-        JOBS = Array.isArray(j) ? j : (j.vacantes || []);
-        if (j.actualizado) $("jobs-updated").textContent = "Actualizado: " + fechaCorta(j.actualizado);
-      }
-      jobsState = "ok";
-    } catch (e) { jobsState = location.protocol === "file:" ? "ok" : "error"; JOBS = []; }
-    if (jobsDemo) $("jobs-updated").innerHTML = '<span class="demo-banner">Datos de demostración: no son vacantes reales</span>';
-    renderJobs();
-  }
-  loadJobs();
 
   /* ---------- modo presentador (ventana aparte, sincronizada) ---------- */
   const bc = "BroadcastChannel" in window ? new BroadcastChannel("rci-deck") : null;
